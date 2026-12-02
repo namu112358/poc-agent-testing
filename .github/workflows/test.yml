@@ -17,6 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run ears
       - run: npx tsx scripts/trace.ts --tests
       - run: npx vitest run
       - run: npx playwright install --with-deps chromium

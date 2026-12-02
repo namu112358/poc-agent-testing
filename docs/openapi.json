@@ -418,7 +418,7 @@
       },
       "DayInfo": {
         "type": "object",
-        "additionalProperties": true,
+        "additionalProperties": false,
         "properties": {
           "date": {
             "type": "string"
@@ -691,13 +691,38 @@
         "description": "日ごとの集計（SUM）"
       },
       "DayView": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/DayInfo"
-          }
-        ],
         "type": "object",
+        "additionalProperties": false,
         "properties": {
+          "date": {
+            "type": "string"
+          },
+          "weekday": {
+            "type": "string",
+            "enum": [
+              "日",
+              "月",
+              "火",
+              "水",
+              "木",
+              "金",
+              "土"
+            ]
+          },
+          "holiday": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PAST",
+              "TODAY",
+              "FUTURE"
+            ]
+          },
+          "forecastWeather": {
+            "$ref": "#/components/schemas/ForecastWeather"
+          },
           "slots": {
             "type": "array",
             "items": {
@@ -717,6 +742,11 @@
           }
         },
         "required": [
+          "date",
+          "weekday",
+          "holiday",
+          "state",
+          "forecastWeather",
           "slots",
           "summary",
           "replans"

@@ -10,7 +10,7 @@ Vitest のテストコードにする。`e2e` のケースは対象外（別の�
 
 ## 読んでよいもの
 
-- `docs/spec.md`、`docs/test-design/`
+- `docs/spec.md`、`docs/openapi.json`、`docs/test-design/`
 - `api/**/*.d.ts`: 公開されている関数・クラス・型の宣言。テストから呼べるものはここで確認する
 - `tests/`、`vitest.config.ts`、`package.json`
 
@@ -44,6 +44,16 @@ import して呼ぶが、中身は見ない。期待値は仕様書とテスト�
 
 - テスト名の先頭にケース ID と要件 ID を入れる。例: `it('TC-TRF-003 [TRF-01] コマ 14 の買電単価は 32', ...)`
 - 1 つのケースは 1 つの `it` にする。似た境界値は `it.each` でまとめてよいが、名前にケース ID を残す。
+
+## モデルベーステストと文書との照合
+
+- **モデルベース**（ランダムな操作列）は fast-check の `fc.commands` と `fc.modelRun` で書く。
+  操作ごとにコマンドのクラスを作り、`check` で実行できる条件、`run` で操作と不変条件の確認を行う。
+  モデル側には、仕様から計算できる最小限の状態（現在コマ、設定、終了かどうか）だけを持つ。
+  実寸の蓄電池で何コマも進めるので、`tests/property/` に置く（ミューテーションの判定からは外れる）。
+- **応答の形の照合**は、`docs/openapi.json` のスキーマを `ajv`（`ajv/dist/2020`）で検証する。
+  `$ref`（`#/components/schemas/...`）を解決できるよう、文書の `components` を ajv に登録する。
+  照合の補助関数は `tests/helpers/` に置き、テストは `tests/http/contract.test.ts` にまとめる。
 
 ## 速度と再現性
 
