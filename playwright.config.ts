@@ -1,9 +1,16 @@
 import { defineConfig, devices } from '@playwright/test';
+import { defineBddConfig } from 'playwright-bdd';
 
 const PORT = Number(process.env.E2E_PORT ?? 3210);
 
+// features/*.feature（日本語の Gherkin）から、実行用のテストを .features-gen/ に生成する。
+// 実行前に `npx bddgen` が必要（`npm run e2e` はまとめて行う）。
+const bddTestDir = defineBddConfig({
+  features: 'features/**/*.feature',
+  steps: 'features/steps/**/*.ts',
+});
+
 export default defineConfig({
-  testDir: './e2e',
   // アプリはサーバ側に 1 つの状態（仮想時刻・蓄電池残量）を持つので、テストは直列に実行する
   fullyParallel: false,
   workers: 1,
@@ -13,7 +20,12 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'off',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    // 画面の詳細なテスト（テスト設計の e2e ケース）
+    { name: 'e2e', testDir: './e2e', use: { ...devices['Desktop Chrome'] } },
+    // 受け入れシナリオ
+    { name: 'bdd', testDir: bddTestDir, use: { ...devices['Desktop Chrome'] } },
+  ],
   webServer: {
     command: `PORT=${PORT} npm start`,
     url: `http://localhost:${PORT}/api/status`,

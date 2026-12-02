@@ -20,7 +20,7 @@ jobs:
       - run: npx tsx scripts/trace.ts --tests
       - run: npx vitest run
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --trace off
+      - run: npm run e2e
 
   # テストが失敗した PR に、原因の分類とバグ票の下書きをコメントする。
   # リポジトリのシークレットに ANTHROPIC_API_KEY が必要。読み取りとコメントだけを許可している。

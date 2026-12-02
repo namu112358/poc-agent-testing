@@ -10,6 +10,7 @@ for patch in seeded-bugs/*.patch; do
   scripts/bug.sh apply "$id" > /dev/null
   npx vitest run --reporter=json --outputFile="$tmp/$id.unit.json" > /dev/null 2>&1
   if [ -f playwright.config.ts ]; then
+    npx bddgen > /dev/null 2>&1
     PLAYWRIGHT_JSON_OUTPUT_NAME="$tmp/$id.e2e.json" npx playwright test --reporter=json --trace off > /dev/null 2>&1
   fi
   scripts/bug.sh revert > /dev/null
