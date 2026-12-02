@@ -1,20 +1,20 @@
 {
-  "requirements": 87,
-  "coveredRequirements": 87,
+  "requirements": 88,
+  "coveredRequirements": 88,
   "uncovered": [],
-  "cases": 304,
+  "cases": 334,
   "byLevel": {
-    "property": 16,
+    "property": 32,
     "unit": 132,
     "scenario": 44,
-    "api": 89,
+    "api": 103,
     "e2e": 23
   },
   "byTechnique": {
-    "プロパティ": 11,
-    "境界値": 111,
-    "特異値": 21,
-    "同値分割": 65,
+    "プロパティ": 27,
+    "境界値": 112,
+    "特異値": 23,
+    "同値分割": 76,
     "シナリオ": 26,
     "デシジョンテーブル": 29,
     "状態遷移": 28,
@@ -32,7 +32,7 @@
       "area": "EQP",
       "requirements": 5,
       "covered": 5,
-      "cases": 21
+      "cases": 22
     },
     {
       "area": "TRF",
@@ -50,49 +50,49 @@
       "area": "FLW",
       "requirements": 4,
       "covered": 4,
-      "cases": 19
+      "cases": 21
     },
     {
       "area": "SET",
       "requirements": 7,
       "covered": 7,
-      "cases": 41
+      "cases": 48
     },
     {
       "area": "CTL",
       "requirements": 7,
       "covered": 7,
-      "cases": 43
+      "cases": 45
     },
     {
       "area": "OPT",
       "requirements": 6,
       "covered": 6,
-      "cases": 26
+      "cases": 27
     },
     {
       "area": "PLN",
       "requirements": 10,
       "covered": 10,
-      "cases": 41
+      "cases": 47
     },
     {
       "area": "EXE",
       "requirements": 7,
       "covered": 7,
-      "cases": 31
+      "cases": 42
     },
     {
       "area": "SUM",
       "requirements": 8,
       "covered": 8,
-      "cases": 37
+      "cases": 38
     },
     {
       "area": "API",
-      "requirements": 9,
-      "covered": 9,
-      "cases": 53
+      "requirements": 10,
+      "covered": 10,
+      "cases": 74
     },
     {
       "area": "UI",
@@ -102,8 +102,8 @@
     }
   ],
   "tests": {
-    "checked": 304,
-    "implemented": 304,
+    "checked": 334,
+    "implemented": 334,
     "missing": []
   },
   "acceptance": {
