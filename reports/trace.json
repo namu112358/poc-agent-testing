@@ -1,0 +1,106 @@
+{
+  "requirements": 87,
+  "coveredRequirements": 87,
+  "uncovered": [],
+  "cases": 304,
+  "byLevel": {
+    "property": 16,
+    "unit": 132,
+    "scenario": 44,
+    "api": 89,
+    "e2e": 23
+  },
+  "byTechnique": {
+    "プロパティ": 11,
+    "境界値": 111,
+    "特異値": 21,
+    "同値分割": 65,
+    "シナリオ": 26,
+    "デシジョンテーブル": 29,
+    "状態遷移": 28,
+    "総当たり比較": 9,
+    "関係比較": 4
+  },
+  "areas": [
+    {
+      "area": "NUM",
+      "requirements": 4,
+      "covered": 4,
+      "cases": 22
+    },
+    {
+      "area": "EQP",
+      "requirements": 5,
+      "covered": 5,
+      "cases": 21
+    },
+    {
+      "area": "TRF",
+      "requirements": 3,
+      "covered": 3,
+      "cases": 19
+    },
+    {
+      "area": "FCT",
+      "requirements": 6,
+      "covered": 6,
+      "cases": 52
+    },
+    {
+      "area": "FLW",
+      "requirements": 4,
+      "covered": 4,
+      "cases": 19
+    },
+    {
+      "area": "SET",
+      "requirements": 7,
+      "covered": 7,
+      "cases": 41
+    },
+    {
+      "area": "CTL",
+      "requirements": 7,
+      "covered": 7,
+      "cases": 43
+    },
+    {
+      "area": "OPT",
+      "requirements": 6,
+      "covered": 6,
+      "cases": 26
+    },
+    {
+      "area": "PLN",
+      "requirements": 10,
+      "covered": 10,
+      "cases": 41
+    },
+    {
+      "area": "EXE",
+      "requirements": 7,
+      "covered": 7,
+      "cases": 31
+    },
+    {
+      "area": "SUM",
+      "requirements": 8,
+      "covered": 8,
+      "cases": 37
+    },
+    {
+      "area": "API",
+      "requirements": 9,
+      "covered": 9,
+      "cases": 53
+    },
+    {
+      "area": "UI",
+      "requirements": 11,
+      "covered": 11,
+      "cases": 23
+    }
+  ],
+  "tests": null,
+  "errors": []
+}
