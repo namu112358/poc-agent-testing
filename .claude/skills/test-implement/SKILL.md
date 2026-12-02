@@ -39,7 +39,7 @@ import して呼ぶが、中身は見ない。期待値は仕様書とテスト�
 | `tests/unit/<領域>.test.ts` | 関数単体のテスト。要件領域ごとに 1 ファイル |
 | `tests/scenario/*.test.ts` | 実績データを自作して `HomeEnergySystem` に渡し、時刻を進めて検証する |
 | `tests/property/*.test.ts` | fast-check によるランダム入力のテスト |
-| `tests/api/*.test.ts` | `createApp().request()` による HTTP のテスト |
+| `tests/http/*.test.ts` | `createApp().request()` による HTTP のテスト（`tests/api/` は使わない） |
 | `tests/helpers/*.ts` | 共通の補助関数（実績データの組み立て、総当たりの列挙など） |
 
 - テスト名の先頭にケース ID と要件 ID を入れる。例: `it('TC-TRF-003 [TRF-01] コマ 14 の買電単価は 32', ...)`

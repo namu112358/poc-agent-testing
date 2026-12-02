@@ -101,6 +101,34 @@
       "cases": 23
     }
   ],
-  "tests": null,
+  "tests": {
+    "checked": 304,
+    "implemented": 281,
+    "missing": [
+      "TC-UI-001",
+      "TC-UI-002",
+      "TC-UI-003",
+      "TC-UI-004",
+      "TC-UI-005",
+      "TC-UI-006",
+      "TC-UI-007",
+      "TC-UI-008",
+      "TC-UI-009",
+      "TC-UI-010",
+      "TC-UI-011",
+      "TC-UI-012",
+      "TC-UI-013",
+      "TC-UI-014",
+      "TC-UI-015",
+      "TC-UI-016",
+      "TC-UI-017",
+      "TC-UI-018",
+      "TC-UI-019",
+      "TC-UI-020",
+      "TC-UI-021",
+      "TC-UI-022",
+      "TC-UI-023"
+    ]
+  },
   "errors": []
 }
