@@ -10,10 +10,11 @@ settings=$2
 turns=$3
 prompt=$4
 mkdir -p reports/runs/raw
+start=$(date +%s%3N)
 claude -p "$prompt" \
   --settings "agents/settings/$settings.json" \
   --output-format json \
   --max-turns "$turns" \
   ${AGENT_ARGS:-} \
   > "reports/runs/raw/$name.json" || true
-node scripts/record-run.cjs "$name" "$settings"
+node scripts/record-run.cjs "$name" "$settings" "$(($(date +%s%3N) - start))"
