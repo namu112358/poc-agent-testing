@@ -6,6 +6,14 @@
   "noCoverage": 0,
   "files": [
     {
+      "file": "src/domain/config.ts",
+      "killed": 27,
+      "survived": 0,
+      "noCoverage": 0,
+      "other": 0,
+      "score": 100
+    },
+    {
       "file": "src/domain/control.ts",
       "killed": 63,
       "survived": 1,
@@ -14,20 +22,20 @@
       "score": 98.4
     },
     {
-      "file": "src/domain/forecast.ts",
-      "killed": 81,
-      "survived": 3,
-      "noCoverage": 0,
-      "other": 0,
-      "score": 96.4
-    },
-    {
       "file": "src/domain/errors.ts",
       "killed": 1,
       "survived": 1,
       "noCoverage": 0,
       "other": 0,
       "score": 50
+    },
+    {
+      "file": "src/domain/forecast.ts",
+      "killed": 81,
+      "survived": 3,
+      "noCoverage": 0,
+      "other": 0,
+      "score": 96.4
     },
     {
       "file": "src/domain/home.ts",
@@ -48,14 +56,6 @@
     {
       "file": "src/domain/summary.ts",
       "killed": 55,
-      "survived": 0,
-      "noCoverage": 0,
-      "other": 0,
-      "score": 100
-    },
-    {
-      "file": "src/domain/config.ts",
-      "killed": 27,
       "survived": 0,
       "noCoverage": 0,
       "other": 0,
