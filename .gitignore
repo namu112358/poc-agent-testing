@@ -10,3 +10,4 @@ playwright-report/
 dist/
 .features-gen/
 .playwright-mcp/
+reports/stryker-incremental.json

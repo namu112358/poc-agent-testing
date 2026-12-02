@@ -6,7 +6,7 @@
     {
       "id": "B01",
       "detected": true,
-      "failedTests": 11,
+      "failedTests": 12,
       "examples": [
         "明細: 買電単価と予測（TRF-01、FCT） TC-TRF-011 [TRF-01][API-07] 休日（6/6）の買電単価が平日（6/1）と同じ",
         "明細: 項目と区分（API-07・08） TC-API-024 [API-07][TRF-01] 48 コマの時刻と買電単価を返す",
@@ -16,7 +16,7 @@
     {
       "id": "B02",
       "detected": true,
-      "failedTests": 7,
+      "failedTests": 8,
       "examples": [
         "明細: 買電単価と予測（TRF-01、FCT） TC-FCT-002 [FCT-01][FCT-03] 6/2（晴→曇）のコマ 24 は午後の曇で 670 Wh",
         "明細: 買電単価と予測（TRF-01、FCT） TC-FCT-003 [FCT-01][FCT-03] 6/5（雨→曇）のコマ 23 は 220、コマ 24 は 670",
@@ -36,7 +36,7 @@
     {
       "id": "B04",
       "detected": true,
-      "failedTests": 7,
+      "failedTests": 8,
       "examples": [
         "明細: 計画（PLN、OPT） TC-PLN-023 [PLN-08][CTL-03][CTL-04][SUM-08] 自家消費モードの計画が予測に CTL-03・04 を順に適用した見込みである",
         "SUM-01〜04 合計・電気代・節約額 TC-SUM-004 [SUM-02][SUM-01] 自家消費で 1 日実行した電気代は −115 円",
@@ -55,17 +55,17 @@
     {
       "id": "B06",
       "detected": true,
-      "failedTests": 3,
+      "failedTests": 6,
       "examples": [
         "総当たりとの比較（3 コマのランダム入力） TC-OPT-019 [OPT-01] 計画のコスト合計が全組合せの最小値と一致する",
         "総当たりとの比較（3 コマのランダム入力） TC-OPT-020 [OPT-04] 同コストの計画のうち充放電の総量が最小である",
-        "TC-UI-005 [UI-02, EXE-07] 「最初に戻す」で初期状態に戻ること"
+        "追加: OPT-01 コスト最小（残量 0 の経由、売電との比較） TC-OPT-906 [OPT-01][TRF-02][TRF-03] 余剰の価値は売電単価 9 で測る: 後のコマが 16 円でも売らずに充電する"
       ]
     },
     {
       "id": "B07",
       "detected": true,
-      "failedTests": 14,
+      "failedTests": 23,
       "examples": [
         "計画の形と制約（48 コマのランダム入力） TC-OPT-017 [OPT-03][EQP-02][EQP-03][EQP-05][FLW-04][SET-03][SET-04] 計画がどんな入力でも制約をすべて満たす",
         "総当たりとの比較（3 コマのランダム入力） TC-OPT-019 [OPT-01] 計画のコスト合計が全組合せの最小値と一致する",
@@ -93,7 +93,7 @@
     {
       "id": "B10",
       "detected": true,
-      "failedTests": 6,
+      "failedTests": 8,
       "examples": [
         "TC-UI-011 [UI-05] 消費と発電のグラフで実績が実線、予測が破線で描かれること",
         "TC-UI-013 [UI-06] 買電が上向き、売電が下向きの棒で描かれ、計画は淡く表示されること",
