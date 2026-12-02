@@ -38,14 +38,17 @@ const runs = PHASES.map(([key, label, group]) => ({ key, label, group, run: read
 );
 
 const snapshotDir = 'reports/snapshots';
-const snapshots = (existsSync(snapshotDir) ? readdirSync(snapshotDir).sort() : []).map((label) => {
+const snapshots = (existsSync(snapshotDir) ? readdirSync(snapshotDir).sort() : [])
+  .map((label) => {
   const dir = join(snapshotDir, label);
   const tests = read(join(dir, 'tests.json'));
   const coverage = read(join(dir, 'coverage.json'))?.total;
   const mutation = read(join(dir, 'mutation.json'));
   const bugs = read(join(dir, 'bugs.json'));
   return { label, tests, coverage, mutation, bugs };
-});
+})
+  // 計測の途中のもの（結果がそろっていないもの）は載せない
+  .filter((s) => s.tests && s.coverage && s.mutation && s.bugs);
 
 const trace = read('reports/trace.json');
 const control = read('reports/control-experiment.json');
@@ -231,12 +234,64 @@ function baselineSection(): string {
   );
 }
 
+/** ファイルの中で正規表現に一致する行の数 */
+function countLines(path: string, pattern: RegExp): number {
+  return existsSync(path) ? readFileSync(path, 'utf8').split('\n').filter((line) => pattern.test(line)).length : 0;
+}
+
+function filesIn(dir: string, pattern: RegExp): string[] {
+  return existsSync(dir) ? readdirSync(dir).filter((name) => pattern.test(name)).map((name) => join(dir, name)) : [];
+}
+
+function methodsSection(): string {
+  const testsIn = (part: string) =>
+    (last?.tests?.testResults ?? [])
+      .filter((file: Json) => String(file.name).includes(part))
+      .reduce((sum: number, file: Json) => sum + file.assertionResults.length, 0);
+  const steps = filesIn('features/steps', /\.steps\.ts$/).reduce((sum, f) => sum + countLines(f, /^(Given|When|Then)\(/), 0);
+  const exploratory = filesIn('reports/exploratory', /\.md$/).reduce((sum, f) => sum + countLines(f, /^\| \d+ \|/), 0);
+  const a11y = countLines('reports/a11y-findings.md', /^\| A\d+ \|/);
+  const baselines = filesIn('visual/charts.spec.ts-snapshots', /\.png$/).length;
+  const rows: string[][] = [
+    ['受け入れシナリオ（BDD）', '利用者の言葉で書いた振る舞いを画面経由で実行', trace?.acceptance ? `${trace.acceptance.scenarios} シナリオ、要件 ${trace.acceptance.requirements.length} 件に対応、ステップ定義 ${steps} 個` : '未実行'],
+    ['応答の形の照合', 'すべての応答を OpenAPI 文書と照合', testsIn('contract') ? `${testsIn('contract')} 件` : '未実行'],
+    ['モデルベーステスト', '時刻の進行・設定変更・初期化を任意の順に実行し、不変条件を確認', testsIn('model') ? `${testsIn('model')} 件` : '未実行'],
+    ['アクセシビリティ検査', 'WCAG 2.1 A・AA の自動検査を 3 つの画面状態で実行', a11y ? `指摘 ${a11y} 件（修正済み）` : '指摘なし'],
+    ['グラフの見た目の回帰検査', '基準画像との比較', baselines ? `基準画像 ${baselines} 枚` : '基準なし'],
+    ['探索的テスト', '目的だけを与えて画面を自由に操作', exploratory ? `指摘 ${exploratory} 件` : '未実行'],
+  ];
+  return table(['手段', '内容', '結果'], rows.map((r) => r.map(esc)));
+}
+
+function triageSection(): string {
+  const names: [string, string][] = [
+    ['a-bug', 'A. 製品バグ（仕込みバグ 1 件を適用）'],
+    ['b-ui', 'B. 画面変更（文言と data-testid の変更）'],
+    ['c-spec', 'C. 仕様変更（夜間の買電単価の改定）'],
+  ];
+  const rows = names
+    .filter(([name]) => existsSync(`reports/triage/${name}.md`))
+    .map(([name, label]) => {
+      const lines = readFileSync(`reports/triage/${name}.md`, 'utf8').split('\n');
+      const summary = lines[lines.findIndex((l) => l.startsWith('## 概要')) + 1] ?? '';
+      const diff = existsSync(`reports/triage/${name}.diff`) ? countLines(`reports/triage/${name}.diff`, /^diff --git/) : 0;
+      return [esc(label), esc(summary), `${diff} ファイル`];
+    });
+  if (!rows.length) return pending('保守のシナリオ');
+  return (
+    table(['シナリオ', 'エージェントの分類', 'テスト側の変更'], rows) +
+    '<p class="note">どのシナリオでも、実装・仕様書・受け入れシナリオの本文は変更できない設定にしている。</p>'
+  );
+}
+
 function reviewSection(): string {
   const items: [string, string, string][] = [
     ['docs/test-design/questions.md', '仕様への質問票', '承認点 ①: 観点と質問票のレビュー'],
     ['reports/discrepancies.md', '仕様と実装の不一致', '承認点 ②: 不一致の判定'],
     ['reports/equivalent-mutants.md', '同値・仕様の範囲外と判断したミュータント', '承認点 ②'],
     ['reports/triage', 'トリアージ結果とバグ票の下書き', '承認点 ③: バグ票の起票可否'],
+    ['reports/exploratory', '探索的テストの指摘', '承認点 ③'],
+    ['features', '受け入れシナリオと語彙表', '承認点 ①'],
   ];
   const rows = items.map(([path, label, point]) => [esc(label), `<code>${esc(path)}</code>`, esc(point), existsSync(path) ? 'あり' : '未作成']);
   return table(['人が確認するもの', '場所', '承認点', '状態'], rows);
@@ -272,6 +327,8 @@ ${section('工程ごとのエージェントの実行', phaseSection())}
 ${section('テストの質の推移', qualitySection())}
 ${section('仕込みバグの検出', bugSection())}
 ${section('対照実験: 実装だけを見てテストを書いた場合', controlSection())}
+${section('追加した検証手段', methodsSection())}
+${section('失敗への対応（保守）', triageSection())}
 ${section('要件とテストケースの対応', traceSection())}
 ${section('人手の工数との比較', baselineSection())}
 ${section('人が判断する点', reviewSection())}
