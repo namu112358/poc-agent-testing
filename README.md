@@ -31,6 +31,21 @@ npm start
 http://localhost:3000 を開く。起動時は 2026-06-03 の 13:00 まで進んだ状態になる
 （`START_SLOTS=0` で最初から、`PORT` でポート変更）。
 
+## 静的サイト版（GitHub Pages）
+
+サーバを使わず、ブラウザの中で予測・最適化・制御を動かす版を作れる。
+
+```bash
+npm run build:static
+```
+
+`dist/` に出力される。状態はページを開いている間だけ保持され、再読み込みすると
+2026-06-03 13:00 に戻る。閲覧者ごとに状態が独立するので、同時に操作しても干渉しない。
+
+`.github/workflows/pages.yml` が、プッシュのたびに GitHub Pages へ公開する。
+初回だけ、リポジトリの Settings → Pages → Build and deployment の Source を
+「GitHub Actions」に設定する。
+
 ## 確認
 
 ```bash
@@ -56,4 +71,5 @@ npm test
 | `src/domain/summary.ts` | 日ごとの集計 |
 | `src/domain/scenario.ts` | デモ用の実績データ（シミュレータ） |
 | `src/server/app.ts` | HTTP API（Hono） |
+| `src/browser/main.ts` | 静的サイト版の入口（ブラウザ内で API を動かす） |
 | `public/` | 画面（ビルド不要の HTML / JS、グラフは SVG） |

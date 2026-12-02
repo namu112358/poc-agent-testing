@@ -11,7 +11,9 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const state = { status: null, days: [], selected: null, day: null };
 
 async function api(path, method = 'GET', body) {
-  const response = await fetch(path, {
+  // 静的サイト版ではサーバがなく、ブラウザ内の API（local-api.js）を呼ぶ
+  const request = globalThis.__localApi ?? fetch;
+  const response = await request(path, {
     method,
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
