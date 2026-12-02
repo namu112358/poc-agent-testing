@@ -1,0 +1,23 @@
+{
+  "name": "poc-agent-testing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Agent によるテスト工程効率化デモ用の仮想板取引アプリ",
+  "scripts": {
+    "dev": "tsx watch src/server/main.ts",
+    "start": "tsx src/server/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

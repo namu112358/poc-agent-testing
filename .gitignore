@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+reports/
+test-results/
+playwright-report/
+.stryker-tmp/
+*.log
