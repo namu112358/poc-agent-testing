@@ -115,6 +115,41 @@ if (process.argv.includes('--tests')) {
   tests = { checked: cases.length, implemented: cases.length - missing.length, missing };
 }
 
+// 受け入れシナリオ（features/*.feature）のタグから、要件との対応を集める
+function featureFiles(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? featureFiles(path) : name.endsWith('.feature') ? [path] : [];
+  });
+}
+
+const acceptanceRequirements = new Set<string>();
+let scenarios = 0;
+for (const file of featureFiles('features')) {
+  let featureTags: string[] = [];
+  let pending: string[] = [];
+  for (const raw of readFileSync(file, 'utf8').split('\n')) {
+    const line = raw.trim();
+    if (line.startsWith('@')) {
+      pending.push(...line.split(/\s+/).map((t) => t.slice(1)));
+    } else if (/^(機能|Feature):/.test(line)) {
+      featureTags = pending;
+      pending = [];
+    } else if (/^(シナリオ|シナリオアウトライン|Scenario|Scenario Outline):/.test(line)) {
+      scenarios += 1;
+      const tags = [...featureTags, ...pending];
+      pending = [];
+      if (tags.length === 0) errors.push(`${file}: 要件 ID のタグがないシナリオがあります（${line}）`);
+      for (const tag of tags) {
+        if (requirements.includes(tag)) acceptanceRequirements.add(tag);
+        else if (/^[A-Z]+-\d+$/.test(tag)) errors.push(`${file}: 存在しない要件 ID のタグ @${tag}`);
+      }
+    }
+  }
+}
+const acceptance = { scenarios, requirements: [...acceptanceRequirements].sort() };
+
 const result = {
   requirements: requirements.length,
   coveredRequirements: requirements.length - uncovered.length,
@@ -124,6 +159,7 @@ const result = {
   byTechnique: countBy('technique'),
   areas,
   tests,
+  acceptance,
   errors,
 };
 mkdirSync('reports', { recursive: true });
@@ -132,6 +168,7 @@ writeFileSync('reports/trace.json', `${JSON.stringify(result, null, 2)}\n`);
 console.log(`要件 ${result.coveredRequirements}/${result.requirements} 件をカバー、テストケース ${result.cases} 件`);
 console.log(`レベル別: ${JSON.stringify(result.byLevel)}`);
 for (const a of areas) console.log(`  ${a.area.padEnd(4)} 要件 ${a.covered}/${a.requirements}  ケース ${a.cases}`);
+console.log(`受け入れシナリオ ${acceptance.scenarios} 件、対応する要件 ${acceptance.requirements.length} 件`);
 if (uncovered.length) console.log(`未カバーの要件: ${uncovered.join(', ')}`);
 if (tests) {
   console.log(`テストコードに対応があるケース: ${tests.implemented}/${tests.checked}`);
