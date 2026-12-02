@@ -22,7 +22,7 @@ export function selfConsumptionAction(
 ): Action {
   const surplus = pvWh - loadWh;
   if (surplus > 0) {
-    const wanted = Math.floor(surplus / ACTION_STEP_WH) * ACTION_STEP_WH;
+    const wanted = Math.ceil(surplus / ACTION_STEP_WH) * ACTION_STEP_WH;
     return { chargeWh: Math.min(wanted, battery.maxChargeWh, chargeRoomWh(socWh, battery)), dischargeWh: 0 };
   }
   return {
