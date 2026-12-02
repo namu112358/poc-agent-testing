@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "AI Agent によるテスト工程効率化デモ用の仮想板取引アプリ",
+  "description": "AI Agent によるテスト工程効率化デモ用の家庭向けエネルギーダッシュボード",
   "scripts": {
     "dev": "tsx watch src/server/main.ts",
     "start": "tsx src/server/main.ts",

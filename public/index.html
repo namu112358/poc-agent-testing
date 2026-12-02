@@ -3,112 +3,127 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>仮想板取引</title>
+    <title>家庭エネルギーダッシュボード</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header>
-      <h1>仮想板取引 <small>仮想板取引（デモ用・架空銘柄）</small></h1>
-      <div class="account">
-        <label>
-          口座
-          <select id="account" data-testid="account-select"></select>
-        </label>
-        <dl>
-          <div><dt>現金</dt><dd data-testid="cash">-</dd></div>
-          <div><dt>余力</dt><dd data-testid="available-cash">-</dd></div>
-          <div><dt>保有</dt><dd data-testid="position">-</dd></div>
-          <div><dt>売却可能</dt><dd data-testid="available-position">-</dd></div>
-        </dl>
+      <h1>家庭エネルギーダッシュボード <small>太陽光 5 kW・蓄電池 10 kWh（デモ用の仮想データ）</small></h1>
+      <div class="clock">
+        <span>現在 <strong data-testid="now">-</strong></span>
+        <button type="button" data-testid="advance-1" data-advance="1">30 分進める</button>
+        <button type="button" data-testid="advance-6" data-advance="6">3 時間進める</button>
+        <button type="button" data-testid="reset">最初に戻す</button>
       </div>
     </header>
 
-    <nav id="symbols" data-testid="symbol-tabs" aria-label="銘柄"></nav>
+    <p id="notice" role="status" data-testid="notice"></p>
+
+    <section class="tiles" aria-label="現在の状況">
+      <div class="tile" data-testid="kpi-soc">
+        <h2>蓄電池の残量</h2>
+        <p class="value"><span data-testid="soc-percent">-</span><small>%</small></p>
+        <div class="meter" aria-hidden="true"><i id="soc-bar"></i><b id="reserve-mark"></b></div>
+        <p class="sub" data-testid="soc-detail">-</p>
+      </div>
+      <div class="tile" data-testid="kpi-cost">
+        <h2>今日の電気代（見込み）</h2>
+        <p class="value"><span data-testid="projected-cost">-</span><small>円</small></p>
+        <p class="sub" data-testid="cost-detail">-</p>
+      </div>
+      <div class="tile" data-testid="kpi-saving">
+        <h2>今日の節約額（現時点）</h2>
+        <p class="value"><span data-testid="saving">-</span><small>円</small></p>
+        <p class="sub">蓄電池がない場合との差額</p>
+      </div>
+      <div class="tile" data-testid="kpi-self">
+        <h2>今日の自給率</h2>
+        <p class="value"><span data-testid="self-sufficiency">-</span><small>%</small></p>
+        <p class="sub" data-testid="self-detail">-</p>
+      </div>
+    </section>
+
+    <nav id="days" data-testid="day-tabs" aria-label="日付"></nav>
 
     <main>
-      <section aria-labelledby="book-title">
-        <h2 id="book-title">板 <span id="symbol-info" data-testid="symbol-info"></span></h2>
-        <table class="book" data-testid="book">
-          <thead>
-            <tr><th>売数量</th><th>値段</th><th>買数量</th></tr>
-          </thead>
-          <tbody id="book"></tbody>
-        </table>
-        <p class="last">直近約定 <strong data-testid="last-price">-</strong></p>
+      <section class="charts" aria-labelledby="charts-title">
+        <h2 id="charts-title"><span data-testid="selected-date">-</span> の電力</h2>
+        <p class="hint">実線・濃色は実績、破線・淡色は予測と計画、細い点線は発電の当初予測。単位は 30 分あたりの電力量（Wh）。</p>
+        <div id="charts" data-testid="charts">
+          <figure>
+            <figcaption>
+              消費と発電
+              <span class="legend">
+                <i style="background: var(--series-1)"></i>消費
+                <i style="background: var(--series-2)"></i>太陽光発電
+              </span>
+            </figcaption>
+            <svg id="chart-supply" data-testid="chart-supply" viewBox="0 0 720 200" role="img" aria-label="消費と発電の推移"></svg>
+          </figure>
+          <figure>
+            <figcaption>
+              買電と売電
+              <span class="legend">
+                <i style="background: var(--series-3)"></i>買電（上）
+                <i style="background: var(--series-4)"></i>売電（下）
+              </span>
+            </figcaption>
+            <svg id="chart-grid" data-testid="chart-grid" viewBox="0 0 720 170" role="img" aria-label="買電と売電の推移"></svg>
+          </figure>
+          <figure>
+            <figcaption>蓄電池の残量（%）</figcaption>
+            <svg id="chart-soc" data-testid="chart-soc" viewBox="0 0 720 150" role="img" aria-label="蓄電池の残量の推移"></svg>
+          </figure>
+          <div id="tooltip" hidden></div>
+        </div>
       </section>
 
-      <section aria-labelledby="form-title">
-        <h2 id="form-title">注文</h2>
-        <form id="order-form" data-testid="order-form">
-          <fieldset class="sides">
-            <legend>売買</legend>
-            <label><input type="radio" name="side" value="BUY" checked /> 買</label>
-            <label><input type="radio" name="side" value="SELL" /> 売</label>
-          </fieldset>
-          <label>
-            種別
-            <select name="type" data-testid="order-type">
-              <option value="LIMIT">指値</option>
-              <option value="MARKET">成行</option>
-            </select>
-          </label>
-          <label>
-            執行条件
-            <select name="timeInForce" data-testid="order-tif">
-              <option value="">既定</option>
-              <option value="DAY">DAY（当日中）</option>
-              <option value="IOC">IOC（残数量は失効）</option>
-              <option value="FOK">FOK（全量約定のみ）</option>
-            </select>
-          </label>
-          <label>
-            数量
-            <input name="quantity" type="number" step="100" value="100" data-testid="order-quantity" />
-          </label>
-          <label>
-            価格
-            <input name="price" type="number" data-testid="order-price" />
-          </label>
-          <button type="submit" data-testid="order-submit">注文する</button>
-        </form>
-        <p id="notice" role="status" data-testid="notice"></p>
-      </section>
+      <aside>
+        <section aria-labelledby="settings-title">
+          <h2 id="settings-title">蓄電池の制御</h2>
+          <form id="settings" data-testid="settings-form" novalidate>
+            <label>
+              運転モード
+              <select name="mode" data-testid="mode-select">
+                <option value="OPTIMIZED">最適化（電気代を最小に）</option>
+                <option value="SELF_CONSUMPTION">自家消費（余剰を貯めて使う）</option>
+                <option value="STANDBY">待機（充放電しない）</option>
+              </select>
+            </label>
+            <label>
+              停電時用に残す量（%）
+              <input name="reservePercent" type="number" min="0" max="50" step="1" data-testid="reserve-input" />
+            </label>
+            <button type="submit" data-testid="settings-save">設定を保存</button>
+          </form>
+        </section>
 
-      <section class="wide" aria-labelledby="orders-title">
-        <h2 id="orders-title">注文一覧</h2>
-        <table data-testid="orders">
-          <thead>
-            <tr>
-              <th>注文ID</th><th>銘柄</th><th>売買</th><th>種別</th><th>価格</th>
-              <th>数量</th><th>約定済</th><th>状態</th><th>操作</th>
-            </tr>
-          </thead>
-          <tbody id="orders"></tbody>
-        </table>
-      </section>
+        <section aria-labelledby="day-title">
+          <h2 id="day-title">この日のまとめ</h2>
+          <dl id="summary" data-testid="summary"></dl>
+        </section>
 
-      <section class="wide" aria-labelledby="trades-title">
-        <h2 id="trades-title">約定履歴</h2>
-        <table data-testid="trades">
-          <thead>
-            <tr><th>時刻</th><th>価格</th><th>数量</th><th>起点</th></tr>
-          </thead>
-          <tbody id="trades"></tbody>
-        </table>
+        <section aria-labelledby="replans-title">
+          <h2 id="replans-title">計画の更新履歴</h2>
+          <ul id="replans" data-testid="replans"></ul>
+        </section>
+      </aside>
+
+      <section class="wide" aria-labelledby="table-title">
+        <h2 id="table-title">30 分ごとの明細</h2>
+        <div class="scroll">
+          <table data-testid="slots">
+            <thead>
+              <tr>
+                <th>時刻</th><th>区分</th><th>単価</th><th>消費</th><th>発電</th><th>当初予測</th>
+                <th>充電</th><th>放電</th><th>買電</th><th>売電</th><th>残量</th>
+              </tr>
+            </thead>
+            <tbody id="slots"></tbody>
+          </table>
+        </div>
       </section>
     </main>
-
-    <dialog id="amend-dialog" data-testid="amend-dialog">
-      <form method="dialog" id="amend-form">
-        <h2>注文訂正 <span id="amend-id"></span></h2>
-        <label>価格 <input name="price" type="number" data-testid="amend-price" /></label>
-        <label>数量 <input name="quantity" type="number" step="100" data-testid="amend-quantity" /></label>
-        <menu>
-          <button value="cancel" formnovalidate>閉じる</button>
-          <button value="ok" data-testid="amend-submit">訂正する</button>
-        </menu>
-      </form>
-    </dialog>
 
     <script type="module" src="/app.js"></script>
   </body>

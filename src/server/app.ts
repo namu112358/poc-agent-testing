@@ -1,70 +1,38 @@
 import { Hono } from 'hono';
 import type { Context } from 'hono';
-import { ExchangeError, HTTP_STATUS } from '../domain/errors';
-import { Exchange } from '../domain/exchange';
+import { EnergyError, HTTP_STATUS } from '../domain/errors';
+import { HomeEnergySystem } from '../domain/home';
 
-export function createApp(exchange: Exchange = new Exchange()): Hono {
+export function createApp(home: HomeEnergySystem = new HomeEnergySystem()): Hono {
   const app = new Hono();
 
   app.onError((err, c) => {
-    if (err instanceof ExchangeError) {
+    if (err instanceof EnergyError) {
       return c.json({ error: { code: err.code, message: err.message } }, HTTP_STATUS[err.code]);
     }
     console.error(err);
     return c.json({ error: { code: 'INTERNAL_ERROR', message: '内部エラーが発生しました' } }, 500);
   });
 
-  app.get('/api/symbols', (c) => c.json(exchange.listSymbols()));
+  app.get('/api/status', (c) => c.json(home.getStatus()));
+  app.get('/api/days', (c) => c.json(home.listDays()));
+  app.get('/api/days/:date', (c) => c.json(home.getDay(c.req.param('date'))));
 
-  app.get('/api/symbols/:code/book', (c) =>
-    c.json(exchange.getBook(c.req.param('code'), intQuery(c, 'depth'))),
-  );
+  app.put('/api/settings', async (c) => c.json(home.updateSettings(await body(c))));
 
-  app.get('/api/symbols/:code/trades', (c) =>
-    c.json(exchange.getTrades(c.req.param('code'), intQuery(c, 'limit'))),
-  );
-
-  app.get('/api/accounts', (c) => c.json(exchange.listAccounts()));
-
-  app.get('/api/account', (c) => c.json(exchange.getAccount(accountId(c))));
-
-  app.get('/api/orders', (c) =>
-    c.json(exchange.getOrders(accountId(c), { activeOnly: c.req.query('status') === 'active' })),
-  );
-
-  app.post('/api/orders', async (c) => {
-    const id = accountId(c);
-    return c.json(exchange.placeOrder(id, await body(c)), 201);
-  });
-
-  app.patch('/api/orders/:id', async (c) => {
-    const id = accountId(c);
-    return c.json(exchange.amendOrder(id, c.req.param('id'), await body(c)));
-  });
-
-  app.delete('/api/orders/:id', (c) =>
-    c.json({ order: exchange.cancelOrder(accountId(c), c.req.param('id')) }),
-  );
+  app.post('/api/admin/advance', async (c) => c.json(home.advance((await body(c)).slots)));
 
   app.post('/api/admin/reset', async (c) => {
-    const payload = await body(c, true);
-    exchange.reset(payload?.seed === true);
-    return c.json({ ok: true });
+    const slots = (await body(c, true)).advanceSlots ?? 0;
+    if (!Number.isInteger(slots) || slots < 0) {
+      throw new EnergyError('INVALID_REQUEST', 'advanceSlots は 0 以上の整数で指定してください');
+    }
+    home.reset();
+    if (slots > 0) home.advance(slots);
+    return c.json(home.getStatus());
   });
 
   return app;
-}
-
-function accountId(c: Context): string {
-  const id = c.req.header('X-Account-Id');
-  if (!id) throw new ExchangeError('INVALID_REQUEST', 'X-Account-Id ヘッダが必要です');
-  return id;
-}
-
-function intQuery(c: Context, name: string): number | undefined {
-  const raw = c.req.query(name);
-  if (raw === undefined) return undefined;
-  return /^-?\d+$/.test(raw) ? Number(raw) : Number.NaN;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -76,6 +44,6 @@ async function body(c: Context, allowEmpty = false): Promise<any> {
     if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not an object');
     return parsed;
   } catch {
-    throw new ExchangeError('INVALID_REQUEST', 'リクエスト本文が JSON オブジェクトではありません');
+    throw new EnergyError('INVALID_REQUEST', 'リクエスト本文が JSON オブジェクトではありません');
   }
 }
