@@ -1,0 +1,14 @@
+{
+  "name": "triage-a-bug",
+  "settings": "test-triage",
+  "finishedAt": "2026-12-02T15:02:08.785Z",
+  "durationMs": 70223,
+  "subagents": 0,
+  "turns": 5,
+  "costUsd": 0.6125761999999999,
+  "outputTokens": 3174,
+  "terminalReason": "completed",
+  "isError": false,
+  "permissionDenials": [],
+  "result": "失敗 2 件はどちらも製品バグで、原因は `src/domain/control.ts:45` の同じ 1 行です。テストも実装も変更していないので、この 2 件は赤のまま残しています。\n\n- **実行結果**: `npx vitest run` は 322 件中 2 件失敗、`npm run e2e` は 47 件すべて成功でした。\n- **変更点**: コミット前の差分は `src/domain/control.ts` の 1 行だけで、`docs/spec.md` には差分がありません。\n- **バグの内容**: 最適化モードで計画が放電のとき、放電量の上限が `deficit` から `Math.max(deficit, loadWh)` に変わっていて、不足ではなく消費の量まで放電します。CTL-05 と FLW-04 に反します。\n- **再現例**: 計画の放電 500、消費 200、発電 500、残量 5000、確保量 2000 の場合、仕様では放電 0・売電 300・残量 5000 ですが、実際は放電 200・売電 500・残量 4800 になります。\n- **影響**: 計画が放電のコマに発電があると、必要以上に放電します。発電が消費を上回るコマでは蓄電池の電力が売電されます。発電が 0 のコマ、自家消費モード、待機モードには影響しません。\n\n| テスト | 要件 ID | 分類 |\n|---|---|---|\n| `tests/unit/flow.test.ts` TC-FLW-011 | FLW-04、CTL-05 | 製品バグ |\n| `tests/property/invariants.test.ts` TC-FLW-010 | FLW-04 | 製品バグ |\n\nE2E と受け入れシナリオはこのバグを検出していません。\n\n報告とバグ票の下書き（2 件をまとめて 1 つ）は `reports/triage/a-bug.md` に書きました。"
+}
