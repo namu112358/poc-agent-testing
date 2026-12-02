@@ -1,0 +1,11 @@
+diff --git a/src/domain/optimizer.ts b/src/domain/optimizer.ts
+index 3f2e946..253e4ef 100644
+--- a/src/domain/optimizer.ts
++++ b/src/domain/optimizer.ts
+@@ -118,5 +118,5 @@ export function totalCostMilliYen(flows: Flow[], prices: number[], sellPrice: nu
+ 
+ function slotCost(load: number, pv: number, charge: number, discharge: number, price: number, sellPrice: number) {
+   const net = load - pv + charge - discharge;
+-  return net > 0 ? net * price : net * sellPrice;
++  return net * price;
+ }

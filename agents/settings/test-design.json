@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Read", "Glob", "Grep", "Write", "Edit", "Bash(npx tsx scripts/trace.ts:*)"],
+    "deny": [
+      "Read(./src/**)",
+      "Read(./public/**)",
+      "Read(./tests/**)",
+      "Read(./seeded-bugs/**)",
+      "Read(./api/**)",
+      "Read(./reports/**)",
+      "Edit(./src/**)",
+      "Edit(./public/**)",
+      "Edit(./tests/**)",
+      "Edit(./seeded-bugs/**)",
+      "Edit(./docs/spec.md)",
+      "Edit(./scripts/**)",
+      "Edit(./agents/**)",
+      "Edit(./.claude/**)",
+      "WebFetch",
+      "WebSearch",
+      "Agent"
+    ]
+  }
+}

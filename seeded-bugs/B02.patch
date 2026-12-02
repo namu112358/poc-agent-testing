@@ -1,0 +1,13 @@
+diff --git a/src/domain/forecast.ts b/src/domain/forecast.ts
+index 6f86700..fff7b03 100644
+--- a/src/domain/forecast.ts
++++ b/src/domain/forecast.ts
+@@ -44,7 +44,7 @@ export function clearSkyWh(slot: number): number {
+ /** 天気予報に基づく 1 日分の発電量予測。午前はコマ 0〜23、午後はコマ 24〜47 */
+ export function forecastPv(weather: { am: Weather; pm: Weather }): number[] {
+   return Array.from({ length: SLOTS_PER_DAY }, (_, slot) => {
+-    const factor = WEATHER_PERCENT[slot < SLOTS_PER_DAY / 2 ? weather.am : weather.pm];
++    const factor = WEATHER_PERCENT[slot <= SLOTS_PER_DAY / 2 ? weather.am : weather.pm];
+     return floor10((PV_SLOT_RATED_WH * (CLEAR_SKY_PERCENT[slot] as number) * factor) / 10_000);
+   });
+ }

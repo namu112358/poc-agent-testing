@@ -1,7 +1,9 @@
 node_modules/
 coverage/
-reports/
+reports/mutation/
+reports/runs/raw/
 test-results/
 playwright-report/
 .stryker-tmp/
 *.log
+.bugs-applied

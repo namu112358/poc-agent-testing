@@ -1,0 +1,13 @@
+diff --git a/src/domain/optimizer.ts b/src/domain/optimizer.ts
+index 3f2e946..055f76b 100644
+--- a/src/domain/optimizer.ts
++++ b/src/domain/optimizer.ts
+@@ -62,7 +62,7 @@ export function optimize(input: PlanInput): Flow[] {
+ 
+       for (let k = 1; k <= maxDischargeSteps; k++) {
+         const discharge = k * ACTION_STEP_WH;
+-        if (discharge > deficit || socWh - discharge < reserveWh) break;
++        if (discharge > deficit || socWh - discharge < 0) break;
+         const target = s - k * stepUnits;
+         const c = slotCost(load, pv, 0, discharge, price, sellPrice) + (cost[next + target] as number);
+         const th = discharge + (throughput[next + target] as number);

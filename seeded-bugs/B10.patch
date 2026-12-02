@@ -1,0 +1,13 @@
+diff --git a/public/index.html b/public/index.html
+index 39b6871..947f0e3 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -12,7 +12,7 @@
+       <div class="clock">
+         <span>現在 <strong data-testid="now">-</strong></span>
+         <button type="button" data-testid="advance-1" data-advance="1">30 分進める</button>
+-        <button type="button" data-testid="advance-6" data-advance="6">3 時間進める</button>
++        <button type="button" data-testid="advance-6" data-advance="5">3 時間進める</button>
+         <button type="button" data-testid="reset">最初に戻す</button>
+       </div>
+     </header>

@@ -1,0 +1,12 @@
+diff --git a/src/domain/forecast.ts b/src/domain/forecast.ts
+index 6f86700..0e54b5d 100644
+--- a/src/domain/forecast.ts
++++ b/src/domain/forecast.ts
+@@ -69,6 +69,6 @@ export function correctPvForecast(
+   cumulativeForecastWh: number,
+ ): number[] {
+   return original.map((wh, slot) =>
+-    slot < fromSlot ? wh : Math.min(floor10((wh * cumulativeActualWh) / cumulativeForecastWh), clearSkyWh(slot)),
++    slot < fromSlot ? wh : Math.min(Math.round((wh * cumulativeActualWh) / cumulativeForecastWh / 10) * 10, clearSkyWh(slot)),
+   );
+ }

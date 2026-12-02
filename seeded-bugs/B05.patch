@@ -1,0 +1,13 @@
+diff --git a/src/domain/control.ts b/src/domain/control.ts
+index b26fc76..b3e83d0 100644
+--- a/src/domain/control.ts
++++ b/src/domain/control.ts
+@@ -42,7 +42,7 @@ export function clampPlannedAction(
+ ): Action {
+   if (planned.dischargeWh > 0) {
+     const deficit = Math.max(0, loadWh - pvWh);
+-    return { chargeWh: 0, dischargeWh: Math.min(planned.dischargeWh, deficit, Math.max(0, socWh - reserveWh)) };
++    return { chargeWh: 0, dischargeWh: Math.min(planned.dischargeWh, Math.max(deficit, loadWh), Math.max(0, socWh - reserveWh)) };
+   }
+   return { chargeWh: Math.min(planned.chargeWh, chargeRoomWh(socWh, battery)), dischargeWh: 0 };
+ }

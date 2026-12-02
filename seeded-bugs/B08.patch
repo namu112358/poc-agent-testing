@@ -1,0 +1,13 @@
+diff --git a/src/domain/home.ts b/src/domain/home.ts
+index 9d89976..0bb65b1 100644
+--- a/src/domain/home.ts
++++ b/src/domain/home.ts
+@@ -220,7 +220,7 @@ export class HomeEnergySystem {
+       forecast += day.pvOriginal[i] as number;
+     }
+     if (forecast < DEVIATION_MIN_FORECAST_WH) return;
+-    if (Math.abs(actual - forecast) * 100 <= DEVIATION_THRESHOLD_PERCENT * forecast) return;
++    if (Math.abs(actual - forecast) * 100 < DEVIATION_THRESHOLD_PERCENT * forecast) return;
+     day.pvForecast = correctPvForecast(day.pvOriginal, slot + 1, actual, forecast);
+     day.deviationReplanned = true;
+     this.replan(dayIndex, slot + 1, 'DEVIATION');

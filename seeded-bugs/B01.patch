@@ -1,0 +1,15 @@
+diff --git a/src/domain/config.ts b/src/domain/config.ts
+index 2232df1..630366c 100644
+--- a/src/domain/config.ts
++++ b/src/domain/config.ts
+@@ -39,8 +39,8 @@ export const TARIFF: readonly { from: number; to: number; price: number }[] = [
+   { from: 0, to: 14, price: 16 },
+   { from: 14, to: 20, price: 32 },
+   { from: 20, to: 34, price: 26 },
+-  { from: 34, to: 46, price: 32 },
+-  { from: 46, to: 48, price: 16 },
++  { from: 34, to: 45, price: 32 },
++  { from: 45, to: 48, price: 16 },
+ ];
+ 
+ /** 標準負荷パターン（Wh/コマ）。from 以上 to 未満のコマに適用 */
