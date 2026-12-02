@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write",
+      "Edit",
+      "Agent",
+      "mcp__playwright-test",
+      "Bash(npx bddgen:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npx tsx scripts/trace.ts:*)"
+    ],
+    "deny": [
+      "Read(./src/**)",
+      "Read(./public/**)",
+      "Read(./seeded-bugs/**)",
+      "Read(./reports/snapshots/**)",
+      "Read(./reports/bug-detection.json)",
+      "Read(./experiments/**)",
+      "Edit(./src/**)",
+      "Edit(./public/**)",
+      "Edit(./tests/**)",
+      "Edit(./e2e/**)",
+      "Edit(./features/*.feature)",
+      "Edit(./features/steps/vocabulary.md)",
+      "Edit(./seeded-bugs/**)",
+      "Edit(./docs/**)",
+      "Edit(./scripts/**)",
+      "Edit(./agents/**)",
+      "Edit(./.claude/**)",
+      "Edit(./playwright.config.ts)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}
