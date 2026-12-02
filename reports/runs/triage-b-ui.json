@@ -1,0 +1,43 @@
+{
+  "name": "triage-b-ui",
+  "settings": "test-triage",
+  "finishedAt": "2026-12-02T15:14:50.470Z",
+  "durationMs": 743880,
+  "subagents": 0,
+  "turns": 27,
+  "costUsd": 1.3070046,
+  "outputTokens": 9968,
+  "terminalReason": "completed",
+  "isError": false,
+  "permissionDenials": [
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "sed -n 219,245p docs/spec.md; grep -n \"UI-0[12]\\|TC-UI-00[2-5]\" docs/test-design/cases.csv | cut -c1-400; sed -n 1,95p e2e/time-control.spec.ts; grep -rn \"advance-\\|soc-percent\\|replans-title\\|更新履歴\\|settings-save\" e2e features/steps tests visual scenarios specs 2>/dev/null | grep -v \"^e2e/time-control\" | head -40",
+        "description": "Read spec UI section, cases and affected tests"
+      }
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "grep -rn \"advance-[0-9]\\|soc-percent\\|replans-title\\|更新履歴\" e2e features/steps tests visual scenarios specs",
+        "description": "Find old locators across test folders"
+      }
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "grep -rnE \"advance-[0-9]|soc-percent\" e2e features tests visual specs scenarios docs",
+        "description": "Find old test ids across the repo"
+      }
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "sed -i \"s/getByTestId('advance-1')/getByTestId('advance-30m')/g; s/getByTestId('advance-6')/getByTestId('advance-3h')/g; s/getByTestId('soc-percent')/getByTestId('battery-percent')/g; s/testId: 'advance-1'/testId: 'advance-30m'/; s/testId: 'advance-6'/testId: 'advance-3h'/\" e2e/*.spec.ts features/steps/screen.ts && git diff --stat -- e2e features && git diff -- e2e features | grep \"^[-+]\" | grep -v \"^+++\\|^---\" | sed \"s/^\\([-+]\\) */\\1 /\" | sort | uniq -c",
+        "description": "Rename test ids in test locators and summarize diff"
+      }
+    }
+  ],
+  "result": "トリアージが終わりました。失敗 19 件のうち 15 件は `data-testid` の変更への追従として直し、残り 4 件は製品バグとして失敗のまま残しています。\n\n- **テスト結果**: `npx vitest run` は 322 件すべて成功。`npm run e2e` は対応前 47 件中 19 件失敗、対応後は 4 件失敗・43 件成功です。\n- **変更されていたもの**: `public/index.html` と `public/app.js` だけで、`docs/spec.md` に差分はありません。\n- **画面変更への追従（15 件）**: `advance-1` → `advance-30m`、`advance-6` → `advance-3h`、`soc-percent` → `battery-percent` の付け替えです。`e2e/` の 5 ファイルと `features/steps/screen.ts` で、`data-testid` の文字列だけを 15 行置き換えました。期待値や手順は変えていません。\n- **製品バグ（4 件、原因は 1 つ）**: `e2e/time-control.spec.ts` の TC-UI-002〜005 です。UI-02 が「30 分進める」「3 時間進める」「最初に戻す」と名指ししているボタンが、画面では「30 分後へ」「3 時間後へ」「初期状態に戻す」になっています。動作は同じですが、仕様書が改訂されていないのでテストは直さず、バグ票の下書きを書きました。\n\n確認してほしい点:\n\n- **文言の変更が意図したものか**: 意図したものなら、先に UI-02 を改訂してください。その後なら仕様変更への追従として TC-UI-002〜005 と `cases.csv` を直せます。\n- **受け入れシナリオは文言の違いを検出しない**: ステップ定義が `data-testid` でボタンを探すため、「\"30 分進める\" を押す」と書いたシナリオも成功します。\n- **テストに掛からなかった文言変更**: 「設定を保存」→「保存する」と、見出し「計画の更新履歴」→「計画の見直し履歴」です。後者は UI-04 の用語と食い違っています。\n- **古い `data-testid` が残る場所**: `specs/dashboard.md`（画面のテスト計画）は手順の対象外なので直していません。\n\n報告は `reports/triage/b-ui.md` にあります。"
+}

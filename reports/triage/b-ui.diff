@@ -1,0 +1,137 @@
+diff --git a/e2e/charts.spec.ts b/e2e/charts.spec.ts
+index c8f0e24..c061aa9 100644
+--- a/e2e/charts.spec.ts
++++ b/e2e/charts.spec.ts
+@@ -50,7 +50,7 @@ test.describe('グラフ', () => {
+     await resetAndReload(request, page, 0);
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 00:00');
+     for (const time of ['03:00', '06:00', '09:00', '12:00']) {
+-      await page.getByTestId('advance-6').click();
++      await page.getByTestId('advance-3h').click();
+       await expect(page.getByTestId('now')).toHaveText(`2026-06-01 ${time}`);
+     }
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 12:00');
+@@ -131,7 +131,7 @@ test.describe('グラフ', () => {
+ 
+     // 3. 「3 時間進める」を 4 回押す
+     for (const time of ['03:00', '06:00', '09:00', '12:00']) {
+-      await page.getByTestId('advance-6').click();
++      await page.getByTestId('advance-3h').click();
+       await expect(page.getByTestId('now')).toHaveText(`2026-06-01 ${time}`);
+     }
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 12:00');
+@@ -256,7 +256,7 @@ test.describe('グラフ', () => {
+     // 1. 初期状態にリセットし、「3 時間進める」を 1 回押す
+     await resetAndReload(request, page, 0);
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 00:00');
+-    await page.getByTestId('advance-6').click();
++    await page.getByTestId('advance-3h').click();
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 03:00');
+ 
+     // 2. 今日のグラフの現在位置を確認する
+diff --git a/e2e/day-switch.spec.ts b/e2e/day-switch.spec.ts
+index dfa3072..987c9c3 100644
+--- a/e2e/day-switch.spec.ts
++++ b/e2e/day-switch.spec.ts
+@@ -104,7 +104,7 @@ test.describe('日付切替', () => {
+     await expect(page.getByTestId('day-2026-06-01')).toContainText('今日');
+ 
+     // 2. 「30 分進める」をクリックする
+-    await page.getByTestId('advance-1').click();
++    await page.getByTestId('advance-30m').click();
+     await expect(page.getByTestId('now')).toHaveText('2026-06-02 00:00');
+     await expect(page.getByTestId('selected-date')).toHaveText('2026-06-02（火）');
+     await expect(page.getByTestId('day-2026-06-02')).toHaveAttribute('aria-pressed', 'true');
+@@ -122,7 +122,7 @@ test.describe('日付切替', () => {
+     await expect(page.getByTestId('selected-date')).toHaveText('2026-06-03（水）');
+ 
+     // 3. 「30 分進める」をクリックする
+-    await page.getByTestId('advance-1').click();
++    await page.getByTestId('advance-30m').click();
+     await expect(page.getByTestId('now')).toHaveText('2026-06-02 00:00');
+     await expect(page.getByTestId('day-2026-06-02')).toContainText('今日');
+     await expect(page.getByTestId('selected-date')).toHaveText('2026-06-03（水）');
+diff --git a/e2e/slot-table.spec.ts b/e2e/slot-table.spec.ts
+index 371bb00..91e5023 100644
+--- a/e2e/slot-table.spec.ts
++++ b/e2e/slot-table.spec.ts
+@@ -29,7 +29,7 @@ test.describe('明細', () => {
+     await expect(page.getByTestId('notice')).toContainText('設定を保存し、計画を更新しました');
+ 
+     // 3. 「30 分進める」をクリックする
+-    await page.getByTestId('advance-1').click();
++    await page.getByTestId('advance-30m').click();
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 00:30');
+ 
+     // 4. API から今日の明細を取得する
+diff --git a/e2e/summary.spec.ts b/e2e/summary.spec.ts
+index 18eb3b2..f2a8b59 100644
+--- a/e2e/summary.spec.ts
++++ b/e2e/summary.spec.ts
+@@ -22,7 +22,7 @@ test.describe('サマリ表示', () => {
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 00:00');
+ 
+     // 2. 蓄電池の残量カードを確認する
+-    await expect(page.getByTestId('soc-percent')).toHaveText('50.0');
++    await expect(page.getByTestId('battery-percent')).toHaveText('50.0');
+     await expect(page.getByTestId('kpi-soc')).toContainText('50.0%');
+     await expect(page.getByTestId('soc-detail')).toHaveText(/5,?000 \/ 10,?000 Wh/);
+     await expect(page.getByTestId('soc-detail')).toHaveText(/停電時用 2,?000 Wh を確保/);
+@@ -51,7 +51,7 @@ test.describe('サマリ表示', () => {
+ 
+     // 2. 「3 時間進める」を 4 回クリックする
+     for (const time of ['03:00', '06:00', '09:00', '12:00']) {
+-      await page.getByTestId('advance-6').click();
++      await page.getByTestId('advance-3h').click();
+       await expect(page.getByTestId('now')).toHaveText(`2026-06-01 ${time}`);
+     }
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 12:00');
+diff --git a/e2e/time-control.spec.ts b/e2e/time-control.spec.ts
+index 82e8920..d342029 100644
+--- a/e2e/time-control.spec.ts
++++ b/e2e/time-control.spec.ts
+@@ -80,16 +80,16 @@ test.describe('時刻操作', () => {
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 00:00');
+ 
+     // 2. 「3 時間進める」を 2 回クリックする
+-    await page.getByTestId('advance-6').click();
++    await page.getByTestId('advance-3h').click();
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 03:00');
+-    await page.getByTestId('advance-6').click();
++    await page.getByTestId('advance-3h').click();
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 06:00');
+-    await expect(page.getByTestId('soc-percent')).not.toHaveText('50.0');
++    await expect(page.getByTestId('battery-percent')).not.toHaveText('50.0');
+ 
+     // 3. 「最初に戻す」をクリックする
+     await page.getByRole('button', { name: '最初に戻す' }).click();
+     await expect(page.getByTestId('now')).toHaveText('2026-06-01 00:00');
+-    await expect(page.getByTestId('soc-percent')).toHaveText('50.0');
++    await expect(page.getByTestId('battery-percent')).toHaveText('50.0');
+     await expect(page.getByTestId('soc-detail')).toHaveText(/5,?000 \/ 10,?000 Wh/);
+     await expect(page.getByTestId('selected-date')).toContainText('2026-06-01（月）');
+   });
+diff --git a/features/steps/screen.ts b/features/steps/screen.ts
+index c7a9ee5..17f37cd 100644
+--- a/features/steps/screen.ts
++++ b/features/steps/screen.ts
+@@ -16,8 +16,8 @@ const MODES: Record<string, string> = {
+ 
+ /** ボタン: 語彙表の名前 → data-testid。advances は押すと時刻が進むもの */
+ const BUTTONS: Record<string, { testId: string; advances: boolean }> = {
+-  '30 分進める': { testId: 'advance-1', advances: true },
+-  '3 時間進める': { testId: 'advance-6', advances: true },
++  '30 分進める': { testId: 'advance-30m', advances: true },
++  '3 時間進める': { testId: 'advance-3h', advances: true },
+   最初に戻す: { testId: 'reset', advances: false },
+ };
+ 
+@@ -95,7 +95,7 @@ export function slotTime(slot: number): string {
+ // 画面の要素
+ export const nowLabel = (page: Page) => page.getByTestId('now');
+ export const selectedDate = (page: Page) => page.getByTestId('selected-date');
+-export const socPercent = (page: Page) => page.getByTestId('soc-percent');
++export const socPercent = (page: Page) => page.getByTestId('battery-percent');
+ export const notice = (page: Page) => page.getByTestId('notice');
+ export const modeSelect = (page: Page) => page.getByTestId('mode-select');
+ export const reserveInput = (page: Page) => page.getByTestId('reserve-input');
