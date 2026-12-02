@@ -1,0 +1,44 @@
+diff --git a/docs/spec.md b/docs/spec.md
+index cea2c79..c8fdd64 100644
+--- a/docs/spec.md
++++ b/docs/spec.md
+@@ -1,6 +1,6 @@
+ # 家庭向けエネルギーダッシュボード 機能仕様書
+ 
+-- 版: 1.0
++- 版: 1.1（夜間の買電単価を 16 円から 18 円に改定）
+ - 位置づけ: AI Agent によるテスト工程効率化デモの**テストベース**（テスト設計の入力）
+ - 家庭・設備・料金・気象はすべて架空であり、実在の事業者・料金メニューとは関係しない
+ 
+@@ -61,11 +61,11 @@
+ 
+ | 時間帯 | コマ | 買電単価 |
+ |---|---|---|
+-| 0:00〜7:00 | 0〜13 | 16 |
++| 0:00〜7:00 | 0〜13 | 18 |
+ | 7:00〜10:00 | 14〜19 | 32 |
+ | 10:00〜17:00 | 20〜33 | 26 |
+ | 17:00〜23:00 | 34〜45 | 32 |
+-| 23:00〜24:00 | 46〜47 | 16 |
++| 23:00〜24:00 | 46〜47 | 18 |
+ 
+ ## 3. 予測（FCT）
+ 
+diff --git a/src/domain/config.ts b/src/domain/config.ts
+index 2232df1..65897cf 100644
+--- a/src/domain/config.ts
++++ b/src/domain/config.ts
+@@ -36,11 +36,11 @@ export const WEATHER_PERCENT: Record<Weather, number> = { SUNNY: 100, CLOUDY: 45
+ 
+ /** 買電単価（円/kWh）の時間帯。from 以上 to 未満のコマに適用 */
+ export const TARIFF: readonly { from: number; to: number; price: number }[] = [
+-  { from: 0, to: 14, price: 16 },
++  { from: 0, to: 14, price: 18 },
+   { from: 14, to: 20, price: 32 },
+   { from: 20, to: 34, price: 26 },
+   { from: 34, to: 46, price: 32 },
+-  { from: 46, to: 48, price: 16 },
++  { from: 46, to: 48, price: 18 },
+ ];
+ 
+ /** 標準負荷パターン（Wh/コマ）。from 以上 to 未満のコマに適用 */

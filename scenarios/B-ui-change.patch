@@ -1,0 +1,57 @@
+diff --git a/public/app.js b/public/app.js
+index c5602f8..baf876d 100644
+--- a/public/app.js
++++ b/public/app.js
+@@ -57,7 +57,7 @@ function renderHeader() {
+ 
+ function renderTiles(today) {
+   const { socWh, socPercent, reserveWh, settings, battery } = state.status;
+-  byTestId('soc-percent').textContent = socPercent.toFixed(1);
++  byTestId('battery-percent').textContent = socPercent.toFixed(1);
+   byTestId('soc-detail').textContent =
+     `${num(socWh)} / ${num(battery.capacityWh)} Wh（停電時用 ${num(reserveWh)} Wh を確保）`;
+   $('#soc-bar').style.width = `${socPercent}%`;
+diff --git a/public/index.html b/public/index.html
+index 6772315..87fb5fa 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -11,9 +11,9 @@
+       <h1>家庭エネルギーダッシュボード <small>太陽光 5 kW・蓄電池 10 kWh（デモ用の仮想データ）</small></h1>
+       <div class="clock">
+         <span>現在 <strong data-testid="now">-</strong></span>
+-        <button type="button" data-testid="advance-1" data-advance="1">30 分進める</button>
+-        <button type="button" data-testid="advance-6" data-advance="6">3 時間進める</button>
+-        <button type="button" data-testid="reset">最初に戻す</button>
++        <button type="button" data-testid="advance-30m" data-advance="1">30 分後へ</button>
++        <button type="button" data-testid="advance-3h" data-advance="6">3 時間後へ</button>
++        <button type="button" data-testid="reset">初期状態に戻す</button>
+       </div>
+     </header>
+ 
+@@ -22,7 +22,7 @@
+     <section class="tiles" aria-label="現在の状況">
+       <div class="tile" data-testid="kpi-soc">
+         <h2>蓄電池の残量</h2>
+-        <p class="value"><span data-testid="soc-percent">-</span><small>%</small></p>
++        <p class="value"><span data-testid="battery-percent">-</span><small>%</small></p>
+         <div class="meter" aria-hidden="true"><i id="soc-bar"></i><b id="reserve-mark"></b></div>
+         <p class="sub" data-testid="soc-detail">-</p>
+       </div>
+@@ -94,7 +94,7 @@
+               停電時用に残す量（%）
+               <input name="reservePercent" type="number" min="0" max="50" step="1" data-testid="reserve-input" />
+             </label>
+-            <button type="submit" data-testid="settings-save">設定を保存</button>
++            <button type="submit" data-testid="settings-save">保存する</button>
+           </form>
+         </section>
+ 
+@@ -104,7 +104,7 @@
+         </section>
+ 
+         <section aria-labelledby="replans-title">
+-          <h2 id="replans-title">計画の更新履歴</h2>
++          <h2 id="replans-title">計画の見直し履歴</h2>
+           <ul id="replans" data-testid="replans"></ul>
+         </section>
+       </aside>
