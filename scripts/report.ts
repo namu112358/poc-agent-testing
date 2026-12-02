@@ -19,9 +19,14 @@ const minutes = (ms: number) => ms / 60000;
 const PHASES: [string, string, string][] = [
   ['test-design', 'テスト設計', 'design'],
   ['test-implement', 'テスト実装', 'implement'],
-  ['test-strengthen-1', '検証の強化', 'implement'],
   ['e2e-plan', 'E2E の計画', 'e2e'],
   ['e2e-generate', 'E2E の実装', 'e2e'],
+  ['test-strengthen-1', '検証の強化', 'implement'],
+  ['bdd-design', '受け入れシナリオの作成', 'design'],
+  ['bdd-implement', 'ステップ定義の実装', 'e2e'],
+  ['test-design-update', 'テスト設計の更新（契約・モデルベース）', 'design'],
+  ['test-implement-update', 'テスト実装の追加（契約・モデルベース）', 'implement'],
+  ['exploratory', '探索的テスト', 'explore'],
   ['triage-a-bug', '保守 A: 製品バグ', 'triage'],
   ['triage-b-ui', '保守 B: 画面変更', 'triage'],
   ['triage-c-spec', '保守 C: 仕様変更', 'triage'],
@@ -207,9 +212,10 @@ function traceSection(): string {
 
 function baselineSection(): string {
   const groups: [string, string, string][] = [
-    ['design', 'テスト設計', 'test_design_hours'],
-    ['implement', '単体・API テストの実装', 'test_implement_hours'],
-    ['e2e', 'E2E テストの実装', 'e2e_hours'],
+    ['design', 'テスト設計（受け入れシナリオを含む）', 'test_design_hours'],
+    ['implement', '単体・API テストの実装と強化', 'test_implement_hours'],
+    ['e2e', 'E2E テストとステップ定義の実装', 'e2e_hours'],
+    ['explore', '探索的テスト', 'exploratory_hours'],
     ['triage', '失敗の調査と保守（3 件）', 'triage_hours'],
   ];
   const rows = groups.map(([group, label, key]) => {

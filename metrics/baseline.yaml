@@ -6,4 +6,5 @@
 test_design_hours:
 test_implement_hours:
 e2e_hours:
+exploratory_hours:
 triage_hours:
