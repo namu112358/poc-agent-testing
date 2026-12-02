@@ -6,7 +6,7 @@
     {
       "id": "B01",
       "detected": true,
-      "failedTests": 12,
+      "failedTests": 13,
       "examples": [
         "明細: 買電単価と予測（TRF-01、FCT） TC-TRF-011 [TRF-01][API-07] 休日（6/6）の買電単価が平日（6/1）と同じ",
         "明細: 項目と区分（API-07・08） TC-API-024 [API-07][TRF-01] 48 コマの時刻と買電単価を返す",

@@ -7,9 +7,9 @@
 |---|---|---|---|---|
 | src/domain/control.ts:24 | 生存 | EqualityOperator | `if (surplus > 0) {` | `surplus >= 0` |
 | src/domain/errors.ts:24 | 生存 | StringLiteral | `this.name = 'EnergyError';` | `""` |
+| src/domain/forecast.ts:16 | 生存 | ConditionalExpression | `if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;` | `false` |
 | src/domain/forecast.ts:16 | 生存 | Regex | `if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;` | `/\d{4}-\d{2}-\d{2}$/` |
 | src/domain/forecast.ts:16 | 生存 | Regex | `if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;` | `/^\d{4}-\d{2}-\d{2}/` |
-| src/domain/forecast.ts:16 | 生存 | ConditionalExpression | `if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;` | `false` |
 | src/domain/home.ts:46 | 生存 | ArrayDeclaration | `private days: DayRecord[] = [];` | `["Stryker was here"]` |
 | src/domain/home.ts:50 | 生存 | ObjectLiteral | `private settings: Settings = { ...DEFAULT_SETTINGS };` | `{}` |
 | src/domain/home.ts:65 | 生存 | ArrayDeclaration | `plan: Array<Flow \| null>(SLOTS_PER_DAY).fill(null),` | `Array()` |
