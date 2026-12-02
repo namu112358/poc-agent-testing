@@ -1,7 +1,7 @@
 // 仕様書の要件が EARS の型に沿っているかを検査する。
 //   npx tsx scripts/ears-lint.ts
 // 検査内容:
-//   - 型の列が U / E / S / X / C のいずれかであること
+//   - 型の列が U / E / S / X / C のいずれか、またはその併記（U+X など）であること
 //   - すべての文が「システムは」を含み、「なければならない」「てはならない」で終わること
 //   - 型に応じた書き出しの語があること（E:「とき、」 S:「間、」 X:「もし〜ならば」 C:「間、」と「とき、」）
 import { readFileSync } from 'node:fs';
@@ -37,12 +37,17 @@ for (const line of readFileSync('docs/spec.md', 'utf8').split('\n')) {
   const type = rawType.trim();
   total += 1;
   counts[type] = (counts[type] ?? 0) + 1;
-  const keyword = KEYWORDS[type];
-  if (!keyword) {
-    errors.push(`${id}: 型「${type}」は U / E / S / X / C のいずれでもありません`);
-    continue;
+  // 型の違う文が 1 つの ID にある場合は「U+X」のように並べて書く
+  for (const part of type.split('+')) {
+    const keyword = KEYWORDS[part];
+    if (!keyword) {
+      errors.push(`${id}: 型「${part}」は U / E / S / X / C のいずれでもありません`);
+      continue;
+    }
+    // U と併記された型は、どれかの文がその形であればよい
+    const target = part === 'U' && type.includes('+') ? sentences(text).find((t) => t.startsWith('システムは')) ?? '' : text;
+    if (!keyword.test(target)) errors.push(`${id}: 型 ${part} なのに${keyword.label}形になっていません`);
   }
-  if (!keyword.test(text)) errors.push(`${id}: 型 ${type} なのに${keyword.label}形になっていません`);
   for (const sentence of sentences(text)) {
     if (!sentence.includes('システムは')) errors.push(`${id}: 主語「システムは」のない文があります（${sentence.slice(0, 30)}…）`);
     if (!/(なければならない|てはならない|なければならず、.+てはならない)$/.test(sentence)) {
