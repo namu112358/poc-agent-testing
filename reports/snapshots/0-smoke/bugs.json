@@ -1,0 +1,67 @@
+{
+  "detected": 0,
+  "total": 10,
+  "e2eIncluded": true,
+  "bugs": [
+    {
+      "id": "B01",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B02",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B03",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B04",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B05",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B06",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B07",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B08",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B09",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B10",
+      "detected": false,
+      "failedTests": 0,
+      "examples": []
+    }
+  ]
+}
