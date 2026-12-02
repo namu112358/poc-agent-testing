@@ -263,7 +263,7 @@ const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>テスト工程の計測結果</title><style>${css}</style></head><body><main>
 <h1>AI Agent によるテスト工程の計測結果</h1>
-<p class="lead">題材: 家庭エネルギーダッシュボード（要件 ${trace?.requirements ?? '—'} 件）。数値はすべてこのリポジトリでの実行結果。</p>
+<p class="lead">題材: 家庭向けエネルギーダッシュボード（要件 ${trace?.requirements ?? '—'} 件）。数値はすべてこのリポジトリでの実行結果。</p>
 ${summaryTiles()}
 ${section('工程ごとのエージェントの実行', phaseSection())}
 ${section('テストの質の推移', qualitySection())}
