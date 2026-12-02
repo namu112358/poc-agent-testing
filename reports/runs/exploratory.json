@@ -1,0 +1,29 @@
+{
+  "name": "exploratory",
+  "settings": "exploratory",
+  "finishedAt": "2026-12-02T15:26:59.038Z",
+  "durationMs": 431152,
+  "subagents": 0,
+  "turns": 36,
+  "costUsd": 3.8723595999999993,
+  "outputTokens": 34254,
+  "terminalReason": "completed",
+  "isError": false,
+  "permissionDenials": [
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "head -5 docs/test-design/cases.csv; wc -l docs/test-design/cases.csv; cut -d, -f1-4 docs/test-design/cases.csv | cut -c1-110 | sed -n '2,400p'; cat docs/test-design/questions.md | head -80; ls seeded-bugs reports/runs | head -30",
+        "description": "Skim designed test cases and open questions"
+      }
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "ls e2e specs features/steps | head -40; curl -s localhost:3220/api/status",
+        "description": "List e2e files and check app status"
+      }
+    }
+  ],
+  "result": "探索的テスト session-1 を終え、報告を `reports/exploratory/session-1.md` に書きました。仕様書と食い違う計算や表示（不具合の疑い）は 0 件で、指摘は 10 件（仕様の不備 3 件、使い勝手 7 件）です。\n\nチャーターの指定がなかったので、既定の 3 つ（操作の順序と組合せ、端の状態、利用者の誤操作）を順に行いました。アプリは開始前に初期化し、終了時も初期状態に戻してあります。\n\n特に見てほしい指摘は次の 4 つです。\n\n- **未保存の入力が消える（指摘 4）**: モードや停電時用の残量を変えて保存せずに時刻を進めたり日付を切り替えたりすると、断りなく保存済みの値に戻ります。切替直後に打った入力も上書きされ、探索中に一度、意図しない値のまま保存されました。\n- **保存の通知が実態と合わない（指摘 1〜3）**: 値を変えずに保存しても、空欄で保存しても、データの終わりで保存しても、「設定を保存し、計画を更新しました」と出ます。更新履歴は増えていません。\n- **計画の残量が実績とつながらない（指摘 7）**: 今日の明細で、23:00 の実績が 2,700 Wh、23:30 の計画が放電 300 Wh なのに残量 2,070 Wh、という並びになります。仕様どおりですが、表を上から読むと計算が合わないように見えます。\n- **終了後のタイル（指摘 5）**: 全コマの実績があるのに「発電の実績はまだありません」と出ます。\n\n残りは、残り 6 コマ未満での「3 時間進める」がエラーになる点、「最初に戻す」に確認がない点、通知の「180 分」とボタンの「3 時間」の不一致、節約額の 1 円のずれです。\n\n検算は、単価、当初予測、収支、残量、集計、ずれ検知の補正、満充電と確保量ちょうどの境界について行い、確かめた範囲はすべて仕様どおりでした。\n\n確かめきれなかった点は 3 つあります。\n\n- 全角の数字を日本語入力で実際に打った場合\n- グラフの線種と、指摘 7 に対応するグラフの継ぎ目の目視\n- 6/2・6/6・6/7 の明細の全行（休日の消費パターンを含む）\n\n操作は合計で約 200 手で、目安の 30〜40 手を超えています。うち約 70 手は 7 日分の時刻を進めるためのボタンのくり返しです。"
+}
