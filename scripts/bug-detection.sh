@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# 仕込みバグを 1 件ずつ適用して全テストを実行し、検出できたかを記録する。
+# 結果は reports/bug-detection.json に保存する。e2e/ があれば画面のテストも実行する。
+set -uo pipefail
+cd "$(dirname "$0")/.."
+scripts/bug.sh revert > /dev/null
+tmp=$(mktemp -d)
+for patch in seeded-bugs/*.patch; do
+  id=$(basename "$patch" .patch)
+  scripts/bug.sh apply "$id" > /dev/null
+  npx vitest run --reporter=json --outputFile="$tmp/$id.unit.json" > /dev/null 2>&1
+  if [ -f playwright.config.ts ]; then
+    PLAYWRIGHT_JSON_OUTPUT_NAME="$tmp/$id.e2e.json" npx playwright test --reporter=json --trace off > /dev/null 2>&1
+  fi
+  scripts/bug.sh revert > /dev/null
+  echo "checked $id"
+done
+node scripts/bug-detection-summary.cjs "$tmp"

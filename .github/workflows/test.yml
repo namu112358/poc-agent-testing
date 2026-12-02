@@ -1,0 +1,59 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx tsx scripts/trace.ts --tests
+      - run: npx vitest run
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --trace off
+
+  # テストが失敗した PR に、原因の分類とバグ票の下書きをコメントする。
+  # リポジトリのシークレットに ANTHROPIC_API_KEY が必要。読み取りとコメントだけを許可している。
+  triage:
+    needs: test
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            /test-triage
+            実行名は pr-${{ github.event.pull_request.number }}。
+            この実行ではファイルを変更しない。分類と、製品バグのバグ票の下書きまでを行い、
+            reports/triage/ に書く代わりに、結果を次のコマンドで PR にコメントする。
+            gh pr comment ${{ github.event.pull_request.number }} --body-file <結果を書いた一時ファイル>
+          claude_args: |
+            --max-turns 60
+            --allowedTools "Read,Glob,Grep,Write(/tmp/**),Bash(npx vitest run:*),Bash(npx playwright test:*),Bash(git diff:*),Bash(git status:*),Bash(gh pr comment:*)"
+            --disallowedTools "Read(./seeded-bugs/**),Edit"
+        env:
+          GH_TOKEN: ${{ github.token }}

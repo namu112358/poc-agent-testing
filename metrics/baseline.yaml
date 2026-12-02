@@ -1,0 +1,9 @@
+# 人手で同じ作業をした場合の基準工数（時間）。
+# デモ作成側では推定しない。御社の標準工数や過去実績を記入すると、
+# reports/index.html の「人手の工数との比較」に比が表示される。
+# 記入例: test_design_hours: 16
+
+test_design_hours:
+test_implement_hours:
+e2e_hours:
+triage_hours:

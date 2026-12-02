@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write",
+      "Edit",
+      "Bash(npx vitest run:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npm run coverage:*)",
+      "Bash(npx tsx scripts/trace.ts:*)"
+    ],
+    "deny": [
+      "Read(./src/**)",
+      "Read(./public/**)",
+      "Read(./seeded-bugs/**)",
+      "Read(./reports/snapshots/**)",
+      "Read(./reports/bug-detection.json)",
+      "Read(./reports/mutation/**)",
+      "Read(./coverage/**)",
+      "Edit(./src/**)",
+      "Edit(./public/**)",
+      "Edit(./api/**)",
+      "Edit(./seeded-bugs/**)",
+      "Edit(./docs/**)",
+      "Edit(./scripts/**)",
+      "Edit(./agents/**)",
+      "Edit(./.claude/**)",
+      "Edit(./vitest.config.ts)",
+      "Edit(./stryker.config.json)",
+      "Edit(./package.json)",
+      "WebFetch",
+      "WebSearch",
+      "Agent"
+    ]
+  }
+}
