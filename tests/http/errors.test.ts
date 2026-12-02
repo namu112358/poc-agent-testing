@@ -112,3 +112,22 @@ describe('API-06 日付の検証', () => {
     expect(res.body.slots).toHaveLength(48);
   });
 });
+
+// ---- ミューテーションゲートで追加したケース（reports/added-cases.md） ----
+describe('追加: API-03 本文が JSON の null', () => {
+  it('TC-API-901 [API-03][API-02] 設定の変更で本文が null（オブジェクトでない）なら INVALID_REQUEST、設定は変わらない', async () => {
+    const client = newClient();
+    const res = await client.putSettingsRaw('null');
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('INVALID_REQUEST');
+    expect((await client.status()).body.settings).toEqual({ mode: 'OPTIMIZED', reservePercent: 20 });
+  });
+
+  it('TC-API-902 [API-03][API-02] 時刻を進める操作で本文が null なら INVALID_REQUEST、現在コマは 0 のまま', async () => {
+    const client = newClient();
+    const res = await client.advanceRaw('null');
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('INVALID_REQUEST');
+    expect((await client.status()).body.now?.slot).toBe(0);
+  });
+});

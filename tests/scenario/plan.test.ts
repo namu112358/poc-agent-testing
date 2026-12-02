@@ -1,7 +1,7 @@
 // PLN: 計画と再計画（日次、設定変更、ずれ検知、予測の補正）
 import { describe, expect, it } from 'vitest';
-import { D1, D2, D3, D4, makeHome, planOf, replansOf, slotOf, UNDER } from '../helpers/scenario';
-import { at, specClearSky, specPv } from '../helpers/spec';
+import { D1, D2, D3, D4, makeHome, planOf, replansOf, singleDayHome, slotOf, UNDER } from '../helpers/scenario';
+import { at, specClearSky, specCost, specPrice, specPv, sum } from '../helpers/spec';
 
 const DAILY: [number, string] = [0, 'DAILY'];
 const sunny = specPv('SUNNY', 'SUNNY');
@@ -239,5 +239,40 @@ describe('PLN-07・09・10 補正後の予測の持ち越し、更新履歴、�
     }
     expect(slotOf(day, 10).status).toBe('PLANNED');
     expect(planOf(day, 10)).toMatchObject({ chargeWh: 0, dischargeWh: 80, importWh: 0, exportWh: 0, socEndWh: 4920 });
+  });
+});
+
+// ---- ミューテーションゲートで追加したケース（reports/added-cases.md） ----
+describe('追加: PLN-03 日の途中からの再計画は、残りのコマの単価で最適化する', () => {
+  it('TC-PLN-901 [PLN-03][OPT-01][TRF-01] コマ 33 からの再計画が、コマ 33（26 円）で 1000 充電しコマ 34〜45（32 円）で 900 放電する', () => {
+    // 雨の平日。コマ 33〜47 の不足: 100、420、440、470、490、700 × 6、350 × 4（余剰なし）
+    // 待機でコマ 33 まで進めると残量は 5000 のまま。ここで最適化・停電時用 50%（確保量 5000）にすると、
+    // 放電に使えるのは新たに充電した分だけになる。
+    // c 充電（26 円）→ 0.9c を 100 Wh 単位で 32 円のコマに放電: 利得 32 × floor100(0.9c) − 26c は c = 1000 で最大 2800。
+    // 16 円のコマ 46・47 での放電は、26 ÷ 0.9 円かけた充電に見合わない。
+    // 何もしないコスト: 100 × 26 + 6720 × 32 + 700 × 16 = 228840。最小コストは 226040
+    const home = singleDayHome('RAINY', {});
+    home.updateSettings({ mode: 'STANDBY' });
+    home.advance(33);
+    expect(home.getStatus().socWh).toBe(5000);
+    home.updateSettings({ mode: 'OPTIMIZED', reservePercent: 50 });
+    const day = home.getDay(D1);
+    expect(replansOf(day)).toEqual([DAILY, [0, 'SETTINGS'], [33, 'SETTINGS']]);
+
+    expect(slotOf(day, 33).forecast).toMatchObject({ loadWh: 200, pvWh: 100 });
+    expect(planOf(day, 33)).toMatchObject({ chargeWh: 1000, dischargeWh: 0, importWh: 1100, exportWh: 0, socEndWh: 5900 });
+    const rest = Array.from({ length: 14 }, (_, i) => planOf(day, 34 + i));
+    expect(sum(rest.map((f) => f.chargeWh))).toBe(0);
+    expect(sum(rest.slice(0, 12).map((f) => f.dischargeWh))).toBe(900);
+    expect(at(rest, 12).dischargeWh).toBe(0);
+    expect(at(rest, 13).dischargeWh).toBe(0);
+    expect(at(rest, 13).socEndWh).toBe(5000);
+    const cost = sum(
+      Array.from({ length: 15 }, (_, i) => {
+        const f = planOf(day, 33 + i);
+        return specCost(f.importWh, f.exportWh, specPrice(33 + i));
+      }),
+    );
+    expect(cost).toBe(226040);
   });
 });

@@ -129,3 +129,16 @@ describe('CTL-07 最適化モード: 計画が何もしない', () => {
     expect(f).toMatchObject({ chargeWh: 0, dischargeWh: 0, importWh: 500, exportWh: 0, socEndWh: 5000 });
   });
 });
+
+// ---- ミューテーションゲートで追加したケース（reports/added-cases.md） ----
+describe('追加: CTL-02 待機モードは計画の指示があっても充放電しない', () => {
+  it('TC-CTL-901 [CTL-02] 計画が充電 1000 でも、待機モードでは充電しない', () => {
+    const f = step({ mode: 'STANDBY', planned: { chargeWh: 1000 }, loadWh: 200, pvWh: 0, socWh: 5000 });
+    expect(f).toMatchObject({ chargeWh: 0, dischargeWh: 0, importWh: 200, exportWh: 0, socEndWh: 5000 });
+  });
+
+  it('TC-CTL-902 [CTL-02] 計画が放電 500 で不足があっても、待機モードでは放電しない', () => {
+    const f = step({ mode: 'STANDBY', planned: { dischargeWh: 500 }, loadWh: 700, pvWh: 0, socWh: 5000, reserveWh: 2000 });
+    expect(f).toMatchObject({ chargeWh: 0, dischargeWh: 0, importWh: 700, exportWh: 0, socEndWh: 5000 });
+  });
+});

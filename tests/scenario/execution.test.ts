@@ -139,3 +139,33 @@ describe('EXE-05 日の切り替わり', () => {
     expect(firstOfDay2.socEndWh).toBe(lastOfDay1.socEndWh + (firstOfDay2.chargeWh * 90) / 100 - firstOfDay2.dischargeWh);
   });
 });
+
+// ---- ミューテーションゲートで追加したケース（reports/added-cases.md） ----
+describe('追加: EXE-07 コマ数を指定した初期化（HomeEnergySystem を直接呼ぶ）', () => {
+  it('TC-EXE-901 [EXE-07][EXE-01] reset(3) は初期状態に戻したうえで 3 コマ進める', () => {
+    const home = makeHome(1);
+    home.updateSettings({ mode: 'STANDBY', reservePercent: 30 });
+    home.advance(10);
+    home.reset(3);
+    const status = home.getStatus();
+    expect(status.now).toEqual({ date: D1, slot: 3, time: '01:30' });
+    expect(status.finished).toBe(false);
+    expect(status.settings).toEqual({ mode: 'OPTIMIZED', reservePercent: 20 });
+    const day = home.getDay(D1);
+    expect(day.summary.actualSlots).toBe(3);
+    expect(day.slots.map((s) => s.status).slice(0, 5)).toEqual(['ACTUAL', 'ACTUAL', 'ACTUAL', 'PLANNED', 'PLANNED']);
+    expect(day.replans.map((r) => [r.slot, r.reason])).toEqual([[0, 'DAILY']]);
+  });
+
+  it('TC-EXE-902 [EXE-07][EXE-01] コマ数を指定しない reset() は現在コマ 0・残量 5000 に戻す', () => {
+    const home = makeHome(1);
+    home.updateSettings({ mode: 'SELF_CONSUMPTION' });
+    home.advance(10);
+    home.reset();
+    const status = home.getStatus();
+    expect(status.now).toEqual({ date: D1, slot: 0, time: '00:00' });
+    expect(status.socWh).toBe(5000);
+    expect(status.settings).toEqual({ mode: 'OPTIMIZED', reservePercent: 20 });
+    expect(home.getDay(D1).summary.actualSlots).toBe(0);
+  });
+});
