@@ -25,6 +25,8 @@ export default defineConfig({
     { name: 'e2e', testDir: './e2e', use: { ...devices['Desktop Chrome'] } },
     // 受け入れシナリオ
     { name: 'bdd', testDir: bddTestDir, use: { ...devices['Desktop Chrome'] } },
+    // グラフの見た目の回帰検査。基準画像が環境に依存するので、明示したときだけ実行する
+    { name: 'visual', testDir: './visual', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
     command: `PORT=${PORT} npm start`,

@@ -15,7 +15,8 @@
     "trace": "tsx scripts/trace.ts",
     "api": "tsc -p tsconfig.api.json",
     "build:static": "node scripts/build-static.mjs",
-    "e2e": "bddgen && playwright test --trace off"
+    "e2e": "bddgen && playwright test --project=e2e --project=bdd --trace off",
+    "visual": "playwright test --project=visual --trace off"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.7",
