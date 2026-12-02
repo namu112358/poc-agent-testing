@@ -27,5 +27,7 @@
   "tempDirName": ".stryker-tmp",
   "vitest": {
     "configFile": "vitest.mutation.config.ts"
-  }
+  },
+  "incremental": true,
+  "incrementalFile": "reports/stryker-incremental.json"
 }

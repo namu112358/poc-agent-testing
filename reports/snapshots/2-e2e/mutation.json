@@ -1,0 +1,65 @@
+{
+  "score": 90.3,
+  "mutants": 601,
+  "killed": 543,
+  "survived": 57,
+  "noCoverage": 1,
+  "files": [
+    {
+      "file": "src/domain/home.ts",
+      "killed": 206,
+      "survived": 16,
+      "noCoverage": 1,
+      "other": 0,
+      "score": 92.4
+    },
+    {
+      "file": "src/domain/control.ts",
+      "killed": 61,
+      "survived": 3,
+      "noCoverage": 0,
+      "other": 0,
+      "score": 95.3
+    },
+    {
+      "file": "src/domain/forecast.ts",
+      "killed": 81,
+      "survived": 3,
+      "noCoverage": 0,
+      "other": 0,
+      "score": 96.4
+    },
+    {
+      "file": "src/domain/errors.ts",
+      "killed": 1,
+      "survived": 1,
+      "noCoverage": 0,
+      "other": 0,
+      "score": 50
+    },
+    {
+      "file": "src/domain/optimizer.ts",
+      "killed": 114,
+      "survived": 32,
+      "noCoverage": 0,
+      "other": 0,
+      "score": 78.1
+    },
+    {
+      "file": "src/domain/summary.ts",
+      "killed": 53,
+      "survived": 2,
+      "noCoverage": 0,
+      "other": 0,
+      "score": 96.4
+    },
+    {
+      "file": "src/domain/config.ts",
+      "killed": 27,
+      "survived": 0,
+      "noCoverage": 0,
+      "other": 0,
+      "score": 100
+    }
+  ]
+}

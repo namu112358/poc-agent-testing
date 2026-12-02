@@ -19,9 +19,7 @@ const minutes = (ms: number) => ms / 60000;
 const PHASES: [string, string, string][] = [
   ['test-design', 'テスト設計', 'design'],
   ['test-implement', 'テスト実装', 'implement'],
-  ['test-strengthen-1', '検証の強化 1 周目', 'implement'],
-  ['test-strengthen-2', '検証の強化 2 周目', 'implement'],
-  ['test-strengthen-3', '検証の強化 3 周目', 'implement'],
+  ['test-strengthen-1', '検証の強化', 'implement'],
   ['e2e-plan', 'E2E の計画', 'e2e'],
   ['e2e-generate', 'E2E の実装', 'e2e'],
   ['triage-a-bug', '保守 A: 製品バグ', 'triage'],
@@ -61,10 +59,9 @@ if (existsSync('metrics/baseline.yaml')) {
 const SNAPSHOT_LABEL: Record<string, string> = {
   '0-smoke': '開始時（smoke のみ）',
   '1-implement': 'テスト実装後',
-  '2-strengthen-1': '強化 1 周目',
-  '3-strengthen-2': '強化 2 周目',
-  '4-strengthen-3': '強化 3 周目',
-  '5-e2e': 'E2E 追加後',
+  '2-e2e': 'E2E 追加後',
+  '3-strengthen': '検証の強化後',
+  '4-extended': '検証手段の拡充後',
 };
 const snapName = (label: string) => SNAPSHOT_LABEL[label] ?? label;
 

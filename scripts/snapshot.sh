@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 現時点のテストの品質指標を測り、reports/snapshots/<ラベル>/ に保存する。
 #   scripts/snapshot.sh <ラベル>
+#   REUSE_MUTATION=<前のラベル> を付けると、ミューテーションテストを再実行せず前回の値を使う
 set -uo pipefail
 cd "$(dirname "$0")/.."
 label=$1
@@ -8,7 +9,10 @@ out="reports/snapshots/$label"
 mkdir -p "$out"
 npx vitest run --coverage --reporter=json --outputFile="$out/tests.json" > /dev/null 2>&1
 cp coverage/coverage-summary.json "$out/coverage.json"
-if npx stryker run > "$out/stryker.log" 2>&1; then
+if [ -n "${REUSE_MUTATION:-}" ]; then
+  # ミューテーションの対象（src/domain と Vitest のテスト）が前回から変わっていないときに使う
+  cp "reports/snapshots/$REUSE_MUTATION/mutation.json" "$out/mutation.json"
+elif npx stryker run > "$out/stryker.log" 2>&1; then
   node scripts/mutation-summary.cjs
   cp reports/mutation-summary.json "$out/mutation.json"
 else
