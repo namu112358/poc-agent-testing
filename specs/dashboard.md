@@ -4,7 +4,7 @@
 
 ## 対象と前提
 
-家庭向けエネルギーダッシュボード（baseURL は playwright.config.ts のとおり http://localhost:3210、環境変数 E2E_PORT で変更可）の画面 E2E 計画。`docs/test-design/cases.csv` の level=e2e 23 件（TC-UI-001〜TC-UI-023）を 1 ケース 1 シナリオで網羅する。期待値は仕様書（docs/spec.md の 3・9〜13 章）とケースの expected から導いたもので、画面に表示された値の写しではない。
+家庭向けエネルギーダッシュボード（baseURL は playwright.config.ts のとおり http://localhost:3210、環境変数 E2E_PORT で変更可）の画面 E2E 計画。`docs/test-design/cases.csv` の level=e2e 29 件（TC-UI-001〜TC-UI-029。TC-UI-024〜029 と TC-UI-002 の改訂は仕様書 版 1.2 への追従で追加）を 1 ケース 1 シナリオで網羅する。期待値は仕様書（docs/spec.md の 3・9〜13 章）とケースの expected から導いたもので、画面に表示された値の写しではない。
 
 ### 全シナリオ共通の約束
 - すべてのテストは `e2e/seed.spec.ts` と同じ `beforeEach`（`POST /api/admin/reset {advanceSlots:122}` → `page.goto('/')` → `now` が `2026-06-03 13:00`）から始まる。
@@ -78,11 +78,15 @@
 
 **File:** `e2e/time-control.spec.ts`
 
+**改訂（版 1.2）:** 終了状態では現在の日付（`YYYY-MM-DD`）も時刻（`HH:MM`）もどちらも表示されず、その代わりに「データの終わり」と表示される（UI-01「現在の日付と時刻の代わりに」）。ここでの日付は現在の日付の欄を指し、表示する日の選択（`selected-date`、日付タブの選択）はこのケースの対象外（TC-UI-027 = 3.5 で確かめる）。
+
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:336}` で呼び（応答 ok を確認）、`page.reload()` する（終了状態）
     - expect: 画面が再読み込みされる
   2. `getByTestId('now')` を確認する
-    - expect: `getByTestId('now')` が `toHaveText('データの終わり')`（日時 `YYYY-MM-DD HH:MM` 形式ではない）
+    - expect: `getByTestId('now')` が `toHaveText('データの終わり')`
+    - expect: `getByTestId('now')` が `not.toHaveText(/\d{4}-\d{2}-\d{2}/)`（現在の日付が出ていない）かつ `not.toHaveText(/\d{1,2}:\d{2}/)`（現在の時刻が出ていない）
+    - expect: ヘッダ（`getByRole('banner')`）にも `YYYY-MM-DD`・`HH:MM` の形の表示がない（`now` の欄の外に現在の日付・時刻を出していないこと。実画面ではヘッダの日時表示は `now` のみ: 確認済み）
   3. `getByRole('button',{name:'30 分進める'})` と `getByRole('button',{name:'3 時間進める'})` の状態を確認する
     - expect: どちらも `toBeDisabled()`
   4. `getByRole('button',{name:'最初に戻す'})` の状態を確認する
@@ -125,6 +129,32 @@
     - expect: `getByTestId('soc-percent')` が `toHaveText('50.0')`（kpi-soc は `50.0%`）
     - expect: `getByTestId('soc-detail')` が `/5,?000 \/ 10,?000 Wh/` に一致（残量 5000 Wh）
     - expect: `getByTestId('selected-date')` が `2026-06-01（月）` を含む
+
+#### 1.6. TC-UI-024 [UI-01, EXE-06] 画面を開いたまま最後のコマを実行すると、表示が「データの終わり」に変わりボタンが押せなくなること
+
+**File:** `e2e/time-control.spec.ts`
+
+**Steps:**
+  1. `POST /api/admin/reset` を `{advanceSlots:335}` で呼び（応答 ok を確認）、`page.reload()` する（6/7 のコマ 47）
+    - expect: `getByTestId('now')` が `toHaveText('2026-06-07 23:30')`
+    - expect: `getByRole('button',{name:'30 分進める'})` が `toBeEnabled()`
+  2. `getByTestId('advance-1')`（`getByRole('button',{name:'30 分進める'})`）をクリックする。`page.reload()` はしない
+    - expect: `getByTestId('now')` が `toHaveText('データの終わり')`（自動リトライで待つ）
+    - expect: `getByTestId('now')` が `not.toHaveText(/\d{4}-\d{2}-\d{2}/)` かつ `not.toHaveText(/\d{1,2}:\d{2}/)`（日付 2026-06-07 と時刻 23:30 の表示が消えている）
+    - expect: `getByRole('button',{name:'30 分進める'})` と `getByRole('button',{name:'3 時間進める'})` がどちらも `toBeDisabled()`
+  - 検証に入れないもの: 押す前の「3 時間進める」の状態（質問票 Q13）、終了状態に入った後に表示する日（`selected-date`・日付タブ）と「今日の〜」の各欄（質問票 Q26）。
+
+#### 1.7. TC-UI-025 [UI-01, UI-02, EXE-07] 終了状態で「最初に戻す」を押すと、時刻の表示とボタンが元に戻ること
+
+**File:** `e2e/time-control.spec.ts`
+
+**Steps:**
+  1. `POST /api/admin/reset` を `{advanceSlots:336}` で呼び（応答 ok を確認）、`page.reload()` する（終了状態）
+    - expect: `getByTestId('now')` が `toHaveText('データの終わり')`
+    - expect: 「30 分進める」「3 時間進める」が `toBeDisabled()`
+  2. `getByTestId('reset')`（`getByRole('button',{name:'最初に戻す'})`）をクリックする。`page.reload()` はしない
+    - expect: `getByTestId('now')` が `toHaveText('2026-06-01 00:00')`（「データの終わり」が消え、日付 2026-06-01 と時刻 00:00 が表示される）
+    - expect: `getByRole('button',{name:'30 分進める'})` と `getByRole('button',{name:'3 時間進める'})` がどちらも `toBeEnabled()`
 
 ### 2. サマリ表示（e2e/summary.spec.ts）
 
@@ -252,6 +282,29 @@
     - expect: `getByTestId('day-2026-06-02')` が `今日` を含む（画面が更新済みであることの待ち合わせ）
     - expect: `getByTestId('selected-date')` が `toHaveText('2026-06-03（水）')` のまま（6/2 に切り替わらない）
     - expect: `getByTestId('day-2026-06-03')` が `aria-pressed="true"` のまま
+
+#### 3.5. TC-UI-027 [UI-04, EXE-06] 終了状態で画面を開くと最後の日が表示されること
+
+**File:** `e2e/day-switch.spec.ts`
+
+**Steps:**
+  1. `POST /api/admin/reset` を `{advanceSlots:336}` で呼び（応答 ok を確認）、`page.reload()` する（終了状態）
+    - expect: `getByTestId('now')` が `toHaveText('データの終わり')`（再読み込み完了の待ち合わせ）
+  2. `request.get('/api/days/2026-06-07')` を取得する
+    - expect: 応答が 200。`slots` が 48 件で、すべて `status` が `ACTUAL`、`slots[0].actual` と `slots[47].actual` が null でない
+  3. 表示中の日付を確認する
+    - expect: `getByTestId('selected-date')` が `toHaveText('2026-06-07（日）')`（データの最後の日。終了状態には今日がない: UI-04 の 3 文目）
+    - expect: `getByTestId('day-2026-06-07')` が `aria-pressed="true"`
+    - expect: `getByRole('heading',{name:/2026-06-07（日）/})`（グラフ見出し `2026-06-07（日） の電力`）が表示される
+  4. 明細を確認する
+    - expect: `page.locator('[data-testid^="slot-"]')` が 48 行
+    - expect: 全 48 行の区分（`getByRole('cell').nth(1)`）が `実績`（`計画`・`予測` の行がない）
+  5. コマ 0 の行（`getByTestId('slot-0').getByRole('cell')`）を API の `slots[0].actual` と比べる（消費 nth(3)=`loadWh`、発電 nth(4)=`pvWh`、充電 nth(6)=`chargeWh`、放電 nth(7)=`dischargeWh`、買電 nth(8)=`importWh`、売電 nth(9)=`exportWh`、残量 nth(10)=`socEndWh`。桁区切り `,` を除いて数値比較）
+    - expect: 7 つのセルがすべて `actual` の値と一致する
+  6. コマ 47 の行を `slots[47].actual` と同じ列対応で比べる
+    - expect: 7 つのセルがすべて `actual` の値と一致する
+  - 検証に入れないもの: 「今日の〜」の各欄の内容（質問票 Q26）。
+  - 注意: 日付タブを数えるときは `[data-testid^="day-2026-"]` に限定する（コンテナの testid が `day-tabs` で、`day-` 始まりだと nav を含む）。
 
 ### 4. グラフ（e2e/charts.spec.ts）
 
@@ -406,6 +459,66 @@
   3. （代替手順。入力欄で 51 を送れない場合のみ使う）保存前に `page.route('**/api/settings', route => route.fulfill({status:400, contentType:'application/json', body: JSON.stringify({error:{code:'INVALID_RESERVE', message:'停電時用の残量は 0〜50 の整数で指定してください'}})}))` を設定し、停電時用の残量に有効な値（例 30）を入れて保存する
     - expect: `getByTestId('notice')` が `INVALID_RESERVE` と差し替えた message の文言を含む
     - expect: 確保量の表示は `2,000 Wh` のまま
+
+#### 5.3. TC-UI-026 [UI-09, SET-05] 設定の入力を変えただけでは、保存を押すまで変更が要求されないこと
+
+**File:** `e2e/settings.spec.ts`
+
+**Steps:**
+  1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ。その後 `page.on('request', ...)` で、画面からの `PUT /api/settings` を記録し始める
+    - expect: `getByTestId('mode-select')` が `toHaveValue('OPTIMIZED')`、`getByTestId('reserve-input')` が `toHaveValue('20')`
+  2. `getByTestId('mode-select').selectOption('STANDBY')` を選び、`getByTestId('reserve-input').fill('40')` する。保存は押さない
+    - expect: `mode-select` が `toHaveValue('STANDBY')`、`reserve-input` が `toHaveValue('40')`（入力は画面上では変わっている）
+  3. `request.get('/api/status')` を取得する
+    - expect: `settings.mode` が `OPTIMIZED`、`settings.reservePercent` が 20、`reserveWh` が 2000（設定は変わらない）
+  4. 画面の状態を確認する
+    - expect: 記録した `PUT /api/settings` が 0 件（画面から変更は要求されていない）
+    - expect: `getByTestId('notice')` が `toHaveText('')`（通知欄に結果は表示されない）
+    - expect: `getByTestId('soc-detail')` が `/停電時用 2,?000 Wh を確保/` に一致（確保量は 2000 Wh のまま）
+  - 注意: 「送られていないこと」は待ちでは証明できないので、PUT の件数と、手順 3 の API の応答（設定が変わっていないこと）の両方で確かめる。固定時間の待ちは入れない。
+
+#### 5.4. TC-UI-028 [UI-09, PLN-03, SET-05] 何も変えずに保存すると、両方の項目が送られ、成功が通知され、再計画されないこと
+
+**File:** `e2e/settings.spec.ts`
+
+**Steps:**
+  1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
+    - expect: `mode-select` が `OPTIMIZED`、`reserve-input` が `20`
+  2. `request.get('/api/days/2026-06-01')` を取得し、`replans` を控える
+    - expect: `replans` が 1 件で `reason` が `DAILY`（PLN-01: 1 日の計画）。`SETTINGS` はない
+  3. `page.on('request', ...)` で `PUT /api/settings` を記録し、`page.waitForResponse`（URL が `/api/settings`、メソッドが PUT）をクリックより前に用意してから、入力欄を変えずに `getByTestId('settings-save')` をクリックする
+    - expect: 応答ステータスが 200（`INVALID_REQUEST` の 400 にならない）
+    - expect: 要求本文（JSON）が `{mode:'OPTIMIZED', reservePercent:20}`（両方の項目を持つ。UI-09「両方を指定して」）
+  4. 通知欄を確認する
+    - expect: `getByTestId('notice')` が `data-kind="info"` で、成功の文言 `設定を保存し、計画を更新しました` を表示（5.1 と同じ文言）
+    - expect: `getByTestId('notice')` が `not.toHaveText(/\[[A-Z_]+\]/)`（エラーコードを含まない）
+    - expect: 記録した `PUT /api/settings` がちょうど 1 件
+  5. `request.get('/api/days/2026-06-01')` を再取得し、画面の更新履歴を確認する
+    - expect: `replans` が手順 2 と同じ（`reason` が `SETTINGS` の項目が加わらない。どの値も変わらないので PLN-03 により再計画しない）
+    - expect: `page.locator('[data-testid^="replan-"]')` が 1 件のまま
+  6. 確保量の表示を確認する
+    - expect: `getByTestId('soc-detail')` が `/停電時用 2,?000 Wh を確保/` に一致
+
+#### 5.5. TC-UI-029 [UI-09, SET-05] 停電時用の残量の欄を空にして保存すると、運転モードだけが変更されること
+
+**File:** `e2e/settings.spec.ts`
+
+**Steps:**
+  1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
+    - expect: `mode-select` が `OPTIMIZED`、`reserve-input` が `20`
+  2. `getByTestId('mode-select').selectOption('STANDBY')` を選び、`getByTestId('reserve-input').fill('')` で欄を空にする
+    - expect: `reserve-input` が `toHaveValue('')`
+  3. `page.waitForResponse`（URL が `/api/settings`、メソッドが PUT）をクリックより前に用意してから、`getByTestId('settings-save')` をクリックする
+    - expect: 応答ステータスが 200
+    - expect: 要求本文（JSON）の `mode` が `STANDBY`
+    - expect: 要求本文が `reservePercent` を指定していない（項目がないか `null`。`body.reservePercent ?? null` が `null`。空文字・0 などの値ではない。SET-05 は省略と null のどちらも指定なしとして扱う）。実画面の本文は `{"mode":"STANDBY","reservePercent":null}`
+  4. 通知欄を確認する
+    - expect: `getByTestId('notice')` が `data-kind="info"` で `設定を保存し、計画を更新しました` を表示（エラーコードなし）
+  5. `request.get('/api/status')` を取得する
+    - expect: `settings.mode` が `STANDBY`、`settings.reservePercent` が 20、`reserveWh` が 2000（指定しなかった項目は変わらない）
+  6. 確保量の表示を確認する
+    - expect: `getByTestId('soc-detail')` が `/停電時用 2,?000 Wh を確保/` に一致
+  - 検証に入れないもの: 保存後の `reserve-input` の値（実画面では 20 に戻る。仕様に定めがない。`reports/discrepancies.md` の E8）。
 
 ### 6. 明細（e2e/slot-table.spec.ts）
 

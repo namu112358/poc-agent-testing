@@ -2,22 +2,22 @@
   "requirements": 88,
   "coveredRequirements": 88,
   "uncovered": [],
-  "cases": 342,
+  "cases": 346,
   "byLevel": {
     "property": 32,
     "unit": 132,
     "scenario": 47,
-    "api": 105,
-    "e2e": 26
+    "api": 106,
+    "e2e": 29
   },
   "byTechnique": {
     "プロパティ": 27,
     "境界値": 112,
     "特異値": 23,
-    "同値分割": 77,
+    "同値分割": 80,
     "シナリオ": 26,
     "デシジョンテーブル": 29,
-    "状態遷移": 35,
+    "状態遷移": 36,
     "総当たり比較": 9,
     "関係比較": 4
   },
@@ -56,7 +56,7 @@
       "area": "SET",
       "requirements": 7,
       "covered": 7,
-      "cases": 50
+      "cases": 52
     },
     {
       "area": "CTL",
@@ -74,13 +74,13 @@
       "area": "PLN",
       "requirements": 10,
       "covered": 10,
-      "cases": 48
+      "cases": 49
     },
     {
       "area": "EXE",
       "requirements": 7,
       "covered": 7,
-      "cases": 45
+      "cases": 47
     },
     {
       "area": "SUM",
@@ -92,28 +92,19 @@
       "area": "API",
       "requirements": 10,
       "covered": 10,
-      "cases": 75
+      "cases": 76
     },
     {
       "area": "UI",
       "requirements": 11,
       "covered": 11,
-      "cases": 26
+      "cases": 29
     }
   ],
   "tests": {
-    "checked": 342,
-    "implemented": 334,
-    "missing": [
-      "TC-SET-029",
-      "TC-CTL-028",
-      "TC-CTL-029",
-      "TC-PLN-034",
-      "TC-EXE-027",
-      "TC-UI-024",
-      "TC-UI-025",
-      "TC-UI-026"
-    ]
+    "checked": 346,
+    "implemented": 346,
+    "missing": []
   },
   "acceptance": {
     "scenarios": 20,

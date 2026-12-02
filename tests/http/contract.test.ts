@@ -4,7 +4,6 @@
 import { describe, expect, it } from 'vitest';
 import { newClient, type ErrorBody } from '../helpers/api';
 import { contractErrors, definedStatuses, schemaErrors } from '../helpers/contract';
-import { at } from '../helpers/spec';
 
 const keys = (value: object) => Object.keys(value).sort();
 const sorted = (names: string[]) => [...names].sort();
@@ -251,11 +250,11 @@ describe('docs/openapi.json との照合（エラー応答）', () => {
     const client = newClient();
     expect((await client.advance({ slots: 5 })).status).toBe(200);
     const res = await client.reset<ErrorBody>({ advanceSlots: 337 });
-    // 文書が初期化に定義しているエラーは 400 と 409。どちらになるかは質問票 Q8 に依存する
-    expect(definedStatuses('reset').filter((s) => s !== 200).sort()).toEqual([400, 409]);
-    expect([400, 409]).toContain(res.status);
+    // 337 は EXE-02 に違反し、版 1.2 の EXE-03 には当たらないので 400（質問票 Q8 の回答）。
+    // 文書は初期化に 409 も定義しているが、到達する入力がないので照合しない（質問票 Q27）
+    expect(definedStatuses('reset')).toContain(400);
+    expect(res.status).toBe(400);
     expect(contractErrors('reset', res.status, res.body)).toEqual([]);
-    const codes: Record<number, string> = { 400: 'INVALID_REQUEST', 409: 'END_OF_DATA' };
-    expectError(res.body, at([codes[res.status] ?? ''], 0));
+    expectError(res.body, 'INVALID_REQUEST');
   });
 });

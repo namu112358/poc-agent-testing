@@ -93,6 +93,48 @@ describe('SET-04 確保量を下回っているとき', () => {
   });
 });
 
+describe('追加: 設定を途中で切り替えたときの次のコマ（SET-04、CTL-02・04）', () => {
+  it('TC-SET-029 [SET-04][SET-03] 停電時用の残量を引き下げて残量が確保量以上に戻ると、次のコマから放電を再開する', () => {
+    const home = makeHome(1);
+    home.updateSettings({ mode: 'SELF_CONSUMPTION' });
+    home.advance(8);
+    expect(home.getStatus().socWh).toBe(3800);
+    home.updateSettings({ reservePercent: 40 });
+    expect(home.getStatus().reserveWh).toBe(4000);
+    home.advance(1);
+    home.updateSettings({ reservePercent: 20 });
+    expect(home.getStatus().reserveWh).toBe(2000);
+    home.advance(1);
+    const day = home.getDay(D1);
+    expect(actualOf(day, 8)).toMatchObject({ loadWh: 150, pvWh: 0, chargeWh: 0, dischargeWh: 0, importWh: 150, exportWh: 0, socEndWh: 3800 });
+    expect(actualOf(day, 9)).toMatchObject({ loadWh: 150, pvWh: 0, chargeWh: 0, dischargeWh: 150, importWh: 0, exportWh: 0, socEndWh: 3650 });
+    expect(home.getStatus().socWh).toBe(3650);
+  });
+
+  it('TC-CTL-028 [CTL-02][CTL-04] 待機から自家消費に切り替えると、次のコマから放電する', () => {
+    const home = makeHome(1);
+    home.updateSettings({ mode: 'STANDBY' });
+    home.advance(2);
+    home.updateSettings({ mode: 'SELF_CONSUMPTION' });
+    home.advance(1);
+    const day = home.getDay(D1);
+    expect(actualOf(day, 1)).toMatchObject({ chargeWh: 0, dischargeWh: 0, importWh: 150, exportWh: 0, socEndWh: 5000 });
+    expect(actualOf(day, 2)).toMatchObject({ chargeWh: 0, dischargeWh: 150, importWh: 0, exportWh: 0, socEndWh: 4850 });
+  });
+
+  it('TC-CTL-029 [CTL-02] 自家消費から待機に切り替えると、次のコマから充放電しない', () => {
+    const home = makeHome(1);
+    home.updateSettings({ mode: 'SELF_CONSUMPTION' });
+    home.advance(2);
+    expect(home.getStatus().socWh).toBe(4700);
+    home.updateSettings({ mode: 'STANDBY' });
+    home.advance(1);
+    const day = home.getDay(D1);
+    expect(actualOf(day, 1)).toMatchObject({ chargeWh: 0, dischargeWh: 150, importWh: 0, exportWh: 0, socEndWh: 4700 });
+    expect(actualOf(day, 2)).toMatchObject({ chargeWh: 0, dischargeWh: 0, importWh: 150, exportWh: 0, socEndWh: 4700 });
+  });
+});
+
 describe('EXE-05 日の切り替わり', () => {
   it('TC-EXE-014 [EXE-05][PLN-01] 日の最終コマの実行前は翌日の計画がない', () => {
     const home = makeHome(2);

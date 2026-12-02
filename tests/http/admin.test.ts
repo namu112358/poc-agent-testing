@@ -200,12 +200,49 @@ describe('EXE-07・API-09 初期化', () => {
     await client.putSettings({ mode: 'STANDBY' });
     await client.advance({ slots: 5 });
     const res = await client.reset<ErrorBody>({ advanceSlots: 337 });
-    // コードは EXE-02 に従い INVALID_REQUEST を仮の期待値とする（質問票 Q8）
+    // 337 は EXE-02 の上限を超える。版 1.2 の EXE-03 は EXE-02 を満たすコマ数だけが対象なので END_OF_DATA ではない（質問票 Q8 の回答）
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('INVALID_REQUEST');
     const status = (await client.status()).body;
     expect(status.now).toEqual({ date: D1, slot: 0, time: '00:00' });
     expect(status.socWh).toBe(5000);
     expect(status.settings).toEqual({ mode: 'OPTIMIZED', reservePercent: 20 });
+  });
+
+  it('TC-API-050 [API-09][EXE-07] advanceSlots を指定しない空のオブジェクトでも初期化される', async () => {
+    const client = newClient();
+    await client.putSettings({ mode: 'STANDBY' });
+    await client.advance({ slots: 5 });
+    await expectNow(client, D1, 5);
+    const res = await client.reset({});
+    expect(res.status).toBe(200);
+    const status = (await client.status()).body;
+    expect(status.now).toEqual({ date: D1, slot: 0, time: '00:00' });
+    expect(status.socWh).toBe(5000);
+    expect(status.settings).toEqual({ mode: 'OPTIMIZED', reservePercent: 20 });
+  });
+
+  it('TC-EXE-027 [EXE-06][EXE-07][API-05] 終了状態で初期化すると、現在コマのある初期状態に戻る', async () => {
+    const client = newClient();
+    await client.advance({ slots: 336 });
+    await expectFinished(client);
+    expect((await client.days()).body.map((d) => d.state)).toEqual(Array<string>(7).fill('PAST'));
+    const res = await client.reset();
+    expect(res.status).toBe(200);
+    const status = (await client.status()).body;
+    expect(status.finished).toBe(false);
+    expect(status.now).toEqual({ date: D1, slot: 0, time: '00:00' });
+    expect(status.socWh).toBe(5000);
+    const days = await client.days();
+    expect(days.status).toBe(200);
+    expect(days.body.map((d) => [d.date, d.state])).toEqual([
+      [D1, 'TODAY'],
+      [D2, 'FUTURE'],
+      ['2026-06-03', 'FUTURE'],
+      ['2026-06-04', 'FUTURE'],
+      ['2026-06-05', 'FUTURE'],
+      ['2026-06-06', 'FUTURE'],
+      [D7, 'FUTURE'],
+    ]);
   });
 });

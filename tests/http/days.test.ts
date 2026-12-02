@@ -346,6 +346,30 @@ describe('明細: 計画（PLN、OPT）', () => {
     expect(planOf(day, 23)).toMatchObject({ importWh: 0, exportWh: 1300 });
     expect(day.summary.projectedCostYen).toBe(37);
   });
+
+  it('TC-PLN-034 [PLN-08][PLN-03][OPT-01] 待機から最適化に戻すと、計画が見込みから最適化の計画に戻る', async () => {
+    const client = newClient();
+    const total = (day: DayView) => sum(day.slots.map((_, i) => planOf(day, i).chargeWh + planOf(day, i).dischargeWh));
+    const before = await dayOf(D1, client);
+    expect(before.summary.projectedCostYen).not.toBeNull();
+
+    expect((await client.putSettings({ mode: 'STANDBY' })).status).toBe(200);
+    const standby = await dayOf(D1, client);
+    expect(total(standby)).toBe(0);
+    expect(standby.summary.projectedCostYen).toBe(37);
+
+    expect((await client.putSettings({ mode: 'OPTIMIZED' })).status).toBe(200);
+    const after = await dayOf(D1, client);
+    expect(after.replans.map((r) => [r.slot, r.reason])).toEqual([
+      [0, 'DAILY'],
+      [0, 'SETTINGS'],
+      [0, 'SETTINGS'],
+    ]);
+    // 開始残量・確保量・予測が同じなので、最小コストとその中での最小の総合計は 1 つに決まる（配分は質問票 Q3 のため比べない）
+    expect(after.summary.projectedCostYen).toBe(before.summary.projectedCostYen);
+    expect(total(after)).toBe(total(before));
+    expect(after.summary.projectedCostYen).toBeLessThanOrEqual(37);
+  });
 });
 
 describe('明細: 集計（SUM）', () => {

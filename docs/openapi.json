@@ -222,16 +222,6 @@
                 }
               }
             }
-          },
-          "409": {
-            "description": "END_OF_DATA",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
           }
         }
       }

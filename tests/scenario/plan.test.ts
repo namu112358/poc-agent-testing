@@ -176,7 +176,11 @@ describe('PLN-06 ずれ検知は 1 日 1 回', () => {
     for (let slot = 16; slot <= 47; slot++) pv[slot] = 0;
     const home = makeHome(1, { 0: { pv } });
     home.advance(48);
-    expect(replansOf(home.getDay(D1))).toEqual([DAILY, [16, 'DEVIATION']]);
+    const day = home.getDay(D1);
+    expect(replansOf(day)).toEqual([DAILY, [16, 'DEVIATION']]);
+    // 発電予測は 1 回目の補正（× 2020 ÷ 2900）のまま。コマ 16 の実行後に補正し直すと 580・750 になる（版 1.2 の PLN-06）
+    expect(slotOf(day, 17).forecast.pvWh).toBe(780);
+    expect(slotOf(day, 21).forecast.pvWh).toBe(1010);
   });
 
   it('TC-PLN-026 [PLN-06][PLN-02] 翌日はずれ検知による再計画が再びできる', () => {

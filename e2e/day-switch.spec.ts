@@ -128,4 +128,53 @@ test.describe('日付切替', () => {
     await expect(page.getByTestId('selected-date')).toHaveText('2026-06-03（水）');
     await expect(page.getByTestId('day-2026-06-03')).toHaveAttribute('aria-pressed', 'true');
   });
+
+  test('TC-UI-027 [UI-04, EXE-06] 終了状態で画面を開くと最後の日が表示されること', async ({ page, request }) => {
+    const toNumber = (text: string | null) => Number((text ?? '').replace(/,/g, ''));
+
+    // 1. 336 コマ進めた状態（終了状態）にリセットして再読み込みする
+    await resetAndReload(request, page, 336);
+    await expect(page.getByTestId('now')).toHaveText('データの終わり');
+
+    // 2. 6/7 の明細を API から取得する
+    const response = await request.get('/api/days/2026-06-07');
+    expect(response.status()).toBe(200);
+    const { slots } = await response.json();
+    expect(slots).toHaveLength(48);
+    for (const slot of slots) {
+      expect(slot.status).toBe('ACTUAL');
+    }
+    expect(slots[0].actual).not.toBeNull();
+    expect(slots[47].actual).not.toBeNull();
+
+    // 3. 表示中の日付を確認する（終了状態には今日がないので、データの最後の日）
+    await expect(page.getByTestId('selected-date')).toHaveText('2026-06-07（日）');
+    await expect(page.getByTestId('day-2026-06-07')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { name: /2026-06-07（日）/ })).toBeVisible();
+
+    // 4. 明細は 48 行すべて実績
+    const rows = page.locator('[data-testid^="slot-"]');
+    await expect(rows).toHaveCount(48);
+    for (let i = 0; i < 48; i++) {
+      await expect(page.getByTestId(`slot-${i}`).getByRole('cell').nth(1)).toHaveText('実績');
+    }
+
+    // 5.〜6. コマ 0 とコマ 47 の行を API の実績と比べる
+    for (const slot of [0, 47]) {
+      const actual = slots[slot].actual;
+      const cells = page.getByTestId(`slot-${slot}`).getByRole('cell');
+      const actualColumns: Array<[number, number]> = [
+        [3, actual.loadWh],
+        [4, actual.pvWh],
+        [6, actual.chargeWh],
+        [7, actual.dischargeWh],
+        [8, actual.importWh],
+        [9, actual.exportWh],
+        [10, actual.socEndWh],
+      ];
+      for (const [index, value] of actualColumns) {
+        expect(toNumber(await cells.nth(index).textContent())).toBe(value);
+      }
+    }
+  });
 });

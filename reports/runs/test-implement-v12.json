@@ -1,0 +1,36 @@
+{
+  "name": "test-implement-v12",
+  "settings": "test-implement",
+  "finishedAt": "2026-12-02T16:31:29.480Z",
+  "durationMs": 132820,
+  "subagents": 0,
+  "turns": 21,
+  "costUsd": 1.5964196,
+  "outputTokens": 9016,
+  "terminalReason": "completed",
+  "isError": false,
+  "permissionDenials": [
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "head -1 docs/test-design/cases.csv; git diff -U0 docs/test-design/cases.csv | grep -v '^@@'; git diff docs/test-design/questions.md docs/test-design/viewpoints.md | grep '^[+-]'; git show --stat HEAD | head -20",
+        "description": "Show test-design changes versus last commit"
+      }
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "git diff -U0 docs/test-design/cases.csv",
+        "description": "Show test case changes"
+      }
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "git diff --unified=0 -- docs/test-design/cases.csv",
+        "description": "Show test case changes"
+      }
+    }
+  ],
+  "result": "未実装だった 6 ケースを実装し、期待値が変わった既存 3 ケースを合わせました。`npx vitest run` は 358 件すべて成功、`npm run typecheck` も通っています（コミットはしていません）。\n\n- **新規 6 ケース**\n  - `tests/scenario/execution.test.ts`: TC-SET-029、TC-CTL-028、TC-CTL-029\n  - `tests/http/days.test.ts`: TC-PLN-034\n  - `tests/http/admin.test.ts`: TC-EXE-027、TC-API-050\n- **期待値を合わせた既存 3 ケース**\n  - TC-PLN-022: 発電予測が 1 回目の補正後のまま（コマ 17 = 780、コマ 21 = 1010）であることの確認を追加しました。\n  - TC-API-047: 400 か 409 のどちらも可としていたのを、400・`INVALID_REQUEST` に固定しました。不要になった import を 1 行削っています。\n  - TC-API-033: 期待値は以前の仮の値と同じなので、コメントだけ直しました。\n- **`it.fails`**: 0 件。仕様から導いた期待値と実装の結果が違うケースはありませんでした。\n- **テスト設計への指摘**: 設計の誤りは見つかりませんでした。\n- **設計との差**: TC-PLN-034 では、設計にない確認を 1 つ足しています（途中の待機の計画が充放電 0・見込み 37 円であること）。TC-API-047 では「文書のエラーは 400 と 409 ちょうど」の確認を外しました。\n- **trace**: 340/346。未実装として残るのは e2e の TC-UI-024〜029 だけです。\n- **記録**: `reports/discrepancies.md` に今回分（D12〜D15）を追記しました。"
+}
