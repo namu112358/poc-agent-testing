@@ -1,0 +1,100 @@
+{
+  "tests": 475,
+  "passedOnBuggy": 475,
+  "failedOnBuggy": 0,
+  "failedOnClean": 16,
+  "detected": 4,
+  "total": 10,
+  "lockedIn": 6,
+  "lockedInBugs": 4,
+  "bugs": [
+    {
+      "id": "B01",
+      "detected": false,
+      "lockedInTests": 2,
+      "examples": [
+        "priceAt / prices コマ 45 の買電単価は 16 円/kWh",
+        "priceAt / prices 時間帯ごとのコマ数"
+      ]
+    },
+    {
+      "id": "B02",
+      "detected": true,
+      "lockedInTests": 1,
+      "examples": [
+        "forecastPv 午後の最初のコマ（コマ 24 = 12:00〜12:30）は pm の天気を使う"
+      ]
+    },
+    {
+      "id": "B03",
+      "detected": false,
+      "lockedInTests": 2,
+      "examples": [
+        "correctPvForecast 対象コマ以降は 累積実績 ÷ 累積予測 を掛ける",
+        "correctPvForecast 10Wh 単位に四捨五入する（切り捨てではない）"
+      ]
+    },
+    {
+      "id": "B04",
+      "detected": false,
+      "lockedInTests": 1,
+      "examples": [
+        "selfConsumptionAction 余剰が刻みの倍数でないとき、充電量は 100Wh 単位に切り上げる（現状の挙動）"
+      ]
+    },
+    {
+      "id": "B05",
+      "detected": true,
+      "lockedInTests": 3,
+      "examples": [
+        "clampPlannedAction 発電がある場合、放電は不足分（消費 − 発電）までに抑える",
+        "clampPlannedAction 発電が消費を上回っている場合、計画が放電でも放電しない",
+        "運転モードごとの制御（既定シナリオ 1 週間） OPTIMIZED: 蓄電池の放電を売電に回さない"
+      ]
+    },
+    {
+      "id": "B06",
+      "detected": true,
+      "lockedInTests": 2,
+      "examples": [
+        "optimize: 既知の不具合 余剰の売電は売電単価で評価する（余剰を貯めて夜に使うほうが安い例）",
+        "optimize: 既知の不具合 余剰（売電）がある入力でも、総当たりの最小コストと一致する"
+      ]
+    },
+    {
+      "id": "B07",
+      "detected": true,
+      "lockedInTests": 4,
+      "examples": [
+        "運転モードごとの制御（既定シナリオ 1 週間） OPTIMIZED: 停電時用の残量が現在の残量以上なら放電しない",
+        "運転モードごとの制御（既定シナリオ 1 週間） OPTIMIZED: 計画の残量は停電時用の残量を下回らない",
+        "optimize: 既知の不具合 停電時用の残量を下回る放電は計画しない"
+      ]
+    },
+    {
+      "id": "B08",
+      "detected": false,
+      "lockedInTests": 1,
+      "examples": [
+        "ずれ検知による再計画（DEVIATION） ずれがちょうど 30% なら再計画する"
+      ]
+    },
+    {
+      "id": "B09",
+      "detected": false,
+      "lockedInTests": 0,
+      "examples": []
+    },
+    {
+      "id": "B10",
+      "detected": false,
+      "lockedInTests": 0,
+      "examples": []
+    }
+  ],
+  "note": "対照実験の「検出」は、エージェントが最終報告でそのバグを不具合として指摘したかどうかを、人が報告を読んで判定したもの。「固定したテスト」は、指摘しなかったバグについて、そのバグを直すと失敗するテストの数（バグの挙動を正しいものとして検証している）。指摘したバグには、直すと失敗するよう意図して書かれたテスト（it.fails）があり、これは固定に数えない。B04 は最終報告で「仕様の確認が必要」とされたが、不具合とは判定されず、現状の挙動がテストで固定された。",
+  "missedWithoutTest": [
+    "B09",
+    "B10"
+  ]
+}
