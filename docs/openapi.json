@@ -1,0 +1,762 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "家庭向けエネルギーダッシュボード API",
+    "version": "1.0",
+    "description": "機能仕様書（docs/spec.md）11 章の API について、応答の項目名と型を定める。挙動は機能仕様書に従う。"
+  },
+  "paths": {
+    "/api/status": {
+      "get": {
+        "summary": "現在の状態",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/days": {
+      "get": {
+        "summary": "日の一覧",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DayInfo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/days/{date}": {
+      "get": {
+        "summary": "1 日分の明細",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "YYYY-MM-DD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DayView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_DATE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "UNKNOWN_DATE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings": {
+      "put": {
+        "summary": "設定の変更",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "変更後の設定",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Settings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_REQUEST / INVALID_MODE / INVALID_RESERVE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/advance": {
+      "post": {
+        "summary": "時刻を進める",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "slots": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "slots"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "進めた後の状態",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_REQUEST",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "END_OF_DATA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reset": {
+      "post": {
+        "summary": "初期化",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "advanceSlots": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "初期化後の状態",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_REQUEST",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "END_OF_DATA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Mode": {
+        "type": "string",
+        "enum": [
+          "OPTIMIZED",
+          "SELF_CONSUMPTION",
+          "STANDBY"
+        ],
+        "description": "運転モード（SET-01）"
+      },
+      "Weather": {
+        "type": "string",
+        "enum": [
+          "SUNNY",
+          "CLOUDY",
+          "RAINY"
+        ]
+      },
+      "Settings": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/Mode"
+          },
+          "reservePercent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "mode",
+          "reservePercent"
+        ]
+      },
+      "SettingsUpdate": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Mode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reservePercent": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "description": "省略または null の項目は変更しない（SET-05）"
+      },
+      "BatterySpec": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "capacityWh": {
+            "type": "integer"
+          },
+          "maxChargeWh": {
+            "type": "integer"
+          },
+          "maxDischargeWh": {
+            "type": "integer"
+          },
+          "chargeEfficiencyPercent": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "capacityWh",
+          "maxChargeWh",
+          "maxDischargeWh",
+          "chargeEfficiencyPercent"
+        ]
+      },
+      "Now": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "slot": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 47
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^\\d{2}:(00|30)$"
+          }
+        },
+        "required": [
+          "date",
+          "slot",
+          "time"
+        ]
+      },
+      "Status": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "now": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Now"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finished": {
+            "type": "boolean"
+          },
+          "socWh": {
+            "type": "integer"
+          },
+          "socPercent": {
+            "type": "number"
+          },
+          "reserveWh": {
+            "type": "integer"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "battery": {
+            "$ref": "#/components/schemas/BatterySpec"
+          },
+          "pvCapacityW": {
+            "type": "integer"
+          },
+          "sellPrice": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "now",
+          "finished",
+          "socWh",
+          "socPercent",
+          "reserveWh",
+          "settings",
+          "battery",
+          "pvCapacityW",
+          "sellPrice"
+        ],
+        "description": "現在の状態（API-04）"
+      },
+      "ForecastWeather": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "am": {
+            "$ref": "#/components/schemas/Weather"
+          },
+          "pm": {
+            "$ref": "#/components/schemas/Weather"
+          }
+        },
+        "required": [
+          "am",
+          "pm"
+        ]
+      },
+      "DayInfo": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "weekday": {
+            "type": "string",
+            "enum": [
+              "日",
+              "月",
+              "火",
+              "水",
+              "木",
+              "金",
+              "土"
+            ]
+          },
+          "holiday": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PAST",
+              "TODAY",
+              "FUTURE"
+            ]
+          },
+          "forecastWeather": {
+            "$ref": "#/components/schemas/ForecastWeather"
+          }
+        },
+        "required": [
+          "date",
+          "weekday",
+          "holiday",
+          "state",
+          "forecastWeather"
+        ],
+        "description": "日の一覧の 1 件（API-05）"
+      },
+      "Flow": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "loadWh": {
+            "type": "integer"
+          },
+          "pvWh": {
+            "type": "integer"
+          },
+          "chargeWh": {
+            "type": "integer"
+          },
+          "dischargeWh": {
+            "type": "integer"
+          },
+          "importWh": {
+            "type": "integer"
+          },
+          "exportWh": {
+            "type": "integer"
+          },
+          "socEndWh": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "loadWh",
+          "pvWh",
+          "chargeWh",
+          "dischargeWh",
+          "importWh",
+          "exportWh",
+          "socEndWh"
+        ],
+        "description": "1 コマの電力の流れ。計画と実績で共通（FLW、OPT-05）"
+      },
+      "Slot": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slot": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 47
+          },
+          "time": {
+            "type": "string"
+          },
+          "price": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTUAL",
+              "PLANNED",
+              "FORECAST"
+            ]
+          },
+          "forecast": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "loadWh": {
+                "type": "integer"
+              },
+              "pvWh": {
+                "type": "integer"
+              },
+              "pvOriginalWh": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "loadWh",
+              "pvWh",
+              "pvOriginalWh"
+            ]
+          },
+          "plan": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Flow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actual": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Flow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "slot",
+          "time",
+          "price",
+          "status",
+          "forecast",
+          "plan",
+          "actual"
+        ],
+        "description": "1 コマの明細（API-07・08）"
+      },
+      "ReplanEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slot": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "DAILY",
+              "SETTINGS",
+              "DEVIATION"
+            ]
+          }
+        },
+        "required": [
+          "slot",
+          "time",
+          "reason"
+        ],
+        "description": "計画の更新履歴（PLN-09）。time は開始コマの時刻"
+      },
+      "Summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "loadWh": {
+            "type": "integer"
+          },
+          "pvWh": {
+            "type": "integer"
+          },
+          "importWh": {
+            "type": "integer"
+          },
+          "exportWh": {
+            "type": "integer"
+          },
+          "chargeWh": {
+            "type": "integer"
+          },
+          "dischargeWh": {
+            "type": "integer"
+          },
+          "actualSlots": {
+            "type": "integer"
+          },
+          "costYen": {
+            "type": "integer"
+          },
+          "baselineCostYen": {
+            "type": "integer"
+          },
+          "savingYen": {
+            "type": "integer"
+          },
+          "selfSufficiencyPercent": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selfConsumptionPercent": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "forecastErrorPercent": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "projectedCostYen": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "loadWh",
+          "pvWh",
+          "importWh",
+          "exportWh",
+          "chargeWh",
+          "dischargeWh",
+          "actualSlots",
+          "costYen",
+          "baselineCostYen",
+          "savingYen",
+          "selfSufficiencyPercent",
+          "selfConsumptionPercent",
+          "forecastErrorPercent",
+          "projectedCostYen"
+        ],
+        "description": "日ごとの集計（SUM）"
+      },
+      "DayView": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DayInfo"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "minItems": 48,
+            "maxItems": 48
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Summary"
+          },
+          "replans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplanEvent"
+            }
+          }
+        },
+        "required": [
+          "slots",
+          "summary",
+          "replans"
+        ],
+        "description": "1 日分の明細（API-07）。DayInfo の項目に加えて slots・summary・replans を持つ"
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_REQUEST",
+                  "INVALID_MODE",
+                  "INVALID_RESERVE",
+                  "INVALID_DATE",
+                  "UNKNOWN_DATE",
+                  "END_OF_DATA"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "description": "エラー応答（API-01）"
+      }
+    }
+  }
+}
