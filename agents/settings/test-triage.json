@@ -14,9 +14,17 @@
       "Bash(git diff:*)",
       "Bash(git status:*)",
       "Bash(git log:*)",
-      "mcp__playwright-test"
+      "mcp__playwright-test",
+      "Bash(npm run e2e:*)",
+      "Bash(npx bddgen:*)",
+      "Agent"
     ],
     "deny": [
+      "Read(./scenarios/**)",
+      "Edit(./scenarios/**)",
+      "Edit(./features/*.feature)",
+      "Edit(./features/steps/vocabulary.md)",
+      "Edit(./playwright.config.ts)",
       "Read(./seeded-bugs/**)",
       "Read(./.bugs-applied)",
       "Read(./reports/snapshots/**)",
