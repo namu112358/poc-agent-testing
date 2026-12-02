@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Read", "Glob", "Grep", "Write", "Edit", "Agent", "mcp__playwright-test"],
+    "deny": [
+      "Read(./src/**)",
+      "Read(./public/**)",
+      "Read(./tests/**)",
+      "Read(./e2e/**)",
+      "Read(./seeded-bugs/**)",
+      "Read(./reports/snapshots/**)",
+      "Read(./reports/bug-detection.json)",
+      "Read(./experiments/**)",
+      "Edit(./src/**)",
+      "Edit(./public/**)",
+      "Edit(./tests/**)",
+      "Edit(./e2e/**)",
+      "Edit(./features/**)",
+      "Edit(./seeded-bugs/**)",
+      "Edit(./docs/**)",
+      "Edit(./scripts/**)",
+      "Edit(./agents/**)",
+      "Edit(./.claude/**)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}
