@@ -113,7 +113,7 @@ describe('API-06 日付の検証', () => {
   });
 });
 
-// ---- ミューテーションゲートで追加したケース（reports/added-cases.md） ----
+// ---- ミューテーションゲートで追加したケース（reports/findings/added-cases.md） ----
 describe('追加: API-03 本文が JSON の null', () => {
   it('TC-API-901 [API-03][API-02] 設定の変更で本文が null（オブジェクトでない）なら INVALID_REQUEST、設定は変わらない', async () => {
     const client = newClient();

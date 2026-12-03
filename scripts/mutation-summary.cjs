@@ -1,6 +1,6 @@
 // Stryker の結果を要約する。
-//   reports/mutation-summary.json  スコアとファイル別の内訳
-//   reports/survivors.md           生き残ったミュータントの一覧（テスト強化の入力）
+//   reports/latest/mutation-summary.json  スコアとファイル別の内訳
+//   reports/latest/survivors.md           生き残ったミュータントの一覧（テスト強化の入力）
 const fs = require('node:fs');
 
 const report = JSON.parse(fs.readFileSync('reports/mutation/mutation.json', 'utf8'));
@@ -38,7 +38,7 @@ const total = files.reduce(
 );
 const valid = total.killed + total.survived + total.noCoverage;
 const summary = { score: valid ? Math.round((total.killed / valid) * 1000) / 10 : null, mutants: valid, ...total, files };
-fs.writeFileSync('reports/mutation-summary.json', `${JSON.stringify(summary, null, 2)}\n`);
+fs.writeFileSync('reports/latest/mutation-summary.json', `${JSON.stringify(summary, null, 2)}\n`);
 
 survivors.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 const rows = survivors.map(
@@ -46,7 +46,7 @@ const rows = survivors.map(
     `| ${s.file}:${s.line} | ${s.status === 'NoCoverage' ? '未実行' : '生存'} | ${s.mutator} | \`${s.original.replaceAll('|', '\\|')}\` | \`${s.replacement.replaceAll('\n', ' ').replaceAll('|', '\\|').slice(0, 80)}\` |`,
 );
 fs.writeFileSync(
-  'reports/survivors.md',
+  'reports/latest/survivors.md',
   [
     '# 生き残ったミュータント',
     '',

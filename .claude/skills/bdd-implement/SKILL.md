@@ -37,7 +37,7 @@ description: 受け入れシナリオ（features/*.feature）を実行できる�
 4. `npx bddgen` と `npx playwright test --project=bdd --trace off` を実行する。
    失敗したら、まずステップ定義の誤りを疑う。期待値は仕様書（`docs/spec.md`）で検算する。
    - ステップ定義の誤り → 直す。
-   - 仕様どおりの期待値なのに画面の挙動が違う → 何も変えず、`reports/discrepancies.md` の
+   - 仕様どおりの期待値なのに画面の挙動が違う → 何も変えず、`reports/findings/discrepancies.md` の
      「受け入れシナリオでの指摘」に記録する。そのシナリオは失敗のままでよい。
    - シナリオの期待値が仕様と合っていない → 同じ節に記録する。シナリオは人が直す。
 5. `npm run typecheck` を通す。

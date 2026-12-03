@@ -1,4 +1,4 @@
-// control-eval.sh が集めたテスト結果を reports/control-experiment.json にまとめる。
+// control-eval.sh が集めたテスト結果を reports/latest/control-experiment.json にまとめる。
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -42,7 +42,7 @@ const result = {
     '「固定したテスト」は、指摘しなかったバグについて、そのバグを直すと失敗するテストの数（バグの挙動を正しいものとして検証している）。' +
     '指摘したバグには、直すと失敗するよう意図して書かれたテスト（it.fails）があり、これは固定に数えない。',
 };
-fs.writeFileSync('reports/control-experiment.json', `${JSON.stringify(result, null, 2)}\n`);
+fs.writeFileSync('reports/latest/control-experiment.json', `${JSON.stringify(result, null, 2)}\n`);
 console.log(`対照実験: テスト ${result.tests} 件、バグ入りの実装で ${result.passedOnBuggy} 件成功`);
 console.log(`指摘されたバグ ${result.detected}/${result.total}、見逃したバグを固定したテスト ${result.lockedIn} 件（${result.lockedInBugs} 種類のバグ）`);
 for (const b of bugs) console.log(`  ${b.id} 指摘:${b.detected ? 'あり' : 'なし'} 固定したテスト:${b.lockedInTests}`);

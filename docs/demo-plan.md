@@ -85,7 +85,7 @@
   時刻は仮想で、テストが実時間・乱数・ネットワークに依存しない。
 - **品質ゲートのループ**（最大 3 周）
   1. テストを生成して実行する。
-  2. 失敗したテストは実装に合わせて直さず、「仕様と実装の不一致」として `reports/discrepancies.md` に記録する。
+  2. 失敗したテストは実装に合わせて直さず、「仕様と実装の不一致」として `reports/findings/discrepancies.md` に記録する。
   3. Stryker でミューテーションテストを実行する。
   4. 生き残ったミュータントをエージェントに渡し、検証を強化させる。
 - **完了条件**: 行カバレッジ 95% 以上、ミューテーションスコア 85% 以上（暫定値。初回実行後に調整）。
@@ -325,10 +325,10 @@
 |---|---|---|
 | ① 設計のレビュー | `docs/test-design/questions.md` の未回答の質問 | 17 件 |
 | ① | `features/*.feature`（受け入れシナリオ）と、語彙表への追加提案 | 20 シナリオ、提案 4 件 |
-| ② 不一致の判定 | `reports/discrepancies.md`（設計への指摘、仕様に定めのない挙動） | D1〜D15、E1〜E10 |
-| ② | `reports/equivalent-mutants.md`（検証不要と判断されたミュータント） | 21 件 |
-| ③ バグ票の起票 | `reports/triage/`（バグ票の下書き、判断待ちのケース） | 3 シナリオ |
-| ③ | `reports/exploratory/`、`reports/a11y-findings.md` | 10 件、1 件 |
+| ② 不一致の判定 | `reports/findings/discrepancies.md`（設計への指摘、仕様に定めのない挙動） | D1〜D15、E1〜E10 |
+| ② | `reports/findings/equivalent-mutants.md`（検証不要と判断されたミュータント） | 21 件 |
+| ③ バグ票の起票 | `reports/findings/triage/`（バグ票の下書き、判断待ちのケース） | 3 シナリオ |
+| ③ | `reports/findings/exploratory/`、`reports/findings/a11y-findings.md` | 10 件、1 件 |
 
 ### 12.4 改訂した台本（15 分）
 
@@ -341,8 +341,8 @@
 | 5:30 | テスト実装: 実装を読めない設定。最適化は総当たりとの一致と大小関係で検証 | `agents/settings/`、`tests/property/optimizer.test.ts` |
 | 7:30 | 検証の強化: 生き残ったミュータントの分類。スコア 90.3% → 94.7% | `survivors.md`、`equivalent-mutants.md` |
 | 9:00 | 対照実験: 仕様書なしだと「ちょうど 30% なら再計画する」というテストが書かれる | `experiments/control/`、レポートの表 |
-| 10:30 | 保守: 画面変更で、ロケータは直し、文言の変更は直さずバグ票にする（承認点 ③） | `reports/triage/b-ui.md` と差分 |
-| 12:00 | 設計の外側: 探索的テストの指摘、仕様の書き直しのレビュー | `reports/exploratory/`、質問票の Q20〜Q25 |
+| 10:30 | 保守: 画面変更で、ロケータは直し、文言の変更は直さずバグ票にする（承認点 ③） | `reports/findings/triage/b-ui.md` と差分 |
+| 12:00 | 設計の外側: 探索的テストの指摘、仕様の書き直しのレビュー | `reports/findings/exploratory/`、質問票の Q20〜Q25 |
 | 13:30 | まとめ: 時間と費用、人が判断する点、適用の前提 | レポートの末尾、README の「限界」 |
 
 ライブで実行するのは、テスト設計（約 15 分かかるため冒頭で開始し、途中経過を見せる）か、

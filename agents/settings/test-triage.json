@@ -28,7 +28,7 @@
       "Read(./seeded-bugs/**)",
       "Read(./.bugs-applied)",
       "Read(./reports/snapshots/**)",
-      "Read(./reports/bug-detection.json)",
+      "Read(./reports/latest/bug-detection.json)",
       "Edit(./src/**)",
       "Edit(./public/**)",
       "Edit(./api/**)",

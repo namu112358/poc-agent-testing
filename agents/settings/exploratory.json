@@ -9,7 +9,7 @@
       "Read(./e2e/**)",
       "Read(./seeded-bugs/**)",
       "Read(./reports/snapshots/**)",
-      "Read(./reports/bug-detection.json)",
+      "Read(./reports/latest/bug-detection.json)",
       "Read(./experiments/**)",
       "Edit(./src/**)",
       "Edit(./public/**)",

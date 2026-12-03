@@ -252,7 +252,7 @@
   7. 見込み電気代を確認する。`request.get('/api/days/2026-06-04')` と `request.get('/api/days/2026-06-01')` の `summary.projectedCostYen` を読む
     - expect: 6/4 の `projectedCostYen` が null（SUM-08: 翌日以降は null）
     - expect: `getByTestId('projected-cost')` は「今日の」見込み電気代（UI-03）なので、日付を切り替えても 6/1 の `projectedCostYen` と一致したまま
-    - **未確定（人の判定待ち、`reports/discrepancies.md` の E1）:** ケースの期待「見込み電気代は値なしの表示」に当たる、選択した日の見込み電気代を出す要素が画面にない（「この日のまとめ」に見込みの項目がなく、カードは今日の値）。この部分は画面では検証できていない。E1 の判定で、選択日の見込みを表示することになった場合は、その要素が `-` であることを期待値に加える
+    - **未確定（人の判定待ち、`reports/findings/discrepancies.md` の E1）:** ケースの期待「見込み電気代は値なしの表示」に当たる、選択した日の見込み電気代を出す要素が画面にない（「この日のまとめ」に見込みの項目がなく、カードは今日の値）。この部分は画面では検証できていない。E1 の判定で、選択日の見込みを表示することになった場合は、その要素が `-` であることを期待値に加える
 
 #### 3.3. TC-UI-022 [UI-11] 今日を表示中に日付が変わると新しい今日に切り替わること
 
@@ -518,7 +518,7 @@
     - expect: `settings.mode` が `STANDBY`、`settings.reservePercent` が 20、`reserveWh` が 2000（指定しなかった項目は変わらない）
   6. 確保量の表示を確認する
     - expect: `getByTestId('soc-detail')` が `/停電時用 2,?000 Wh を確保/` に一致
-  - 検証に入れないもの: 保存後の `reserve-input` の値（実画面では 20 に戻る。仕様に定めがない。`reports/discrepancies.md` の E8）。
+  - 検証に入れないもの: 保存後の `reserve-input` の値（実画面では 20 に戻る。仕様に定めがない。`reports/findings/discrepancies.md` の E8）。
 
 ### 6. 明細（e2e/slot-table.spec.ts）
 

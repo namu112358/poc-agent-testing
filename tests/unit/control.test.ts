@@ -64,7 +64,7 @@ describe('CTL-04 自家消費モードの放電', () => {
 
   it('TC-CTL-015 [CTL-04][CTL-03] 消費と発電が等しいとき充電も放電もしない', () => {
     const f = step({ mode: 'SELF_CONSUMPTION', loadWh: 400, pvWh: 400, socWh: 5000, reserveWh: 2000 });
-    // 実装は放電量を −0 で返す。数値としては 0 なので、符号は問わず数値で比べる（reports/discrepancies.md の備考）
+    // 実装は放電量を −0 で返す。数値としては 0 なので、符号は問わず数値で比べる（reports/findings/discrepancies.md の備考）
     expect(f.dischargeWh + 0).toBe(0);
     expect(f).toMatchObject({ chargeWh: 0, importWh: 0, exportWh: 0, socEndWh: 5000 });
   });
@@ -130,7 +130,7 @@ describe('CTL-07 最適化モード: 計画が何もしない', () => {
   });
 });
 
-// ---- ミューテーションゲートで追加したケース（reports/added-cases.md） ----
+// ---- ミューテーションゲートで追加したケース（reports/findings/added-cases.md） ----
 describe('追加: CTL-02 待機モードは計画の指示があっても充放電しない', () => {
   it('TC-CTL-901 [CTL-02] 計画が充電 1000 でも、待機モードでは充電しない', () => {
     const f = step({ mode: 'STANDBY', planned: { chargeWh: 1000 }, loadWh: 200, pvWh: 0, socWh: 5000 });

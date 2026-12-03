@@ -182,7 +182,7 @@ describe('EXE-05 日の切り替わり', () => {
   });
 });
 
-// ---- ミューテーションゲートで追加したケース（reports/added-cases.md） ----
+// ---- ミューテーションゲートで追加したケース（reports/findings/added-cases.md） ----
 describe('追加: EXE-07 コマ数を指定した初期化（HomeEnergySystem を直接呼ぶ）', () => {
   it('TC-EXE-901 [EXE-07][EXE-01] reset(3) は初期状態に戻したうえで 3 コマ進める', () => {
     const home = makeHome(1);

@@ -50,7 +50,7 @@ jobs:
             /test-triage
             実行名は pr-${{ github.event.pull_request.number }}。
             この実行ではファイルを変更しない。分類と、製品バグのバグ票の下書きまでを行い、
-            reports/triage/ に書く代わりに、結果を次のコマンドで PR にコメントする。
+            reports/findings/triage/ に書く代わりに、結果を次のコマンドで PR にコメントする。
             gh pr comment ${{ github.event.pull_request.number }} --body-file <結果を書いた一時ファイル>
           claude_args: |
             --max-turns 60

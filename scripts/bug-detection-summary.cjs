@@ -23,6 +23,6 @@ const bugs = ids.map((id) => {
   return { id, detected: failed.length > 0, failedTests: failed.length, examples: failed.slice(0, 3) };
 });
 const result = { detected: bugs.filter((b) => b.detected).length, total: bugs.length, e2eIncluded: fs.existsSync('playwright.config.ts'), bugs };
-fs.writeFileSync('reports/bug-detection.json', `${JSON.stringify(result, null, 2)}\n`);
+fs.writeFileSync('reports/latest/bug-detection.json', `${JSON.stringify(result, null, 2)}\n`);
 console.log(`仕込みバグ検出: ${result.detected}/${result.total}`);
 for (const b of bugs) console.log(`  ${b.id} ${b.detected ? '検出' : '見逃し'}${b.detected ? `（失敗 ${b.failedTests} 件）` : ''}`);

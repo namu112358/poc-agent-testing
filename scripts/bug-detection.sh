@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 仕込みバグを 1 件ずつ適用して全テストを実行し、検出できたかを記録する。
-# 結果は reports/bug-detection.json に保存する。e2e/ があれば画面のテストも実行する。
+# 結果は reports/latest/bug-detection.json に保存する。e2e/ があれば画面のテストも実行する。
 set -uo pipefail
 cd "$(dirname "$0")/.."
 scripts/bug.sh revert > /dev/null

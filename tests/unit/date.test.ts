@@ -1,5 +1,5 @@
 // API-06: 日付の形式（YYYY-MM-DD の前後に余分な文字がないこと）
-// ミューテーションゲートで追加したケース（reports/added-cases.md）
+// ミューテーションゲートで追加したケース（reports/findings/added-cases.md）
 import { describe, expect, it } from 'vitest';
 import { isValidDate } from '../../src/domain/forecast';
 

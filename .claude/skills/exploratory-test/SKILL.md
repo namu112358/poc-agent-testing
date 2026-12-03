@@ -31,7 +31,7 @@ description: 目的（チャーター）を決めて画面を自由に操作し�
 
 ## 報告
 
-`reports/exploratory/<実行名>.md` に書く。実行名は指示で与えられる。なければ日付にする。
+`reports/findings/exploratory/<実行名>.md` に書く。実行名は指示で与えられる。なければ日付にする。
 
 ```markdown
 # 探索的テストの報告: <実行名>

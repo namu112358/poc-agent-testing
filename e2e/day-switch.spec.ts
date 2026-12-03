@@ -92,7 +92,7 @@ test.describe('日付切替', () => {
     // projected-cost は「今日の」見込み電気代（UI-03）なので、日付を切り替えても 6/1 の値のまま。
     await expect(page.getByTestId('projected-cost')).toHaveText(`${todayProjectedCostYen}`);
     // 注: ケース期待の「選択した日の見込み電気代は値なしの表示」に当たる要素が画面になく、
-    // 画面では検証できない（reports/discrepancies.md E1、人の判定待ち）。
+    // 画面では検証できない（reports/findings/discrepancies.md E1、人の判定待ち）。
   });
 
   test('TC-UI-022 [UI-11] 今日を表示中に日付が変わると新しい今日に切り替わること', async ({ page, request }) => {

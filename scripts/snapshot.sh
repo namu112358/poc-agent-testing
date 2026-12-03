@@ -14,11 +14,11 @@ if [ -n "${REUSE_MUTATION:-}" ]; then
   cp "reports/snapshots/$REUSE_MUTATION/mutation.json" "$out/mutation.json"
 elif npx stryker run > "$out/stryker.log" 2>&1; then
   node scripts/mutation-summary.cjs
-  cp reports/mutation-summary.json "$out/mutation.json"
+  cp reports/latest/mutation-summary.json "$out/mutation.json"
 else
   echo "ミューテーションテストが失敗しました（$out/stryker.log を確認）" >&2
   echo '{"score": null, "error": "stryker failed"}' > "$out/mutation.json"
 fi
 scripts/bug-detection.sh
-cp reports/bug-detection.json "$out/bugs.json"
+cp reports/latest/bug-detection.json "$out/bugs.json"
 echo "saved $out"

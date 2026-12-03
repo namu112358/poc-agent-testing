@@ -54,8 +54,8 @@ const snapshots = (existsSync(snapshotDir) ? readdirSync(snapshotDir).sort() : [
   // 計測の途中のもの（結果がそろっていないもの）は載せない
   .filter((s) => s.tests && s.coverage && s.mutation && s.bugs);
 
-const trace = read('reports/trace.json');
-const control = read('reports/control-experiment.json');
+const trace = read('reports/latest/trace.json');
+const control = read('reports/latest/control-experiment.json');
 const first = snapshots[0];
 const last = snapshots[snapshots.length - 1];
 
@@ -253,8 +253,8 @@ function methodsSection(): string {
       .filter((file: Json) => String(file.name).includes(part))
       .reduce((sum: number, file: Json) => sum + file.assertionResults.length, 0);
   const steps = filesIn('features/steps', /\.steps\.ts$/).reduce((sum, f) => sum + countLines(f, /^(Given|When|Then)\(/), 0);
-  const exploratory = filesIn('reports/exploratory', /\.md$/).reduce((sum, f) => sum + countLines(f, /^\| \d+ \|/), 0);
-  const a11y = countLines('reports/a11y-findings.md', /^\| A\d+ \|/);
+  const exploratory = filesIn('reports/findings/exploratory', /\.md$/).reduce((sum, f) => sum + countLines(f, /^\| \d+ \|/), 0);
+  const a11y = countLines('reports/findings/a11y-findings.md', /^\| A\d+ \|/);
   const baselines = filesIn('visual/charts.spec.ts-snapshots', /\.png$/).length;
   const rows: string[][] = [
     ['受け入れシナリオ（BDD）', '利用者の言葉で書いた振る舞いを画面経由で実行', trace?.acceptance ? `${trace.acceptance.scenarios} シナリオ、要件 ${trace.acceptance.requirements.length} 件に対応、ステップ定義 ${steps} 個` : '未実行'],
@@ -274,11 +274,11 @@ function triageSection(): string {
     ['c-spec', 'C. 仕様変更（夜間の買電単価の改定）'],
   ];
   const rows = names
-    .filter(([name]) => existsSync(`reports/triage/${name}.md`))
+    .filter(([name]) => existsSync(`reports/findings/triage/${name}.md`))
     .map(([name, label]) => {
-      const lines = readFileSync(`reports/triage/${name}.md`, 'utf8').split('\n');
+      const lines = readFileSync(`reports/findings/triage/${name}.md`, 'utf8').split('\n');
       const summary = lines[lines.findIndex((l) => l.startsWith('## 概要')) + 1] ?? '';
-      const diff = existsSync(`reports/triage/${name}.diff`) ? countLines(`reports/triage/${name}.diff`, /^diff --git/) : 0;
+      const diff = existsSync(`reports/findings/triage/${name}.diff`) ? countLines(`reports/findings/triage/${name}.diff`, /^diff --git/) : 0;
       return [esc(label), esc(summary), `${diff} ファイル`];
     });
   if (!rows.length) return pending('保守のシナリオ');
@@ -291,10 +291,10 @@ function triageSection(): string {
 function reviewSection(): string {
   const items: [string, string, string][] = [
     ['docs/test-design/questions.md', '仕様への質問票', '承認点 ①: 観点と質問票のレビュー'],
-    ['reports/discrepancies.md', '仕様と実装の不一致', '承認点 ②: 不一致の判定'],
-    ['reports/equivalent-mutants.md', '同値・仕様の範囲外と判断したミュータント', '承認点 ②'],
-    ['reports/triage', 'トリアージ結果とバグ票の下書き', '承認点 ③: バグ票の起票可否'],
-    ['reports/exploratory', '探索的テストの指摘', '承認点 ③'],
+    ['reports/findings/discrepancies.md', '仕様と実装の不一致', '承認点 ②: 不一致の判定'],
+    ['reports/findings/equivalent-mutants.md', '同値・仕様の範囲外と判断したミュータント', '承認点 ②'],
+    ['reports/findings/triage', 'トリアージ結果とバグ票の下書き', '承認点 ③: バグ票の起票可否'],
+    ['reports/findings/exploratory', '探索的テストの指摘', '承認点 ③'],
     ['features', '受け入れシナリオと語彙表', '承認点 ①'],
   ];
   const rows = items.map(([path, label, point]) => [esc(label), `<code>${esc(path)}</code>`, esc(point), existsSync(path) ? 'あり' : '未作成']);

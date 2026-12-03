@@ -1,7 +1,7 @@
 // 要件とテストケースの対応（トレーサビリティ）を検査する。
 //   npx tsx scripts/trace.ts            要件 → ケースの対応を検査
 //   npx tsx scripts/trace.ts --tests    加えて、ケース → テストコードの対応を検査
-// 結果は reports/trace.json に保存する。未カバーや形式エラーがあれば終了コード 1。
+// 結果は reports/latest/trace.json に保存する。未カバーや形式エラーがあれば終了コード 1。
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -162,8 +162,8 @@ const result = {
   acceptance,
   errors,
 };
-mkdirSync('reports', { recursive: true });
-writeFileSync('reports/trace.json', `${JSON.stringify(result, null, 2)}\n`);
+mkdirSync('reports/latest', { recursive: true });
+writeFileSync('reports/latest/trace.json', `${JSON.stringify(result, null, 2)}\n`);
 
 console.log(`要件 ${result.coveredRequirements}/${result.requirements} 件をカバー、テストケース ${result.cases} 件`);
 console.log(`レベル別: ${JSON.stringify(result.byLevel)}`);

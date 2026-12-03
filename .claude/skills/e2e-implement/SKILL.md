@@ -28,7 +28,7 @@ description: テスト設計の e2e ケースを、Playwright Test Agents（plan
    計画の各シナリオの見出しには、対応するケース ID（`TC-UI-xxx`）を入れさせる。
 3. 計画を読み、`e2e` ケースがすべて含まれていること、期待値が仕様に基づく具体的な
    値であることを確かめる。足りなければ補う。
-4. 画面を探索して、仕様と違う挙動に気づいたら `reports/discrepancies.md` に追記する
+4. 画面を探索して、仕様と違う挙動に気づいたら `reports/findings/discrepancies.md` に追記する
    （「E2E での指摘」の節を作る）。計画は仕様どおりの期待値で書く。
 
 ## 実装
@@ -43,7 +43,7 @@ description: テスト設計の e2e ケースを、Playwright Test Agents（plan
 4. `npx playwright test --trace off` を実行する。失敗したら、まず期待値を仕様で検算する。
    - テストの書き方やロケータが原因 → 直す。
    - 仕様どおりの期待値なのに画面の挙動が違う → 期待値は変えず、`test.fail()` を付けて
-     `reports/discrepancies.md` に記録する。
+     `reports/findings/discrepancies.md` に記録する。
 5. `npx tsx scripts/trace.ts --tests` で、`e2e` ケースがすべてテストコードにあることを確かめる。
 6. 最後に、実装したケース数、`test.fail()` にした件数、気づいた点を 10 行以内で報告する。
 
