@@ -7,7 +7,7 @@
       "Read(./public/**)",
       "Read(./tests/**)",
       "Read(./demo/seeded-bugs/**)",
-      "Read(./api/**)",
+      "Read(./docs/types/**)",
       "Read(./reports/**)",
       "Edit(./src/**)",
       "Edit(./public/**)",

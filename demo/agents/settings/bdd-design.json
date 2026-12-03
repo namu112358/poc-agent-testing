@@ -8,7 +8,7 @@
       "Read(./tests/**)",
       "Read(./e2e/**)",
       "Read(./specs/**)",
-      "Read(./api/**)",
+      "Read(./docs/types/**)",
       "Read(./demo/seeded-bugs/**)",
       "Read(./reports/**)",
       "Read(./demo/control/**)",

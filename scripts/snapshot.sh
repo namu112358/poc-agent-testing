@@ -12,7 +12,7 @@ cp coverage/coverage-summary.json "$out/coverage.json"
 if [ -n "${REUSE_MUTATION:-}" ]; then
   # ミューテーションの対象（src/domain と Vitest のテスト）が前回から変わっていないときに使う
   cp "reports/snapshots/$REUSE_MUTATION/mutation.json" "$out/mutation.json"
-elif npx stryker run > "$out/stryker.log" 2>&1; then
+elif npx stryker run config/stryker.config.json > "$out/stryker.log" 2>&1; then
   node scripts/mutation-summary.cjs
   cp reports/latest/mutation-summary.json "$out/mutation.json"
 else

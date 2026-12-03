@@ -1,5 +1,6 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig, mergeConfig } from 'vitest/config';
-import base from './vitest.config';
+import base from '../vitest.config';
 
 // ミューテーションテスト用の設定。
 // tests/property/ は実寸の蓄電池（10 kWh）で 336 コマを何十回も実行するため、
@@ -8,6 +9,8 @@ import base from './vitest.config';
 export default mergeConfig(
   base,
   defineConfig({
+    // 設定ファイルの場所ではなく、リポジトリのルートを基準にする
+    root: fileURLToPath(new URL('..', import.meta.url)),
     test: { exclude: ['tests/property/**', 'node_modules/**'] },
   }),
 );

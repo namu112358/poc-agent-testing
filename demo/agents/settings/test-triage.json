@@ -31,7 +31,7 @@
       "Read(./reports/latest/bug-detection.json)",
       "Edit(./src/**)",
       "Edit(./public/**)",
-      "Edit(./api/**)",
+      "Edit(./docs/types/**)",
       "Edit(./demo/seeded-bugs/**)",
       "Edit(./docs/spec.md)",
       "Edit(./scripts/**)",
