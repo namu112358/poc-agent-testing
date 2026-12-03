@@ -1,19 +1,19 @@
 ---
 name: bdd-design
-description: 機能仕様書から、利用者の言葉で書いた受け入れシナリオ（日本語の Gherkin、features/*.feature）を作る。受け入れシナリオや BDD のシナリオの作成・追加を依頼されたときに使う。
+description: 機能仕様書から、利用者の言葉で書いた受け入れシナリオ（日本語の Gherkin、tests/acceptance/*.feature）を作る。受け入れシナリオや BDD のシナリオの作成・追加を依頼されたときに使う。
 ---
 
 # 受け入れシナリオの作成
 
 `docs/spec.md` をもとに、開発者でない人が読んで合否を判断できる受け入れシナリオを
-`features/*.feature` に書く。境界値や丸めの細かい確認は別のテスト（`docs/test-design/cases.csv`）が
+`tests/acceptance/*.feature` に書く。境界値や丸めの細かい確認は別のテスト（`docs/test-design/cases.csv`）が
 担っているので、ここでは扱わない。
 
 ## 守ること
 
-- **実装と画面を見ない。** `src/`、`public/`、`tests/`、`e2e/` は読めない設定になっている。
+- **実装と画面を見ない。** `src/`、`public/`、`tests/`、`tests/e2e/` は読めない設定になっている。
   回避しようとしない。期待値は仕様書から導く。
-- **ステップは `features/steps/vocabulary.md` の型だけで書く。** 型にない言い回しを作らない。
+- **ステップは `tests/acceptance/steps/vocabulary.md` の型だけで書く。** 型にない言い回しを作らない。
   どうしても足りないときは、シナリオには入れず、報告で追加を提案する。
 - **期待値は仕様書だけから決まる値にする。** デモ用の実績データ（消費と発電の実績）は
   仕様書に値がないので、それに左右される値（ある時刻の残量や電気代など）を期待値にしない。
@@ -45,7 +45,7 @@ description: 機能仕様書から、利用者の言葉で書いた受け入れ�
 
 ## 手順
 
-1. `docs/spec.md` と `features/steps/vocabulary.md` を読む。
+1. `docs/spec.md` と `tests/acceptance/steps/vocabulary.md` を読む。
 2. シナリオを書く。期待値を決めるたびに、仕様書のどの要件と表から導いたかを確かめる。
 3. `npx tsx scripts/trace.ts` を実行し、「受け入れシナリオ」の行にエラーがないことを確かめる。
 4. 最後に、シナリオ数、タグを付けた要件の数、語彙表への追加提案（あれば）を 10 行以内で報告する。

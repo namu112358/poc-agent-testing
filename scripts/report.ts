@@ -252,10 +252,10 @@ function methodsSection(): string {
     (last?.tests?.testResults ?? [])
       .filter((file: Json) => String(file.name).includes(part))
       .reduce((sum: number, file: Json) => sum + file.assertionResults.length, 0);
-  const steps = filesIn('features/steps', /\.steps\.ts$/).reduce((sum, f) => sum + countLines(f, /^(Given|When|Then)\(/), 0);
+  const steps = filesIn('tests/acceptance/steps', /\.steps\.ts$/).reduce((sum, f) => sum + countLines(f, /^(Given|When|Then)\(/), 0);
   const exploratory = filesIn('reports/findings/exploratory', /\.md$/).reduce((sum, f) => sum + countLines(f, /^\| \d+ \|/), 0);
   const a11y = countLines('reports/findings/a11y-findings.md', /^\| A\d+ \|/);
-  const baselines = filesIn('visual/charts.spec.ts-snapshots', /\.png$/).length;
+  const baselines = filesIn('tests/visual/charts.spec.ts-snapshots', /\.png$/).length;
   const rows: string[][] = [
     ['受け入れシナリオ（BDD）', '利用者の言葉で書いた振る舞いを画面経由で実行', trace?.acceptance ? `${trace.acceptance.scenarios} シナリオ、要件 ${trace.acceptance.requirements.length} 件に対応、ステップ定義 ${steps} 個` : '未実行'],
     ['応答の形の照合', 'すべての応答を OpenAPI 文書と照合', testsIn('contract') ? `${testsIn('contract')} 件` : '未実行'],
@@ -295,7 +295,7 @@ function reviewSection(): string {
     ['reports/findings/equivalent-mutants.md', '同値・仕様の範囲外と判断したミュータント', '承認点 ②'],
     ['reports/findings/triage', 'トリアージ結果とバグ票の下書き', '承認点 ③: バグ票の起票可否'],
     ['reports/findings/exploratory', '探索的テストの指摘', '承認点 ③'],
-    ['features', '受け入れシナリオと語彙表', '承認点 ①'],
+    ['tests/acceptance', '受け入れシナリオと語彙表', '承認点 ①'],
   ];
   const rows = items.map(([path, label, point]) => [esc(label), `<code>${esc(path)}</code>`, esc(point), existsSync(path) ? 'あり' : '未作成']);
   return table(['人が確認するもの', '場所', '承認点', '状態'], rows);

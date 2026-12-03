@@ -13,7 +13,7 @@ description: テスト設計の e2e ケースを、Playwright Test Agents（plan
 
 - アプリは `http://localhost:<ポート>` で動いている（ポートは `playwright.config.ts` の `baseURL`）。
 - サーバは仮想時刻と蓄電池の残量を 1 つだけ持つ。テストは直列に実行され、各テストは
-  `e2e/seed.spec.ts` と同じ `beforeEach`（`POST /api/admin/reset` で 2026-06-03 13:00 に戻す）から始める。
+  `tests/e2e/seed.spec.ts` と同じ `beforeEach`（`POST /api/admin/reset` で 2026-06-03 13:00 に戻す）から始める。
 - 画面は操作したときだけ更新される。固定時間の待ち（`waitForTimeout`）は使わず、
   表示内容に対する `expect(...).toHaveText(...)` などで待つ。
 - 要素には `data-testid` が付いている。ロケータは `getByTestId` か `getByRole` を優先する。
@@ -23,8 +23,8 @@ description: テスト設計の e2e ケースを、Playwright Test Agents（plan
 ## 計画
 
 1. `docs/spec.md` の 12 章（UI）と、`cases.csv` の `e2e` ケースを読む。
-2. `playwright-test-planner` サブエージェントに、シードファイル `e2e/seed.spec.ts` と
-   対象ケースを渡し、画面を探索してテスト計画を `specs/dashboard.md` に書かせる。
+2. `playwright-test-planner` サブエージェントに、シードファイル `tests/e2e/seed.spec.ts` と
+   対象ケースを渡し、画面を探索してテスト計画を `docs/test-design/screen-test-plan.md` に書かせる。
    計画の各シナリオの見出しには、対応するケース ID（`TC-UI-xxx`）を入れさせる。
 3. 計画を読み、`e2e` ケースがすべて含まれていること、期待値が仕様に基づく具体的な
    値であることを確かめる。足りなければ補う。
@@ -33,8 +33,8 @@ description: テスト設計の e2e ケースを、Playwright Test Agents（plan
 
 ## 実装
 
-1. `specs/dashboard.md` のシナリオを、`playwright-test-generator` サブエージェントに
-   渡してテストコードにさせる。置き場所は `e2e/*.spec.ts`、機能ごとに 1 ファイル。
+1. `docs/test-design/screen-test-plan.md` のシナリオを、`playwright-test-generator` サブエージェントに
+   渡してテストコードにさせる。置き場所は `tests/e2e/*.spec.ts`、機能ごとに 1 ファイル。
    1 回の依頼で渡すシナリオは 1 ファイル分にとどめ、順に進める。
 2. テスト名の先頭にケース ID と要件 ID を入れる。例: `test('TC-UI-004 [UI-02] 30 分進めると 13:30 になる', ...)`
 3. グラフ（UI-05〜08）は、SVG の要素（線の実線・破線の区別、棒の数、現在位置の線、

@@ -3,11 +3,11 @@ import { defineBddConfig } from 'playwright-bdd';
 
 const PORT = Number(process.env.E2E_PORT ?? 3210);
 
-// features/*.feature（日本語の Gherkin）から、実行用のテストを .features-gen/ に生成する。
+// tests/acceptance/*.feature（日本語の Gherkin）から、実行用のテストを .features-gen/ に生成する。
 // 実行前に `npx bddgen` が必要（`npm run e2e` はまとめて行う）。
 const bddTestDir = defineBddConfig({
-  features: 'features/**/*.feature',
-  steps: 'features/steps/**/*.ts',
+  features: 'tests/acceptance/**/*.feature',
+  steps: 'tests/acceptance/steps/**/*.ts',
 });
 
 export default defineConfig({
@@ -22,11 +22,11 @@ export default defineConfig({
   },
   projects: [
     // 画面の詳細なテスト（テスト設計の e2e ケース）
-    { name: 'e2e', testDir: './e2e', use: { ...devices['Desktop Chrome'] } },
+    { name: 'e2e', testDir: './tests/e2e', use: { ...devices['Desktop Chrome'] } },
     // 受け入れシナリオ
     { name: 'bdd', testDir: bddTestDir, use: { ...devices['Desktop Chrome'] } },
     // グラフの見た目の回帰検査。基準画像が環境に依存するので、明示したときだけ実行する
-    { name: 'visual', testDir: './visual', use: { ...devices['Desktop Chrome'] } },
+    { name: 'visual', testDir: './tests/visual', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
     command: `PORT=${PORT} npm start`,

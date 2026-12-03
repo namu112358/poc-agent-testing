@@ -32,8 +32,8 @@ description: 失敗したテストの原因を分類し、製品バグはバグ�
    - 画面変更への追従は、`playwright-test-healer` サブエージェントが使えるなら任せてよい。
      修復後、検証している値が変わっていないことを差分で確かめる。
    - 仕様変更への追従では、`docs/test-design/cases.csv` の該当ケースの期待値も更新する。
-   - 受け入れシナリオ（`features/*.feature`）と語彙表は変更できない。画面の文言や `data-testid` が
-     変わった場合は、ステップ定義の対応表（`features/steps/screen.ts`）を直す。シナリオの期待値が
+   - 受け入れシナリオ（`tests/acceptance/*.feature`）と語彙表は変更できない。画面の文言や `data-testid` が
+     変わった場合は、ステップ定義の対応表（`tests/acceptance/steps/screen.ts`）を直す。シナリオの期待値が
      新しい仕様と合わなくなった場合は、直さずに報告に書く（シナリオは人が直す）。
 5. 対応後にもう一度テストを実行する。製品バグによる失敗は残ったままでよい。
 6. `reports/findings/triage/<実行名>.md` に結果を書く（次節）。実行名は指示で与えられる。なければ日付にする。

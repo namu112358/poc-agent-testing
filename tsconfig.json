@@ -9,5 +9,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "tests", "scripts", "features", "playwright.config.ts"]
+  "include": ["src", "tests", "scripts", "playwright.config.ts"],
+  "exclude": ["tests/e2e", "tests/visual"]
 }

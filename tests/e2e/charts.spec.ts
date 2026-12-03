@@ -1,5 +1,5 @@
-// spec: specs/dashboard.md
-// seed: e2e/seed.spec.ts
+// spec: docs/test-design/screen-test-plan.md
+// seed: tests/e2e/seed.spec.ts
 import { test, expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 
 const SLOT_WIDTH = 668 / 48;

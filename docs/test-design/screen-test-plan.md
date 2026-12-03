@@ -7,7 +7,7 @@
 家庭向けエネルギーダッシュボード（baseURL は playwright.config.ts のとおり http://localhost:3210、環境変数 E2E_PORT で変更可）の画面 E2E 計画。`docs/test-design/cases.csv` の level=e2e 29 件（TC-UI-001〜TC-UI-029。TC-UI-024〜029 と TC-UI-002 の改訂は仕様書 版 1.2 への追従で追加）を 1 ケース 1 シナリオで網羅する。期待値は仕様書（docs/spec.md の 3・9〜13 章）とケースの expected から導いたもので、画面に表示された値の写しではない。
 
 ### 全シナリオ共通の約束
-- すべてのテストは `e2e/seed.spec.ts` と同じ `beforeEach`（`POST /api/admin/reset {advanceSlots:122}` → `page.goto('/')` → `now` が `2026-06-03 13:00`）から始まる。
+- すべてのテストは `tests/e2e/seed.spec.ts` と同じ `beforeEach`（`POST /api/admin/reset {advanceSlots:122}` → `page.goto('/')` → `now` が `2026-06-03 13:00`）から始まる。
 - ケースの前提が「初期状態」または「API で N コマ進めた状態」の場合、各シナリオの最初の手順で `request.post('/api/admin/reset', {data:{advanceSlots:N}})`（初期状態は N=0）を呼び、応答が ok であることを確認してから `page.reload()` する。画面は操作したときだけ更新されるので、API で状態を変えたら必ず再読み込みする。再読み込み後は `now` の表示（例: `2026-06-01 00:00`）を expect で待ってから先へ進む。
 - サーバの状態（仮想時刻・残量・設定）は 1 つなので直列実行（workers:1）。各シナリオは冒頭で reset するため、どの順でも実行できる。
 - 固定時間の待ち（waitForTimeout）は使わない。ボタン操作後は `expect(getByTestId('now')).toHaveText(...)` や `expect(...).toHaveAttribute(...)` など表示内容に対する expect（自動リトライ）で待つ。
@@ -59,13 +59,13 @@
 
 ## Test Scenarios
 
-### 1. 時刻操作（e2e/time-control.spec.ts）
+### 1. 時刻操作（tests/e2e/time-control.spec.ts）
 
-**Seed:** `e2e/seed.spec.ts`
+**Seed:** `tests/e2e/seed.spec.ts`
 
 #### 1.1. TC-UI-001 [UI-01, EXE-01] 初期表示で現在の日付と時刻が表示されること
 
-**File:** `e2e/time-control.spec.ts`
+**File:** `tests/e2e/time-control.spec.ts`
 
 **Steps:**
   1. 最初に `request.post('/api/admin/reset', {data:{advanceSlots:0}})` を呼び、応答が ok であることを確認して `page.reload()` する（初期状態: 2026-06-01 00:00、残量 5000 Wh、設定初期値）
@@ -76,7 +76,7 @@
 
 #### 1.2. TC-UI-002 [UI-01, EXE-06] 終了後に「データの終わり」と表示され、時刻を進めるボタンが押せないこと
 
-**File:** `e2e/time-control.spec.ts`
+**File:** `tests/e2e/time-control.spec.ts`
 
 **改訂（版 1.2）:** 終了状態では現在の日付（`YYYY-MM-DD`）も時刻（`HH:MM`）もどちらも表示されず、その代わりに「データの終わり」と表示される（UI-01「現在の日付と時刻の代わりに」）。ここでの日付は現在の日付の欄を指し、表示する日の選択（`selected-date`、日付タブの選択）はこのケースの対象外（TC-UI-027 = 3.5 で確かめる）。
 
@@ -96,7 +96,7 @@
 
 #### 1.3. TC-UI-003 [UI-02, UI-01] 「30 分進める」で 1 コマ進むこと
 
-**File:** `e2e/time-control.spec.ts`
+**File:** `tests/e2e/time-control.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `getByTestId('now')` が `2026-06-01 00:00` であることを expect で待つ
@@ -106,7 +106,7 @@
 
 #### 1.4. TC-UI-004 [UI-02] 「3 時間進める」で 6 コマ進むこと
 
-**File:** `e2e/time-control.spec.ts`
+**File:** `tests/e2e/time-control.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -116,7 +116,7 @@
 
 #### 1.5. TC-UI-005 [UI-02, EXE-07] 「最初に戻す」で初期状態に戻ること
 
-**File:** `e2e/time-control.spec.ts`
+**File:** `tests/e2e/time-control.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -132,7 +132,7 @@
 
 #### 1.6. TC-UI-024 [UI-01, EXE-06] 画面を開いたまま最後のコマを実行すると、表示が「データの終わり」に変わりボタンが押せなくなること
 
-**File:** `e2e/time-control.spec.ts`
+**File:** `tests/e2e/time-control.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:335}` で呼び（応答 ok を確認）、`page.reload()` する（6/7 のコマ 47）
@@ -146,7 +146,7 @@
 
 #### 1.7. TC-UI-025 [UI-01, UI-02, EXE-07] 終了状態で「最初に戻す」を押すと、時刻の表示とボタンが元に戻ること
 
-**File:** `e2e/time-control.spec.ts`
+**File:** `tests/e2e/time-control.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:336}` で呼び（応答 ok を確認）、`page.reload()` する（終了状態）
@@ -156,13 +156,13 @@
     - expect: `getByTestId('now')` が `toHaveText('2026-06-01 00:00')`（「データの終わり」が消え、日付 2026-06-01 と時刻 00:00 が表示される）
     - expect: `getByRole('button',{name:'30 分進める'})` と `getByRole('button',{name:'3 時間進める'})` がどちらも `toBeEnabled()`
 
-### 2. サマリ表示（e2e/summary.spec.ts）
+### 2. サマリ表示（tests/e2e/summary.spec.ts）
 
-**Seed:** `e2e/seed.spec.ts`
+**Seed:** `tests/e2e/seed.spec.ts`
 
 #### 2.1. TC-UI-006 [UI-03, API-04] 蓄電池の残量が %・Wh・確保量で表示されること
 
-**File:** `e2e/summary.spec.ts`
+**File:** `tests/e2e/summary.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -174,7 +174,7 @@
 
 #### 2.2. TC-UI-007 [UI-03, SUM-08, PLN-08] 待機モードにすると今日の見込み電気代が 37 円になること
 
-**File:** `e2e/summary.spec.ts`
+**File:** `tests/e2e/summary.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -187,7 +187,7 @@
 
 #### 2.3. TC-UI-008 [UI-03, SUM-02, SUM-04, SUM-05, SUM-06] 今日の実績・節約額・自給率・自家消費率が API の集計と同じ値で表示されること
 
-**File:** `e2e/summary.spec.ts`
+**File:** `tests/e2e/summary.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -205,13 +205,13 @@
   7. 自家消費率を比べる: API `summary.selfConsumptionPercent` と `getByTestId('self-detail')`
     - expect: `発電の自家消費率 <selfConsumptionPercent.toFixed(1)>%` と一致。API が null なら発電の実績はまだありません
 
-### 3. 日付切替（e2e/day-switch.spec.ts）
+### 3. 日付切替（tests/e2e/day-switch.spec.ts）
 
-**Seed:** `e2e/seed.spec.ts`
+**Seed:** `tests/e2e/seed.spec.ts`
 
 #### 3.1. TC-UI-009 [UI-04] 初期表示が今日であること（今日が 6/2 のとき）
 
-**File:** `e2e/day-switch.spec.ts`
+**File:** `tests/e2e/day-switch.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:48}` で呼び（今日は 6/2）、`page.reload()` して `now` が `2026-06-02 00:00` であることを待つ
@@ -226,7 +226,7 @@
 
 #### 3.2. TC-UI-010 [UI-04, UI-10] 日付を切り替えるとその日のグラフ・まとめ・更新履歴・明細が表示されること（6/4 曇→雨）
 
-**File:** `e2e/day-switch.spec.ts`
+**File:** `tests/e2e/day-switch.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -256,7 +256,7 @@
 
 #### 3.3. TC-UI-022 [UI-11] 今日を表示中に日付が変わると新しい今日に切り替わること
 
-**File:** `e2e/day-switch.spec.ts`
+**File:** `tests/e2e/day-switch.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:47}` で呼び（6/1 の 23:30）、`page.reload()` する
@@ -270,7 +270,7 @@
 
 #### 3.4. TC-UI-023 [UI-11] 今日以外を表示中に日付が変わっても表示中の日付が変わらないこと
 
-**File:** `e2e/day-switch.spec.ts`
+**File:** `tests/e2e/day-switch.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:47}` で呼び、`page.reload()` して `now` が `2026-06-01 23:30` であることを待つ
@@ -285,7 +285,7 @@
 
 #### 3.5. TC-UI-027 [UI-04, EXE-06] 終了状態で画面を開くと最後の日が表示されること
 
-**File:** `e2e/day-switch.spec.ts`
+**File:** `tests/e2e/day-switch.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:336}` で呼び（応答 ok を確認）、`page.reload()` する（終了状態）
@@ -306,13 +306,13 @@
   - 検証に入れないもの: 「今日の〜」の各欄の内容（質問票 Q26）。
   - 注意: 日付タブを数えるときは `[data-testid^="day-2026-"]` に限定する（コンテナの testid が `day-tabs` で、`day-` 始まりだと nav を含む）。
 
-### 4. グラフ（e2e/charts.spec.ts）
+### 4. グラフ（tests/e2e/charts.spec.ts）
 
-**Seed:** `e2e/seed.spec.ts`
+**Seed:** `tests/e2e/seed.spec.ts`
 
 #### 4.1. TC-UI-011 [UI-05] 消費と発電のグラフで実績が実線、予測が破線で描かれること
 
-**File:** `e2e/charts.spec.ts`
+**File:** `tests/e2e/charts.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ。`getByTestId('advance-6')` を 4 回押し、各回 `now` が 03:00 / 06:00 / 09:00 / 12:00 になるのを待つ（`{advanceSlots:24}` の reset でも同じ状態）
@@ -327,7 +327,7 @@
 
 #### 4.2. TC-UI-012 [UI-05] 実行済みの範囲にだけ発電の当初予測が重ねて描かれること
 
-**File:** `e2e/charts.spec.ts`
+**File:** `tests/e2e/charts.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:24}` で呼び、`page.reload()` して `now` が `2026-06-01 12:00` であることを待つ（「3 時間進める」を 4 回押した状態と同じ）
@@ -341,7 +341,7 @@
 
 #### 4.3. TC-UI-013 [UI-06] 買電が上向き、売電が下向きの棒で描かれ、計画は淡く表示されること
 
-**File:** `e2e/charts.spec.ts`
+**File:** `tests/e2e/charts.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -365,7 +365,7 @@
 
 #### 4.4. TC-UI-014 [UI-07, SET-03] 残量のグラフで実績が実線、計画が破線で描かれ、停電時用の残量の基準線があること
 
-**File:** `e2e/charts.spec.ts`
+**File:** `tests/e2e/charts.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:24}` で呼び、`page.reload()` して `now` が `2026-06-01 12:00` であることを待つ
@@ -380,7 +380,7 @@
 
 #### 4.5. TC-UI-015 [UI-07, UI-09] 停電時用の残量を変えると基準線が動くこと
 
-**File:** `e2e/charts.spec.ts`
+**File:** `tests/e2e/charts.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ。`chart-soc` の `line.reference` の y1 を控える
@@ -394,7 +394,7 @@
 
 #### 4.6. TC-UI-016 [UI-08] 今日のグラフに現在位置が示され、ほかの日には示されないこと
 
-**File:** `e2e/charts.spec.ts`
+**File:** `tests/e2e/charts.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ。`getByTestId('advance-6')` を 1 回クリックする
@@ -410,7 +410,7 @@
 
 #### 4.7. TC-UI-017 [UI-08] グラフにポインタを置くとそのコマの値が表示されること（コマ 16）
 
-**File:** `e2e/charts.spec.ts`
+**File:** `tests/e2e/charts.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ。`page.locator('#tooltip')` が非表示であることを確認する
@@ -425,13 +425,13 @@
   4. ポインタをグラフ外（例 `page.mouse.move(5, 5)`）へ動かす
     - expect: `#tooltip` が `toBeHidden()` に戻る
 
-### 5. 設定（e2e/settings.spec.ts）
+### 5. 設定（tests/e2e/settings.spec.ts）
 
-**Seed:** `e2e/seed.spec.ts`
+**Seed:** `tests/e2e/seed.spec.ts`
 
 #### 5.1. TC-UI-018 [UI-09, SET-05] 設定を変更して保存でき、成功が通知されること
 
-**File:** `e2e/settings.spec.ts`
+**File:** `tests/e2e/settings.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -446,7 +446,7 @@
 
 #### 5.2. TC-UI-019 [UI-09, SET-02, API-01] 保存がエラーのときコードとメッセージが通知されること（停電時用の残量 51）
 
-**File:** `e2e/settings.spec.ts`
+**File:** `tests/e2e/settings.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -462,7 +462,7 @@
 
 #### 5.3. TC-UI-026 [UI-09, SET-05] 設定の入力を変えただけでは、保存を押すまで変更が要求されないこと
 
-**File:** `e2e/settings.spec.ts`
+**File:** `tests/e2e/settings.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ。その後 `page.on('request', ...)` で、画面からの `PUT /api/settings` を記録し始める
@@ -479,7 +479,7 @@
 
 #### 5.4. TC-UI-028 [UI-09, PLN-03, SET-05] 何も変えずに保存すると、両方の項目が送られ、成功が通知され、再計画されないこと
 
-**File:** `e2e/settings.spec.ts`
+**File:** `tests/e2e/settings.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -501,7 +501,7 @@
 
 #### 5.5. TC-UI-029 [UI-09, SET-05] 停電時用の残量の欄を空にして保存すると、運転モードだけが変更されること
 
-**File:** `e2e/settings.spec.ts`
+**File:** `tests/e2e/settings.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -520,13 +520,13 @@
     - expect: `getByTestId('soc-detail')` が `/停電時用 2,?000 Wh を確保/` に一致
   - 検証に入れないもの: 保存後の `reserve-input` の値（実画面では 20 に戻る。仕様に定めがない。`reports/findings/discrepancies.md` の E8）。
 
-### 6. 明細（e2e/slot-table.spec.ts）
+### 6. 明細（tests/e2e/slot-table.spec.ts）
 
-**Seed:** `e2e/seed.spec.ts`
+**Seed:** `tests/e2e/seed.spec.ts`
 
 #### 6.1. TC-UI-020 [UI-10, API-08] 明細の表が 48 行で、実行済みは実績、未実行は計画を表示すること
 
-**File:** `e2e/slot-table.spec.ts`
+**File:** `tests/e2e/slot-table.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ
@@ -549,7 +549,7 @@
 
 #### 6.2. TC-UI-021 [UI-10, PLN-01] 計画のない日の明細は予測の値を表示すること（6/6 土、晴→晴）
 
-**File:** `e2e/slot-table.spec.ts`
+**File:** `tests/e2e/slot-table.spec.ts`
 
 **Steps:**
   1. `POST /api/admin/reset` を `{advanceSlots:0}` で呼び、`page.reload()` して `now` が `2026-06-01 00:00` であることを待つ

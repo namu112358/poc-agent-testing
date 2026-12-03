@@ -97,7 +97,7 @@
 - Playwright Test Agents を `npx playwright init-agents --loop claude` で導入する。
 - `tests/e2e/seed.spec.ts` で `POST /api/admin/reset {advanceSlots: 122}` を呼び、
   毎回同じ状態（6/3 13:00、ずれ検知による再計画が済んだ状態）から始める。
-- planner に UI-01〜11 を渡して `specs/*.md` を作らせ、generator がテストコードにする。
+- planner に UI-01〜11 を渡して `docs/test-design/screen-test-plan.md` を作らせ、generator がテストコードにする。
 - 画面には `data-testid` を付与済み。数値は明細表とタイルから読む。画面は操作したときだけ
   更新されるので、待ち合わせは表示内容に対して行う。
 - グラフ（UI-05〜08）は DOM の値だけでは確かめにくい。エージェントにスクリーンショットを
@@ -218,8 +218,8 @@
 
 | 層 | 形式 | 件数の目安 | 読む人 | 実行 |
 |---|---|---|---|---|
-| 受け入れ | `features/*.feature`（日本語の Gherkin） | 15〜20 シナリオ | 利用者、企画、テスト責任者 | playwright-bdd（画面経由） |
-| 画面の詳細 | `e2e/*.spec.ts` | 23 件（作成済み） | テスト担当 | Playwright |
+| 受け入れ | `tests/acceptance/*.feature`（日本語の Gherkin） | 15〜20 シナリオ | 利用者、企画、テスト責任者 | playwright-bdd（画面経由） |
+| 画面の詳細 | `tests/e2e/*.spec.ts` | 23 件（作成済み） | テスト担当 | Playwright |
 | 単体・シナリオ・API | `tests/**` | 281 件（作成済み） | 開発者 | Vitest |
 
 **確認済み**: playwright-bdd 9.2.1 は Playwright 1.63 で動く。`# language: ja` を付けた
@@ -228,9 +228,9 @@
 
 **構成**
 
-- `features/<主題>.feature`: 主題は「予測と再計画」「運転モード」「停電への備え」「電気代の見える化」「時刻の操作」「日付の切替」。
+- `tests/acceptance/<主題>.feature`: 主題は「予測と再計画」「運転モード」「停電への備え」「電気代の見える化」「時刻の操作」「日付の切替」。
   シナリオには要件 ID のタグを付ける。期待値は仕様から導いた具体的な値にする。
-- `features/steps/*.ts`: ステップ定義。前提（時刻・設定の準備）は API、操作と確認は画面で行う。
+- `tests/acceptance/steps/*.ts`: ステップ定義。前提（時刻・設定の準備）は API、操作と確認は画面で行う。
 - `playwright.config.ts`: `e2e` と `bdd` の 2 つのプロジェクトにする。生成物（`.features-gen/`）はコミットしない。
 - `scripts/trace.ts`: シナリオのタグを読み、要件ごとに受け入れシナリオの有無を出す。
 
@@ -238,11 +238,11 @@
 
 | skill | 入力 | 出力 | 制限 |
 |---|---|---|---|
-| `bdd-design`（新規） | `docs/spec.md` のみ | `features/*.feature` | 実装と画面を見ない。ステップの言い回しは語彙表に従う |
-| `bdd-implement`（新規） | `.feature`、起動中の画面 | `features/steps/*.ts` | シナリオの文と期待値を変えない。画面の構造は Playwright のエージェントで調べる |
+| `bdd-design`（新規） | `docs/spec.md` のみ | `tests/acceptance/*.feature` | 実装と画面を見ない。ステップの言い回しは語彙表に従う |
+| `bdd-implement`（新規） | `.feature`、起動中の画面 | `tests/acceptance/steps/*.ts` | シナリオの文と期待値を変えない。画面の構造は Playwright のエージェントで調べる |
 
 **ステップの増殖を防ぐ**: BDD が保守で破綻する主因は、言い回し違いのステップが増えること。
-`features/steps/vocabulary.md` に使ってよいステップの型（20 個前後）を定め、
+`tests/acceptance/steps/vocabulary.md` に使ってよいステップの型（20 個前後）を定め、
 `bdd-design` はその型だけで書く。足りない場合は理由を付けて追加を提案させ、人が決める。
 指標として「ステップ定義 1 個あたりの利用回数」を計測する。
 
@@ -324,7 +324,7 @@
 | 承認点 | 見るもの | 件数 |
 |---|---|---|
 | ① 設計のレビュー | `docs/test-design/questions.md` の未回答の質問 | 17 件 |
-| ① | `features/*.feature`（受け入れシナリオ）と、語彙表への追加提案 | 20 シナリオ、提案 4 件 |
+| ① | `tests/acceptance/*.feature`（受け入れシナリオ）と、語彙表への追加提案 | 20 シナリオ、提案 4 件 |
 | ② 不一致の判定 | `reports/findings/discrepancies.md`（設計への指摘、仕様に定めのない挙動） | D1〜D15、E1〜E10 |
 | ② | `reports/findings/equivalent-mutants.md`（検証不要と判断されたミュータント） | 21 件 |
 | ③ バグ票の起票 | `reports/findings/triage/`（バグ票の下書き、判断待ちのケース） | 3 シナリオ |
@@ -337,7 +337,7 @@
 | 0:00 | 題材: 6/3 の 13:00。朝の発電が予報を下回り、計画が立て直されている | 公開中の画面 |
 | 1:00 | 出発点: テスト 3 件でカバレッジ 96%、しかし仕込みバグの検出は 0/10 | `reports/index.html` の先頭 |
 | 2:00 | 仕様書（EARS 形式）と、型から決まる最低限のケース | `docs/spec.md`、`test-design` の手順書 |
-| 3:00 | テスト設計: 仕様書だけから 346 ケースと質問票。受け入れシナリオ（承認点 ①） | `cases.csv`、`questions.md`、`features/reserve.feature` |
+| 3:00 | テスト設計: 仕様書だけから 346 ケースと質問票。受け入れシナリオ（承認点 ①） | `cases.csv`、`questions.md`、`tests/acceptance/reserve.feature` |
 | 5:30 | テスト実装: 実装を読めない設定。最適化は総当たりとの一致と大小関係で検証 | `demo/agents/settings/`、`tests/property/optimizer.test.ts` |
 | 7:30 | 検証の強化: 生き残ったミュータントの分類。スコア 90.3% → 94.7% | `survivors.md`、`equivalent-mutants.md` |
 | 9:00 | 対照実験: 仕様書なしだと「ちょうど 30% なら再計画する」というテストが書かれる | `demo/control/`、レポートの表 |

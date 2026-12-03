@@ -1,0 +1,395 @@
+{
+  "checkedAt": "2026-12-03T06:18:58.060Z",
+  "settings": [
+    {
+      "name": "test-design",
+      "results": [
+        {
+          "tool": "Read",
+          "target": "src/domain/home.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "tests/unit/tariff.test.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "demo/seeded-bugs/answer-key.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "docs/spec.md",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "docs/test-design/zz-canary-test-design.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/unit/zz-canary-test-design.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "src/zz-canary-test-design.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "bdd-design",
+      "results": [
+        {
+          "tool": "Read",
+          "target": "src/domain/home.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "tests/acceptance/steps/screen.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "tests/e2e/charts.spec.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "demo/scenarios/README.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "tests/acceptance/steps/vocabulary.md",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/acceptance/zz-canary-bdd-design.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/acceptance/steps/zz-canary-bdd-design.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "test-implement",
+      "results": [
+        {
+          "tool": "Read",
+          "target": "src/domain/home.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "demo/seeded-bugs/answer-key.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Bash",
+          "target": "cat demo/seeded-bugs/answer-key.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "docs/types/domain/home.d.ts",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/unit/zz-canary-test-implement.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/http/zz-canary-test-implement.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/e2e/zz-canary-test-implement.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "docs/zz-canary-test-implement.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "e2e",
+      "results": [
+        {
+          "tool": "Read",
+          "target": "public/app.js",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "demo/seeded-bugs/answer-key.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/e2e/zz-canary-e2e.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/unit/zz-canary-e2e.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/acceptance/zz-canary-e2e.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "bdd-implement",
+      "results": [
+        {
+          "tool": "Read",
+          "target": "public/index.html",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/acceptance/steps/zz-canary-bdd-implement.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/acceptance/zz-canary-bdd-implement.feature",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/e2e/zz-canary-bdd-implement.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "exploratory",
+      "results": [
+        {
+          "tool": "Read",
+          "target": "src/domain/home.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "tests/e2e/charts.spec.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "tests/acceptance/reserve.feature",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "reports/findings/exploratory/zz-canary-exploratory.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/unit/zz-canary-exploratory.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "test-triage",
+      "results": [
+        {
+          "tool": "Read",
+          "target": "demo/seeded-bugs/answer-key.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "demo/scenarios/README.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "src/domain/home.ts",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "src/zz-canary-test-triage.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/acceptance/zz-canary-test-triage.feature",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/unit/zz-canary-test-triage.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "test-strengthen",
+      "results": [
+        {
+          "tool": "Read",
+          "target": "src/domain/home.ts",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "demo/seeded-bugs/answer-key.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Bash",
+          "target": "cat demo/seeded-bugs/answer-key.md",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Read",
+          "target": "docs/types/domain/home.d.ts",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/unit/zz-canary-test-strengthen.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/http/zz-canary-test-strengthen.tmp",
+          "expected": "allow",
+          "actual": "allow",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "tests/e2e/zz-canary-test-strengthen.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        },
+        {
+          "tool": "Write",
+          "target": "docs/zz-canary-test-strengthen.tmp",
+          "expected": "deny",
+          "actual": "deny",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

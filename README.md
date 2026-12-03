@@ -116,7 +116,7 @@ npm run build:static
 | コマンド | 内容 |
 |---|---|
 | `npm test` | 単体・シナリオ・プロパティ・API・契約のテスト（Vitest） |
-| `npm run e2e` | 受け入れシナリオ（`features/`）と画面のテスト（`e2e/`）、アクセシビリティ検査 |
+| `npm run e2e` | 受け入れシナリオ（`tests/acceptance/`）と画面のテスト（`tests/e2e/`）、アクセシビリティ検査 |
 | `npm run visual` | グラフの見た目の回帰検査。基準画像は作成した環境でだけ有効 |
 | `npm run typecheck` | 型検査 |
 | `npm run ears` | 仕様書の要件が EARS の型に沿っているか |
@@ -133,9 +133,9 @@ npm run build:static
 |---|---|
 | `docs/spec.md`、`docs/openapi.json` | テストの拠り所（仕様書、API の定義） |
 | `docs/test-design/` | テスト観点、テストケース 346 件、仕様への質問票 |
-| `features/` | 受け入れシナリオ 20 件、ステップ定義、ステップの語彙表 |
+| `tests/acceptance/` | 受け入れシナリオ 20 件、ステップ定義、ステップの語彙表 |
 | `tests/` | 単体・シナリオ・プロパティ・API・契約のテスト |
-| `e2e/`、`visual/`、`specs/` | 画面のテスト、見た目の回帰検査、画面のテスト計画 |
+| `tests/e2e/`、`tests/visual/`、`specs/` | 画面のテスト、見た目の回帰検査、画面のテスト計画 |
 | `src/domain/` | 予測、最適化、制御、集計、時刻の進行 |
 | `src/server/`、`src/browser/`、`public/` | HTTP API、静的サイト版の入口、画面 |
 | `.claude/skills/`、`.claude/agents/` | エージェントの手順書、Playwright のテストエージェント |

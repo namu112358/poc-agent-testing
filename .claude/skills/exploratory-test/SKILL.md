@@ -6,7 +6,7 @@ description: 目的（チャーター）を決めて画面を自由に操作し�
 # 探索的テスト
 
 決められた手順をなぞるのではなく、目的を持って画面を操作し、気づいた問題を報告する。
-設計済みのケース（`docs/test-design/cases.csv`、`features/`）が確かめていることを
+設計済みのケース（`docs/test-design/cases.csv`、`tests/acceptance/`）が確かめていることを
 くり返すのではなく、その外側を探す。
 
 ## チャーター

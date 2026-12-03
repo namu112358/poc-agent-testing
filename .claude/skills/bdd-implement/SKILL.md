@@ -1,11 +1,11 @@
 ---
 name: bdd-implement
-description: 受け入れシナリオ（features/*.feature）を実行できるように、ステップ定義を playwright-bdd で実装する。シナリオが書かれた後、または語彙表にステップが追加された後に使う。
+description: 受け入れシナリオ（tests/acceptance/*.feature）を実行できるように、ステップ定義を playwright-bdd で実装する。シナリオが書かれた後、または語彙表にステップが追加された後に使う。
 ---
 
 # ステップ定義の実装
 
-`features/*.feature` のシナリオを、`features/steps/*.ts` のステップ定義で実行できるようにする。
+`tests/acceptance/*.feature` のシナリオを、`tests/acceptance/steps/*.ts` のステップ定義で実行できるようにする。
 
 ## 守ること
 
@@ -31,7 +31,7 @@ description: 受け入れシナリオ（features/*.feature）を実行できる�
 
 ## 手順
 
-1. `features/*.feature` と `features/steps/vocabulary.md` を読み、必要なステップを洗い出す。
+1. `tests/acceptance/*.feature` と `tests/acceptance/steps/vocabulary.md` を読み、必要なステップを洗い出す。
 2. 画面を見て、各ステップに必要な要素を確かめる。
 3. ステップ定義を書く。
 4. `npx bddgen` と `npx playwright test --project=bdd --trace off` を実行する。

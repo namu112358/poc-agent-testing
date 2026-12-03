@@ -11,7 +11,9 @@ const COLUMNS = ['case_id', 'requirement_ids', 'technique', 'level', 'priority',
 const LEVELS = ['unit', 'scenario', 'property', 'api', 'e2e'];
 const TECHNIQUES = ['境界値', '同値分割', 'デシジョンテーブル', '状態遷移', 'シナリオ', 'プロパティ', '特異値', '総当たり比較', '関係比較'];
 /** ケースのレベルごとの、テストコードの置き場所 */
-const TEST_DIRS: Record<string, string> = { unit: 'tests', scenario: 'tests', property: 'tests', api: 'tests', e2e: 'e2e' };
+const TEST_DIRS: Record<string, string> = { unit: 'vitest', scenario: 'vitest', property: 'vitest', api: 'vitest', e2e: 'e2e' };
+/** Vitest のテスト（単体・シナリオ・プロパティ・API）を置くディレクトリ */
+const VITEST_DIRS = ['tests/unit', 'tests/scenario', 'tests/property', 'tests/http'];
 
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
@@ -110,12 +112,15 @@ const areas = [...new Set(requirements.map((r) => r.split('-')[0] as string))].m
 
 let tests: { checked: number; implemented: number; missing: string[] } | null = null;
 if (process.argv.includes('--tests')) {
-  const sources: Record<string, string> = { tests: sourcesUnder('tests'), e2e: sourcesUnder('e2e') };
+  const sources: Record<string, string> = {
+    vitest: VITEST_DIRS.map(sourcesUnder).join('\n'),
+    e2e: sourcesUnder('tests/e2e'),
+  };
   const missing = cases.filter((c) => !(sources[TEST_DIRS[c.level] ?? ''] ?? '').includes(c.id)).map((c) => c.id);
   tests = { checked: cases.length, implemented: cases.length - missing.length, missing };
 }
 
-// 受け入れシナリオ（features/*.feature）のタグから、要件との対応を集める
+// 受け入れシナリオ（tests/acceptance/*.feature）のタグから、要件との対応を集める
 function featureFiles(dir: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).flatMap((name) => {
@@ -126,7 +131,7 @@ function featureFiles(dir: string): string[] {
 
 const acceptanceRequirements = new Set<string>();
 let scenarios = 0;
-for (const file of featureFiles('features')) {
+for (const file of featureFiles('tests/acceptance')) {
   let featureTags: string[] = [];
   let pending: string[] = [];
   for (const raw of readFileSync(file, 'utf8').split('\n')) {
