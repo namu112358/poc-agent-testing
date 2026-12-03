@@ -72,6 +72,6 @@ import して呼ぶが、中身は見ない。期待値は仕様書とテスト�
 3. 全体で次を通す。
    - `npx vitest run`（`it.fails` を除き全件成功）
    - `npm run typecheck`
-   - `npx tsx scripts/trace.ts --tests`（対象レベルのケースがすべてテストコードにあること。
+   - `npx tsx scripts/checks/trace.ts --tests`（対象レベルのケースがすべてテストコードにあること。
      `e2e` のケースが未実装と表示されるのは問題ない）
 4. 最後に、実装したケース数、`it.fails` にした件数と内容、テスト設計への指摘を 15 行以内で報告する。

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # 仕込みバグの適用と取消し。
-#   scripts/bug.sh apply B01 [B02 ...]   指定したバグを適用する（all で全件）
-#   scripts/bug.sh revert                適用中のバグをすべて取り消す
-#   scripts/bug.sh status                適用中のバグを表示する
+#   scripts/measure/bug.sh apply B01 [B02 ...]   指定したバグを適用する（all で全件）
+#   scripts/measure/bug.sh revert                適用中のバグをすべて取り消す
+#   scripts/measure/bug.sh status                適用中のバグを表示する
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 STATE=.bugs-applied
 
 case "${1:-status}" in
@@ -29,7 +29,7 @@ case "${1:-status}" in
     [ -f "$STATE" ] && cat "$STATE" || echo "no bugs applied"
     ;;
   *)
-    echo "usage: scripts/bug.sh apply <ID...|all> | revert | status" >&2
+    echo "usage: scripts/measure/bug.sh apply <ID...|all> | revert | status" >&2
     exit 2
     ;;
 esac

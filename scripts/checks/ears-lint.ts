@@ -1,5 +1,5 @@
 // 仕様書の要件が EARS の型に沿っているかを検査する。
-//   npx tsx scripts/ears-lint.ts
+//   npx tsx scripts/checks/ears-lint.ts
 // 検査内容:
 //   - 型の列が U / E / S / X / C のいずれか、またはその併記（U+X など）であること
 //   - すべての文が「システムは」を含み、「なければならない」「てはならない」で終わること

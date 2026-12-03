@@ -14,7 +14,7 @@
       "Bash(npm run e2e:*)",
       "Bash(npx bddgen:*)",
       "Bash(npm run typecheck:*)",
-      "Bash(npx tsx scripts/trace.ts:*)",
+      "Bash(npx tsx scripts/checks/trace.ts:*)",
       "Bash(git diff:*)",
       "Bash(git status:*)",
       "Bash(git log:*)"

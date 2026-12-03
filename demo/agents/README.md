@@ -1,6 +1,6 @@
 # エージェントの権限設定
 
-`scripts/run-agent.sh <実行名> <設定名> <最大ターン数> <指示>` が、`settings/<設定名>.json` を
+`scripts/agents/run-agent.sh <実行名> <設定名> <最大ターン数> <指示>` が、`settings/<設定名>.json` を
 指定してエージェントを実行する。対応する手順書は `.claude/skills/` にある。
 
 | 設定 | 読めないもの | 書けるもの |
@@ -18,4 +18,4 @@
 検出結果は読めない。実装（`src/`、`public/`）、仕様書、スクリプト、設定、手順書は書けない。
 
 設定を変えたら、読めないはずのものが読めないことを実際にエージェントを動かして確かめる
-（`node scripts/check-permissions.cjs`）。
+（`node scripts/agents/check-permissions.cjs`）。

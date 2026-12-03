@@ -47,5 +47,5 @@ description: 機能仕様書から、利用者の言葉で書いた受け入れ�
 
 1. `docs/spec.md` と `tests/acceptance/steps/vocabulary.md` を読む。
 2. シナリオを書く。期待値を決めるたびに、仕様書のどの要件と表から導いたかを確かめる。
-3. `npx tsx scripts/trace.ts` を実行し、「受け入れシナリオ」の行にエラーがないことを確かめる。
+3. `npx tsx scripts/checks/trace.ts` を実行し、「受け入れシナリオ」の行にエラーがないことを確かめる。
 4. 最後に、シナリオ数、タグを付けた要件の数、語彙表への追加提案（あれば）を 10 行以内で報告する。

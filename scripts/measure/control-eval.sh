@@ -6,9 +6,9 @@
 #   2. バグを 1 件だけ直したときに失敗するテストの数（= バグの挙動を「正しい」として固定したテスト）
 #   3. すべて直した実装（本来の実装）で失敗するテストの数
 #
-#   scripts/control-eval.sh <対照実験のディレクトリ> [エージェントが報告で指摘したバグ ID（カンマ区切り）]
+#   scripts/measure/control-eval.sh <対照実験のディレクトリ> [エージェントが報告で指摘したバグ ID（カンマ区切り）]
 set -uo pipefail
-repo=$(cd "$(dirname "$0")/.." && pwd)
+repo=$(cd "$(dirname "$0")/../.." && pwd)
 dir=$1
 flagged=${2:-}
 tmp=$(mktemp -d)
@@ -29,4 +29,4 @@ npx vitest run --reporter=json --outputFile="$tmp/clean.json" > /dev/null 2>&1
 for patch in "$repo"/demo/seeded-bugs/*.patch; do patch -p1 -s < "$patch"; done
 
 cd "$repo"
-node scripts/control-eval-summary.cjs "$tmp" "$flagged"
+node scripts/measure/control-eval-summary.cjs "$tmp" "$flagged"

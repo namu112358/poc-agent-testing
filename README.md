@@ -27,7 +27,7 @@ AI エージェントでテスト工程を効率化できることを、実際�
 | 失敗の調査と保守 | 失敗したテスト | バグ票の下書き、またはテスト側の修正 | `test-triage` |
 
 手順書は `.claude/skills/`、エージェントごとの権限は `demo/agents/settings/` にある。
-`scripts/run-agent.sh` が、権限を指定してエージェントを実行し、時間・費用・拒否された操作を記録する。
+`scripts/agents/run-agent.sh` が、権限を指定してエージェントを実行し、時間・費用・拒否された操作を記録する。
 
 ### 3 つの原則
 
@@ -124,7 +124,7 @@ npm run build:static
 | `npm run coverage` | カバレッジ |
 | `npm run mutation` | ミューテーションテスト（Stryker、差分実行） |
 | `npm run bugs` | 仕込みバグを 1 件ずつ適用し、検出できるかを測る |
-| `scripts/snapshot.sh <ラベル>` | 上の指標をまとめて測り、`reports/snapshots/` に保存する |
+| `scripts/measure/snapshot.sh <ラベル>` | 上の指標をまとめて測り、`reports/snapshots/` に保存する |
 | `npx tsx scripts/report.ts` | 計測結果を `reports/index.html` にまとめる |
 
 ## 構成

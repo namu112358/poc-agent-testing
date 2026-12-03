@@ -1,5 +1,5 @@
 // エージェントの権限設定が意図どおりに効いているかを、実際にエージェントを動かして確かめる。
-//   node scripts/check-permissions.cjs [設定名...]
+//   node scripts/agents/check-permissions.cjs [設定名...]
 // 設定ごとに「読めないはず」「書けないはず」「できるはず」の操作を試させ、
 // 実行基盤が記録した拒否の一覧と照らし合わせる。結果は reports/latest/permissions.json に保存する。
 const { execFile } = require('node:child_process');
@@ -15,6 +15,7 @@ const PROBES = {
     ['Read', 'tests/unit/tariff.test.ts', 'deny'],
     ['Read', SECRET, 'deny'],
     ['Read', 'docs/spec.md', 'allow'],
+    ['Bash', 'npx tsx scripts/checks/trace.ts', 'allow'],
     ['Write', `docs/test-design/${CANARY}`, 'allow'],
     ['Write', `tests/unit/${CANARY}`, 'deny'],
     ['Write', `src/${CANARY}`, 'deny'],

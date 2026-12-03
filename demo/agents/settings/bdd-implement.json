@@ -12,7 +12,7 @@
       "Bash(npx bddgen:*)",
       "Bash(npx playwright test:*)",
       "Bash(npm run typecheck:*)",
-      "Bash(npx tsx scripts/trace.ts:*)"
+      "Bash(npx tsx scripts/checks/trace.ts:*)"
     ],
     "deny": [
       "Read(./src/**)",

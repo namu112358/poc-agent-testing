@@ -10,7 +10,7 @@
       "Agent",
       "mcp__playwright-test",
       "Bash(npx playwright test:*)",
-      "Bash(npx tsx scripts/trace.ts:*)",
+      "Bash(npx tsx scripts/checks/trace.ts:*)",
       "Bash(npm run typecheck:*)"
     ],
     "deny": [

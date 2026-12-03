@@ -10,14 +10,14 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "mutation": "stryker run config/stryker.config.json && node scripts/mutation-summary.cjs",
-    "bugs": "scripts/bug-detection.sh",
-    "trace": "tsx scripts/trace.ts",
+    "mutation": "stryker run config/stryker.config.json && node scripts/measure/mutation-summary.cjs",
+    "bugs": "scripts/measure/bug-detection.sh",
+    "trace": "tsx scripts/checks/trace.ts",
     "api": "tsc -p config/tsconfig.api.json",
     "build:static": "node scripts/build-static.mjs",
     "e2e": "bddgen && playwright test --project=e2e --project=bdd --trace off",
     "visual": "playwright test --project=visual --trace off",
-    "ears": "tsx scripts/ears-lint.ts"
+    "ears": "tsx scripts/checks/ears-lint.ts"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.7",

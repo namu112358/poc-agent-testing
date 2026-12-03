@@ -18,7 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run ears
-      - run: npx tsx scripts/trace.ts --tests
+      - run: npx tsx scripts/checks/trace.ts --tests
       - run: npx vitest run
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e

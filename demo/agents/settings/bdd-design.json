@@ -7,7 +7,7 @@
       "Grep",
       "Write",
       "Edit",
-      "Bash(npx tsx scripts/trace.ts:*)"
+      "Bash(npx tsx scripts/checks/trace.ts:*)"
     ],
     "deny": [
       "Read(./src/**)",

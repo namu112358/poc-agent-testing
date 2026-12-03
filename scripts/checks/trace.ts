@@ -1,6 +1,6 @@
 // 要件とテストケースの対応（トレーサビリティ）を検査する。
-//   npx tsx scripts/trace.ts            要件 → ケースの対応を検査
-//   npx tsx scripts/trace.ts --tests    加えて、ケース → テストコードの対応を検査
+//   npx tsx scripts/checks/trace.ts            要件 → ケースの対応を検査
+//   npx tsx scripts/checks/trace.ts --tests    加えて、ケース → テストコードの対応を検査
 // 結果は reports/latest/trace.json に保存する。未カバーや形式エラーがあれば終了コード 1。
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

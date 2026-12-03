@@ -44,7 +44,7 @@ description: テスト設計の e2e ケースを、Playwright Test Agents（plan
    - テストの書き方やロケータが原因 → 直す。
    - 仕様どおりの期待値なのに画面の挙動が違う → 期待値は変えず、`test.fail()` を付けて
      `reports/findings/discrepancies.md` に記録する。
-5. `npx tsx scripts/trace.ts --tests` で、`e2e` ケースがすべてテストコードにあることを確かめる。
+5. `npx tsx scripts/checks/trace.ts --tests` で、`e2e` ケースがすべてテストコードにあることを確かめる。
 6. 最後に、実装したケース数、`test.fail()` にした件数、気づいた点を 10 行以内で報告する。
 
 `test.skip` `test.fixme` `test.only` は使わない。リトライの追加で不安定さを隠さない。
