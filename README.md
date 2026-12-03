@@ -126,22 +126,42 @@ npm run build:static
 | `npm run bugs` | 仕込みバグを 1 件ずつ適用し、検出できるかを測る |
 | `scripts/measure/snapshot.sh <ラベル>` | 上の指標をまとめて測り、`reports/snapshots/` に保存する |
 | `npx tsx scripts/report.ts` | 計測結果を `reports/index.html` にまとめる |
+| `node scripts/agents/check-permissions.cjs` | エージェントの権限設定が意図どおりに効いているかを、実際に動かして確かめる |
 
 ## 構成
 
-| パス | 内容 |
-|---|---|
-| `docs/spec.md`、`docs/openapi.json` | テストの拠り所（仕様書、API の定義） |
-| `docs/test-design/` | テスト観点、テストケース 346 件、仕様への質問票 |
-| `tests/acceptance/` | 受け入れシナリオ 20 件、ステップ定義、ステップの語彙表 |
-| `tests/` | 単体・シナリオ・プロパティ・API・契約のテスト |
-| `tests/e2e/`、`tests/visual/`、`specs/` | 画面のテスト、見た目の回帰検査、画面のテスト計画 |
-| `src/domain/` | 予測、最適化、制御、集計、時刻の進行 |
-| `src/server/`、`src/browser/`、`public/` | HTTP API、静的サイト版の入口、画面 |
-| `.claude/skills/`、`.claude/agents/` | エージェントの手順書、Playwright のテストエージェント |
-| `demo/agents/settings/` | エージェントごとの権限設定 |
-| `demo/seeded-bugs/` | 仕込みバグ 10 件と正解表（テストを作るエージェントは読めない） |
-| `demo/scenarios/` | 保守のシナリオ（画面変更、仕様変更） |
-| `demo/control/` | 対照実験で作られたテスト |
-| `reports/` | 実行記録、計測結果、不一致・トリアージ・探索的テストの報告 |
-| `scripts/` | 実行・計測・検査のスクリプト |
+```
+src/  public/        製品（予測・最適化・制御・集計、HTTP API、画面）
+docs/                テストの拠り所と設計
+  spec.md              機能仕様書（EARS 形式、要件 88 件）
+  openapi.json         API の応答の定義
+  test-design/         テスト観点、テストケース 346 件、質問票、画面のテスト計画
+  types/               実装役のエージェントに見せる型の宣言（npm run api で生成）
+  demo-plan.md         デモ計画と実行結果
+tests/               テスト
+  unit/ scenario/ property/ http/ helpers/   Vitest（単体・シナリオ・プロパティ・API・契約）
+  acceptance/          受け入れシナリオ 20 件（Gherkin）、ステップ定義、語彙表
+  e2e/                 画面のテスト、アクセシビリティ検査
+  visual/              グラフの見た目の回帰検査
+demo/                デモの仕掛け（テストを作るエージェントは読めない）
+  agents/              エージェントごとの権限設定
+  seeded-bugs/         仕込みバグ 10 件と正解表
+  scenarios/           保守のシナリオ（画面変更、仕様変更）
+  control/             対照実験で作られたテスト
+  baseline.yaml        人手の基準工数（未記入）
+reports/             実行結果
+  index.html           計測結果のまとめ
+  runs/                エージェントの実行記録（時間、費用、最終報告）
+  snapshots/           時点ごとの品質指標
+  findings/            不一致、同値ミュータント、トリアージ、探索的テスト、アクセシビリティ
+  latest/              直近の検査結果（要件との対応、ミューテーション、仕込みバグ、権限）
+scripts/
+  agents/              エージェントの実行と権限の確認
+  measure/             計測（品質指標、仕込みバグ、対照実験、テストの弱体化の検査）
+  checks/              検査（要件との対応、EARS の型）
+config/              副次的な設定（Stryker、ミューテーション用の Vitest、型の宣言の生成）
+.claude/             エージェントの手順書（skills/）と Playwright のテストエージェント（agents/）
+```
+
+`reports/runs/` と `reports/findings/` は過去の実行の記録で、本文中のパスは実行時点のもの。
+現在の配置との対応は [reports/README.md](reports/README.md) にある。

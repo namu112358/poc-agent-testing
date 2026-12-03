@@ -101,7 +101,11 @@
       "cases": 29
     }
   ],
-  "tests": null,
+  "tests": {
+    "checked": 346,
+    "implemented": 346,
+    "missing": []
+  },
   "acceptance": {
     "scenarios": 20,
     "requirements": [
