@@ -11,7 +11,7 @@ function e2eFailures(node, out = []) {
   return out;
 }
 
-const ids = fs.readdirSync('seeded-bugs').filter((f) => f.endsWith('.patch')).map((f) => f.replace('.patch', '')).sort();
+const ids = fs.readdirSync('demo/seeded-bugs').filter((f) => f.endsWith('.patch')).map((f) => f.replace('.patch', '')).sort();
 const bugs = ids.map((id) => {
   const unit = read(path.join(dir, `${id}.unit.json`));
   const e2e = read(path.join(dir, `${id}.e2e.json`));

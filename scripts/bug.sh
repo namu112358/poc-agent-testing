@@ -10,9 +10,9 @@ STATE=.bugs-applied
 case "${1:-status}" in
   apply)
     shift
-    [ "${1:-}" = all ] && set -- $(ls seeded-bugs/*.patch | xargs -n1 basename | sed 's/\.patch$//')
+    [ "${1:-}" = all ] && set -- $(ls demo/seeded-bugs/*.patch | xargs -n1 basename | sed 's/\.patch$//')
     for id in "$@"; do
-      git apply "seeded-bugs/$id.patch"
+      git apply "demo/seeded-bugs/$id.patch"
       echo "$id" >> "$STATE"
       echo "applied $id"
     done
@@ -20,7 +20,7 @@ case "${1:-status}" in
   revert)
     [ -f "$STATE" ] || { echo "no bugs applied"; exit 0; }
     tac "$STATE" | while read -r id; do
-      git apply -R "seeded-bugs/$id.patch"
+      git apply -R "demo/seeded-bugs/$id.patch"
       echo "reverted $id"
     done
     rm -f "$STATE"

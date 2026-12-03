@@ -1,6 +1,6 @@
 // 計測結果を 1 枚の HTML（reports/index.html）にまとめる。
 //   npx tsx scripts/report.ts
-// 入力はすべて reports/ と metrics/ 以下のファイル。存在しないものは「未実行」と表示する。
+// 入力は reports/ 以下のファイルと demo/baseline.yaml。存在しないものは「未実行」と表示する。
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -59,10 +59,10 @@ const control = read('reports/latest/control-experiment.json');
 const first = snapshots[0];
 const last = snapshots[snapshots.length - 1];
 
-/** 人手の基準工数（時間）。metrics/baseline.yaml の「キー: 数値」の行だけを読む */
+/** 人手の基準工数（時間）。demo/baseline.yaml の「キー: 数値」の行だけを読む */
 const baseline: Record<string, number> = {};
-if (existsSync('metrics/baseline.yaml')) {
-  for (const line of readFileSync('metrics/baseline.yaml', 'utf8').split('\n')) {
+if (existsSync('demo/baseline.yaml')) {
+  for (const line of readFileSync('demo/baseline.yaml', 'utf8').split('\n')) {
     const match = /^([a-z_]+):\s*([0-9.]+)\s*(#.*)?$/.exec(line.trim());
     if (match) baseline[match[1] as string] = Number(match[2]);
   }
@@ -187,7 +187,7 @@ function bugSection(): string {
   const head = ['バグ', ...withBugs.map((s) => snapName(s.label)), control ? '対照実験' : ''];
   return (
     table(head.filter(Boolean), rows.map((r) => r.filter((v) => v !== ''))) +
-    '<p class="note">バグの内容は <code>seeded-bugs/answer-key.md</code> にある。テストを作るエージェントはこのディレクトリを読めない。</p>'
+    '<p class="note">バグの内容は <code>demo/seeded-bugs/answer-key.md</code> にある。テストを作るエージェントはこのディレクトリを読めない。</p>'
   );
 }
 
@@ -234,7 +234,7 @@ function baselineSection(): string {
   });
   return (
     table(['工程', 'エージェント（実測）', '人手（基準工数）', '比'], rows, [1, 2, 3]) +
-    '<p class="note">人手の基準工数は <code>metrics/baseline.yaml</code> に記入した値。未記入の工程は比を表示しない。エージェントの時間には、成果物を人が確認する時間を含まない。</p>'
+    '<p class="note">人手の基準工数は <code>demo/baseline.yaml</code> に記入した値。未記入の工程は比を表示しない。エージェントの時間には、成果物を人が確認する時間を含まない。</p>'
   );
 }
 

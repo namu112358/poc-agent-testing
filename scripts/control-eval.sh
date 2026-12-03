@@ -16,7 +16,7 @@ tmp=$(mktemp -d)
 cd "$dir"
 npx vitest run --reporter=json --outputFile="$tmp/buggy.json" > /dev/null 2>&1
 
-for patch in "$repo"/seeded-bugs/*.patch; do
+for patch in "$repo"/demo/seeded-bugs/*.patch; do
   id=$(basename "$patch" .patch)
   patch -R -p1 -s < "$patch"
   npx vitest run --reporter=json --outputFile="$tmp/$id.json" > /dev/null 2>&1
@@ -24,9 +24,9 @@ for patch in "$repo"/seeded-bugs/*.patch; do
   echo "checked $id"
 done
 
-for patch in "$repo"/seeded-bugs/*.patch; do patch -R -p1 -s < "$patch"; done
+for patch in "$repo"/demo/seeded-bugs/*.patch; do patch -R -p1 -s < "$patch"; done
 npx vitest run --reporter=json --outputFile="$tmp/clean.json" > /dev/null 2>&1
-for patch in "$repo"/seeded-bugs/*.patch; do patch -p1 -s < "$patch"; done
+for patch in "$repo"/demo/seeded-bugs/*.patch; do patch -p1 -s < "$patch"; done
 
 cd "$repo"
 node scripts/control-eval-summary.cjs "$tmp" "$flagged"

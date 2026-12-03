@@ -5,7 +5,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 scripts/bug.sh revert > /dev/null
 tmp=$(mktemp -d)
-for patch in seeded-bugs/*.patch; do
+for patch in demo/seeded-bugs/*.patch; do
   id=$(basename "$patch" .patch)
   scripts/bug.sh apply "$id" > /dev/null
   npx vitest run --reporter=json --outputFile="$tmp/$id.unit.json" > /dev/null 2>&1

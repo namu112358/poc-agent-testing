@@ -11,7 +11,7 @@ const failedNames = (result) =>
 const buggy = read('buggy');
 const clean = read('clean');
 const failedOnBuggy = failedNames(buggy);
-const ids = fs.readdirSync('seeded-bugs').filter((f) => f.endsWith('.patch')).map((f) => f.replace('.patch', '')).sort();
+const ids = fs.readdirSync('demo/seeded-bugs').filter((f) => f.endsWith('.patch')).map((f) => f.replace('.patch', '')).sort();
 
 const bugs = ids.map((id) => {
   // このバグだけを直したときに新たに失敗するテスト = バグの挙動に依存しているテスト

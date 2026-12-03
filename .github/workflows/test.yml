@@ -55,6 +55,6 @@ jobs:
           claude_args: |
             --max-turns 60
             --allowedTools "Read,Glob,Grep,Write(/tmp/**),Bash(npx vitest run:*),Bash(npx playwright test:*),Bash(git diff:*),Bash(git status:*),Bash(gh pr comment:*)"
-            --disallowedTools "Read(./seeded-bugs/**),Edit"
+            --disallowedTools "Read(./demo/seeded-bugs/**),Edit"
         env:
           GH_TOKEN: ${{ github.token }}

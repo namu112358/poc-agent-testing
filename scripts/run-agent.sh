@@ -12,7 +12,7 @@ prompt=$4
 mkdir -p reports/runs/raw
 start=$(date +%s%3N)
 claude -p "$prompt" \
-  --settings "agents/settings/$settings.json" \
+  --settings "demo/agents/settings/$settings.json" \
   --output-format json \
   --max-turns "$turns" \
   ${AGENT_ARGS:-} \
